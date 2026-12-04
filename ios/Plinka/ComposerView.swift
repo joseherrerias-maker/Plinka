@@ -39,6 +39,8 @@ struct ComposerView: View {
     @State private var showVideoExport = false
     @State private var saveTitle = ""
     @FocusState private var saveNameFocused: Bool
+    @State private var family: InstrumentFamily = .all
+    @State private var showFamilies = false
     @State private var soundGroup: SoundGroup = .instruments
 
     #if DEBUG
@@ -546,6 +548,7 @@ struct ComposerView: View {
         guard store.newSong() else { return }
         audio.stop()
         soundGroup = .instruments
+        family = .all
         showHome = false
     }
 
@@ -747,10 +750,48 @@ struct ComposerView: View {
         ScrollViewReader { proxy in
             VStack(spacing: 2) {
                 HStack(spacing: 6) {
+                    if soundGroup == .instruments {
+                        Button { showFamilies = true } label: {
+                            HStack(spacing: 2) {
+                                Image(systemName: family.symbol)
+                                Image(systemName: "chevron.down").font(.caption2)
+                            }
+                            .frame(width: 48, height: 44)
+                            .foregroundStyle(PlukiStyle.ink)
+                            .background(PlukiStyle.selected, in: Capsule())
+                        }
+                        .buttonStyle(StudioPress())
+                        .accessibilityLabel("Choose an instrument family")
+                        .accessibilityValue(family.rawValue)
+                        .disabled(audio.isPlaying)
+                        .popover(isPresented: $showFamilies) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text("Choose an instrument family").font(.headline)
+                                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
+                                    ForEach(InstrumentFamily.allCases) { item in
+                                        Button {
+                                            family = item
+                                            showFamilies = false
+                                            proxy.scrollTo(item.instruments[0], anchor: .leading)
+                                        } label: {
+                                            Label(item.rawValue, systemImage: item.symbol)
+                                                .font(.system(.caption, design: .rounded, weight: .bold))
+                                                .frame(maxWidth: .infinity, minHeight: 44)
+                                                .background(item == family ? PlukiStyle.selected : PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 12))
+                                        }
+                                        .buttonStyle(StudioPress())
+                                        .accessibilityAddTraits(item == family ? [.isSelected] : [])
+                                    }
+                                }
+                            }
+                            .frame(width: 278).padding(12)
+                            .presentationCompactAdaptation(.popover)
+                        }
+                    }
                     ForEach(SoundGroup.allCases) { group in
                         Button {
                             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.22)) {
-                                proxy.scrollTo(group.instruments[0], anchor: .leading)
+                                proxy.scrollTo(group == .instruments ? family.instruments[0] : group.instruments[0], anchor: .leading)
                             }
                         } label: {
                             Label(group.rawValue, systemImage: group.icon)
@@ -771,7 +812,7 @@ struct ComposerView: View {
                     let endPadding = max(0, geometry.size.width - 16 - funWidth)
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
-                            ForEach(Instrument.allCases) { instrument in
+                            ForEach(family.instruments + SoundGroup.animals.instruments + SoundGroup.fun.instruments) { instrument in
                                 Button {
                                     store.choose(instrument)
                                     audio.preview(instrument, row: 5)
@@ -803,6 +844,7 @@ struct ComposerView: View {
                         }.padding(.horizontal, 8).padding(.vertical, short ? 1 : 3)
                             .padding(.trailing, endPadding)
                     }
+                    .id(family)
                     .coordinateSpace(name: "soundTray")
                     .onPreferenceChange(SoundPositionKey.self) { positions in
                         // The category follows the card nearest the leading edge.
@@ -977,7 +1019,7 @@ private enum SoundGroup: String, CaseIterable, Identifiable {
     }
     var instruments: [Instrument] {
         switch self {
-        case .instruments: return [.piano, .xylophone, .guitar, .trumpet, .flute, .bells, .synth, .drums]
+        case .instruments: return InstrumentFamily.all.instruments
         case .animals: return [.puppy, .kitten, .chicken, .pig, .cow, .frog]
         case .fun: return [.sparkle, .boing, .bubbles, .whistle, .laser]
         }

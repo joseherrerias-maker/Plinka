@@ -66,7 +66,7 @@ final class PlinkaAudio: ObservableObject {
         }
         var onePass = song
         onePass.loop = false
-        let result = render(song: onePass)
+        let result = try render(song: onePass)
         if let channel = result.buffer.floatChannelData?[0] {
             for i in 0..<Int(result.buffer.frameLength) { channel[i] *= 0.72 }
         }
@@ -129,7 +129,7 @@ final class PlinkaAudio: ObservableObject {
         if previewID != nil { stop() }
     }
 
-    // The home music uses the same notes and instruments as the editable sample.
+    // The approved six-bar ensemble recording supplies an exact loop and mascot clock.
     // Ambient audio respects the device's silent switch; editor sounds stay unchanged.
     func startHomeTheme() {
         guard !isPlaying, ident == nil else { return }
@@ -144,14 +144,16 @@ final class PlinkaAudio: ObservableObject {
             try AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
             try AVAudioSession.sharedInstance().setActive(true)
             if !engine.isRunning { try engine.start() }
-            var theme = SampleSong.plukiTheme.song
-            theme.loop = true
-            let rendered = render(song: theme, exactLoopSteps: theme.sheetSteps)
-            homeLoopSeconds = rendered.duration
-            homeBeatSeconds = 2 * rendered.stepSeconds
-            homeBuffer = rendered.buffer
+            guard let url = Bundle.main.url(forResource: "HomeTheme", withExtension: "m4a", subdirectory: "Sounds")
+            else { throw CocoaError(.fileNoSuchFile) }
+            let buffer: AVAudioPCMBuffer
+            if let cached = homeBuffer { buffer = cached }
+            else { buffer = try InstrumentSamples.buffer(at: url) }
+            homeLoopSeconds = Double(buffer.frameLength) / format.sampleRate
+            homeBeatSeconds = homeLoopSeconds / 24
+            homeBuffer = buffer
             homePlayer.volume = 0.23
-            homePlayer.scheduleBuffer(rendered.buffer, at: nil, options: [.loops])
+            homePlayer.scheduleBuffer(buffer, at: nil, options: [.loops])
             homePlayer.play()
             homeIsPlaying = true
         } catch {
@@ -191,7 +193,7 @@ final class PlinkaAudio: ObservableObject {
             stopHomeTheme(fade: false)
             try prepareAudio()
             let preview = Song(notes: [MusicNote(step: 0, row: row, instrument: instrument)])
-            let rendered = render(song: preview, minimumDuration: 0.48)
+            let rendered = try render(song: preview, minimumDuration: 0.48)
             player.stop()
             activeBuffer = rendered.buffer
             player.scheduleBuffer(rendered.buffer, at: nil, options: [])
@@ -231,7 +233,7 @@ final class PlinkaAudio: ObservableObject {
             stopHomeTheme(fade: false)
             try prepareAudio()
             player.stop()
-            let rendered = render(song: song)
+            let rendered = try render(song: song)
             activeBuffer = rendered.buffer
             phraseDuration = rendered.duration
             stepSeconds = rendered.stepSeconds
@@ -372,58 +374,45 @@ final class PlinkaAudio: ObservableObject {
         let lastStep: Int
     }
 
-    private func render(song: Song, minimumDuration: TimeInterval = 0,
-                        exactLoopSteps: Int? = nil) -> RenderResult {
+    private func render(song: Song, minimumDuration: TimeInterval = 0) throws -> RenderResult {
         let bpm = max(65, min(160, song.tempo))
         let stepSeconds = 30.0 / bpm
         let last = song.notes.map(\.step).max() ?? 0
         // Natural ending after the last note. Repeat at least one measure
         // when looping, so a one-note melody doesn't stutter rapidly.
-        let normalEnd = song.notes.map { note -> Double in
-            let pitch = SongStore.pitches.indices.contains(note.row) ? SongStore.pitches[note.row] : 69
-            let ratio = pow(2.0, Double(pitch - 69) / 12.0)
-            let tail = recordings[note.instrument].map { Double($0.count) / format.sampleRate / ratio } ?? 0.60
-            return Double(note.step) * stepSeconds + tail + 0.03
-        }.max() ?? 0.63
-        // Only the home theme needs a rhythmically exact loop; the editor and
-        // exported songs retain their natural note tails and previous timing.
-        let duration = exactLoopSteps.map { max(minimumDuration, Double($0) * stepSeconds) }
-            ?? max(minimumDuration, song.loop
-                ? max(8 * stepSeconds, normalEnd)
-                : max(1.4 * stepSeconds, normalEnd))
+        var counters: [Instrument: Int] = [:]
+        let ordered = song.notes.enumerated().sorted { ($0.element.step, $0.offset) < ($1.element.step, $1.offset) }
+        let events = try ordered.compactMap { entry -> (note: MusicNote, frequency: Double, voice: [Float]?, frames: Int)? in
+            let note = entry.element
+            guard SongStore.pitches.indices.contains(note.row) else { return nil }
+            let pitch = SongStore.pitches[note.row]
+            let ratio = pow(2.0, Double(pitch - 69) / 12)
+            let voice = try InstrumentSamples.shared.voice(note.instrument, pitch: pitch, counters: &counters)
+            let frames = voice?.count ?? recordings[note.instrument].map { Int(ceil(Double($0.count) / ratio)) }
+                ?? Int(0.60 * format.sampleRate)
+            return (note, 440 * ratio, voice, frames)
+        }
+        let normalEnd = events.map { Double($0.note.step) * stepSeconds + Double($0.frames) / format.sampleRate + 0.03 }.max() ?? 0.63
+        let duration = max(minimumDuration, max((song.loop ? 8 : 1.4) * stepSeconds, normalEnd))
         let frameCount = AVAudioFrameCount(ceil(duration * format.sampleRate))
         let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)!
         buffer.frameLength = frameCount
         let samples = buffer.floatChannelData![0]
         for i in 0..<Int(frameCount) { samples[i] = 0 }
 
-        for note in song.notes {
-            guard SongStore.pitches.indices.contains(note.row) else { continue }
-            let frequency = 440.0 * pow(2.0,
-                Double(SongStore.pitches[note.row] - 69) / 12.0)
-            let offset = Int(Double(note.step) * stepSeconds * format.sampleRate)
-            let remaining = Int(frameCount) - offset
-            if remaining <= 0 { continue }
-            let noteDuration = recordings[note.instrument].map {
-                Double($0.count) / format.sampleRate / (frequency / 440.0)
-            } ?? 0.60
-            let sampleCount = min(remaining, Int(ceil(noteDuration * format.sampleRate)))
-            addNote(note.instrument, frequency: frequency, into: samples,
-                    offset: offset, count: sampleCount)
+        for event in events {
+            let offset = Int(Double(event.note.step) * stepSeconds * format.sampleRate)
+            let count = min(event.frames, Int(frameCount) - offset)
+            guard count > 0 else { continue }
+            if let voice = event.voice {
+                for i in 0..<count { samples[offset + i] += voice[i] }
+            } else {
+                addNote(event.note.instrument, frequency: event.frequency, into: samples, offset: offset, count: count)
+            }
         }
         for i in 0..<Int(frameCount) {
             // Soft limit stacked notes without harsh clipping.
             samples[i] = Float(tanh(Double(samples[i]) * 0.8))
-        }
-        if exactLoopSteps != nil {
-            // Fade only the final 15 ms to prevent a click at the home loop seam.
-            let fadeFrames = min(Int(frameCount), Int(format.sampleRate * 0.015))
-            if fadeFrames > 0 {
-                for fadeIndex in 0..<fadeFrames {
-                    let outputIndex = Int(frameCount) - fadeFrames + fadeIndex
-                    samples[outputIndex] *= Float(fadeFrames - fadeIndex - 1) / Float(fadeFrames)
-                }
-            }
         }
         return RenderResult(buffer: buffer, duration: Double(frameCount) / format.sampleRate,
                             stepSeconds: stepSeconds, lastStep: last)
@@ -446,59 +435,10 @@ final class PlinkaAudio: ObservableObject {
             return
         }
         let tau = Double.pi * 2
-        var seed: UInt32 = UInt32(8_411 + Int(f * 53))
-        func random() -> Double {
-            seed = 1_664_525 &* seed &+ 1_013_904_223
-            return Double(seed) / Double(UInt32.max) * 2 - 1
-        }
-
-        // Simple Karplus–Strong string: a plucked guitar behaves differently
-        // from a piano oscillator, even before we add recorded samples.
-        let period = max(12, Int((rate / f).rounded()))
-        var string = [Double](repeating: 0, count: period)
-        if instrument == .guitar {
-            for j in 0..<period {
-                let position = Double(j) / Double(period)
-                let pluck = position < 0.23 ? position / 0.23 : (1 - position) / 0.77
-                string[j] = (pluck * 2 - 1) * 0.7 + random() * 0.18
-            }
-        }
-
         for i in 0..<count {
             let t = Double(i) / rate
-            let fundamental = sin(tau * f * t)
             var value: Double
             switch instrument {
-            case .piano:
-                value = (fundamental * 0.78 + sin(tau * f * 2 * t) * 0.18)
-                    * exp(-5.5 * t)
-            case .xylophone:
-                value = (fundamental * 0.72 + sin(tau * f * 3 * t) * 0.22)
-                    * exp(-10.0 * t)
-            case .guitar:
-                let j = i % period
-                let next = (j + 1) % period
-                value = (string[j] + string[next]) * 0.5
-                string[j] = value * 0.996
-                value *= exp(-4.0 * t)
-            case .trumpet:
-                value = (sin(tau * f * t) * 0.55 +
-                         sin(tau * 2 * f * t) * 0.28 +
-                         sin(tau * 3 * f * t) * 0.11)
-                    * min(1, t * 33) * exp(-2.9 * t)
-            case .flute:
-                value = (fundamental * 0.90 + sin(tau * 2 * f * t) * 0.07)
-                    * min(1, t * 28) * exp(-2.9 * t)
-            case .bells:
-                value = (fundamental * 0.65 +
-                         sin(tau * 2.76 * f * t) * 0.24 +
-                         sin(tau * 4.05 * f * t) * 0.12) * exp(-4.3 * t)
-            case .synth:
-                value = (fundamental * 0.65 +
-                         sin(tau * f * 1.01 * t) * 0.35) * exp(-3.8 * t)
-            case .puppy, .chicken, .pig, .cow, .frog:
-                // Recorded sounds return above. Never substitute a drum oscillator.
-                value = 0
             case .kitten:
                 // A voiced meow: rising then falling pitch and a nasal overtone.
                 let phase = tau * f * (0.85 * t + 0.9 * t * t - t * t * t)
@@ -539,16 +479,9 @@ final class PlinkaAudio: ObservableObject {
                 // Continuous exponential down-glide: a soft cartoon "pew".
                 let phase = tau * f * 2.4 * (1 - exp(-9 * t)) / 9
                 value = (sin(phase) * 0.8 + sin(phase * 2) * 0.12) * exp(-8 * t)
-            case .drums:
-                if f < 420 {
-                    let phase = tau * (90 - 58 * min(t, 0.20)) * t
-                    let body = sin(phase) * exp(-18 * t)
-                    let knock = (0.35 * sin(3 * phase) + 0.20 * sin(5 * phase)) * exp(-29 * t)
-                    let beater = 0.22 * sin(tau * 970 * t) * exp(-95 * t)
-                    value = body + knock + beater
-                } else {
-                    value = random() * exp(-23 * t)
-                }
+            default:
+                // Recorded instruments have already been mixed above.
+                return
             }
             // A brief anti-click fade, then quick decay appropriate for
             // toy-like musical stickers.
@@ -630,3 +563,80 @@ extension PlinkaAudio {
     }
 }
 #endif
+
+/// Immutable PCM voices are reused across previews, playback and movie export.
+/// Only roots used by a song are decoded. Every playable pitch/take has one cached voice.
+@MainActor
+private final class InstrumentSamples {
+    static let shared = InstrumentSamples()
+    struct Zone: Decodable {
+        let file: String
+        let root: Int?
+    }
+    struct Patch: Decodable {
+        let zones: [Zone]
+        let release: Double?
+        let transpose: Int
+    }
+    private struct Key: Hashable {
+        let instrument: Instrument
+        let pitch: Int
+        let take: Int
+    }
+    private var patches: [String: Patch]?
+    private var voices: [Key: [Float]] = [:]
+    private let rate = 44_100.0
+
+    static func buffer(at url: URL) throws -> AVAudioPCMBuffer {
+        let file = try AVAudioFile(forReading: url, commonFormat: .pcmFormatFloat32, interleaved: false)
+        guard file.processingFormat.sampleRate == 44_100, file.processingFormat.channelCount == 1,
+              file.length > 0, let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat,
+                frameCapacity: AVAudioFrameCount(file.length)) else { throw CocoaError(.fileReadCorruptFile) }
+        try file.read(into: buffer)
+        guard buffer.frameLength > 0 else { throw CocoaError(.fileReadCorruptFile) }
+        return buffer
+    }
+
+    func voice(_ instrument: Instrument, pitch: Int, counters: inout [Instrument: Int]) throws -> [Float]? {
+        guard InstrumentFamily.all.instruments.contains(instrument) else { return nil }
+        let piece: Instrument = instrument == .drums ? (pitch < 69 ? .kick : .snare) : instrument
+        if patches == nil {
+            guard let url = Bundle.main.url(forResource: "Bank", withExtension: "json", subdirectory: "Sounds/Instruments")
+            else { throw CocoaError(.fileNoSuchFile) }
+            patches = try JSONDecoder().decode([String: Patch].self, from: Data(contentsOf: url))
+        }
+        guard let patch = patches?[piece.rawValue], !patch.zones.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+        let target = pitch + patch.transpose
+        let percussion = patch.zones[0].root == nil
+        let take = percussion ? counters[piece, default: 0] % patch.zones.count : 0
+        if percussion { counters[piece, default: 0] += 1 }
+        let key = Key(instrument: piece, pitch: percussion ? 0 : target, take: take)
+        if let cached = voices[key] { return cached }
+        let zone = percussion ? patch.zones[take] : patch.zones.min {
+            abs(($0.root ?? target) - target) < abs(($1.root ?? target) - target)
+        }!
+        guard let url = Bundle.main.url(forResource: zone.file, withExtension: nil, subdirectory: "Sounds/Instruments")
+        else { throw CocoaError(.fileNoSuchFile) }
+        let buffer = try Self.buffer(at: url)
+        let input = buffer.floatChannelData![0]
+        let length = Int(buffer.frameLength)
+        let ratio = pow(2.0, Double(target - (zone.root ?? target)) / 12.0)
+        let gate = 0.60
+        var frames = Int(ceil(Double(length) / ratio))
+        if let release = patch.release { frames = min(frames, Int((gate + release) * rate)) }
+        var samples = [Float](repeating: 0, count: frames)
+        for i in samples.indices {
+            let position = min(Double(length - 1), Double(i) * ratio)
+            let left = Int(position)
+            let fraction = Float(position - Double(left))
+            var value = input[left] + (input[min(left + 1, length - 1)] - input[left]) * fraction
+            if let release = patch.release, Double(i) > gate * rate {
+                let phase = min(1, (Double(i) / rate - gate) / release)
+                value *= Float(pow((1 + cos(.pi * phase)) / 2, 1.3))
+            }
+            samples[i] = value
+        }
+        voices[key] = samples
+        return samples
+    }
+}

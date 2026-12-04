@@ -28,3 +28,6 @@ staff position. All five recorded animal sources are listed as CC0 1.0.
 Credits are retained to acknowledge the creators; no endorsement is implied.
 
 Kitten and the musical/fun effects are synthesized by Pluki offline.
+
+PLUKI 2.0 INSTRUMENTS
+Acoustic recordings and sampled FM electric piano are used under Creative Commons CC0 1.0. Sources include Versilian Studios VCSL and VSCO 2 Community Edition (Sam Gossner, Simon Dalzell and contributors), FreePats Spanish Classical Guitar and FSBS Clean Electric Guitar, Mateusz Dąbrowski / FreePats tenor ukulele, Karoryfer Samples Black and Blue Basses and Gogodze Phu Vol II, and rbnuser’s MusicalBoxSingleNotes. Synth and Synth Pad are original Pluki patches. See the per-file manifest for sources and processing.

@@ -26,3 +26,11 @@ for source in json.loads((Path(__file__).resolve().parents[1] / "SOUND-SOURCES-1
     assert hashlib.sha256(data).hexdigest() == source["bundled_sha256"], source["instrument"]
 assert credits.count("CC0 1.0.") >= 5
 print("All five offline animal recordings and their credits are bundled.")
+
+bank = json.loads((root / "Instruments/Bank.json").read_text())
+assert len(bank) == 21  # Drums shares the independent kick and snare patches.
+zones = [zone for patch in bank.values() for zone in patch["zones"]]
+assert len(zones) == 169
+assert all((root / "Instruments" / zone["file"]).stat().st_size > 512 for zone in zones)
+assert (root / "HomeTheme.m4a").stat().st_size > 1024
+print("Instrument library and ensemble home theme are bundled.")

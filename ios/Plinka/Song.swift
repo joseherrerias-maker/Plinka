@@ -2,11 +2,40 @@ import SwiftUI
 import Foundation
 
 enum Instrument: String, Codable, CaseIterable, Identifiable {
-    case piano, xylophone, guitar, trumpet, flute, bells, synth, drums, puppy, kitten, chicken, pig, cow, frog, sparkle, boing, bubbles, whistle, laser
+    case piano, xylophone, guitar, trumpet, flute, bells, synth, drums
+    case electricPiano = "electric-piano"
+    case musicBox = "music-box"
+    case electricGuitar = "electric-guitar"
+    case bassGuitar = "bass-guitar"
+    case violin
+    case cello
+    case ukulele
+    case harp
+    case saxophone
+    case kick
+    case snare
+    case hiHat = "hi-hat"
+    case tambourine
+    case synthPad = "synth-pad"
+    case puppy, kitten, chicken, pig, cow, frog, sparkle, boing, bubbles, whistle, laser
 
     var id: String { rawValue }
     var label: String {
         switch self {
+        case .electricPiano: return "Electric Piano"
+        case .musicBox: return "Music Box"
+        case .electricGuitar: return "Electric Guitar"
+        case .bassGuitar: return "Bass Guitar"
+        case .violin: return "Violin"
+        case .cello: return "Cello"
+        case .ukulele: return "Ukulele"
+        case .harp: return "Harp"
+        case .saxophone: return "Saxophone"
+        case .kick: return "Kick"
+        case .snare: return "Snare"
+        case .hiHat: return "Hi-hat"
+        case .tambourine: return "Tambourine"
+        case .synthPad: return "Synth Pad"
         case .piano: return "Piano"
         case .xylophone: return "Xylophone"
         case .guitar: return "Guitar"
@@ -30,6 +59,20 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
     }
     var emoji: String {
         switch self {
+        case .electricPiano: return "🎹"
+        case .musicBox: return "🎶"
+        case .electricGuitar: return "🎸"
+        case .bassGuitar: return "🎸"
+        case .violin: return "🎻"
+        case .cello: return "🎻"
+        case .ukulele: return "🎸"
+        case .harp: return "🎶"
+        case .saxophone: return "🎷"
+        case .kick: return "🥁"
+        case .snare: return "🥁"
+        case .hiHat: return "🥁"
+        case .tambourine: return "🎶"
+        case .synthPad: return "🎹"
         case .piano: return "🎹"
         case .xylophone: return "🎼"
         case .guitar: return "🎸"
@@ -53,6 +96,20 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
     }
     var tint: Color {
         switch self {
+        case .electricPiano: return Color.mint
+        case .musicBox: return Color.orange
+        case .electricGuitar: return Color.red
+        case .bassGuitar: return Color.teal
+        case .violin: return Color.orange
+        case .cello: return Color.brown
+        case .ukulele: return Color.yellow
+        case .harp: return Color.orange
+        case .saxophone: return Color.yellow
+        case .kick: return Color.teal
+        case .snare: return Color.red
+        case .hiHat: return Color.yellow
+        case .tambourine: return Color.orange
+        case .synthPad: return Color.blue
         case .piano: return Color(red: 0.59, green: 0.49, blue: 0.88)
         case .xylophone: return Color(red: 1.00, green: 0.78, blue: 0.36)
         case .guitar: return Color(red: 1.00, green: 0.60, blue: 0.50)
@@ -72,6 +129,32 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
         case .bubbles: return Color.cyan
         case .whistle: return Color.mint
         case .laser: return Color.blue
+        }
+    }
+}
+
+enum InstrumentFamily: String, CaseIterable, Identifiable {
+    case all = "All Instruments", keys = "Keys & Mallets", strings = "Strings"
+    case winds = "Winds", percussion = "Percussion", electronic = "Electronic"
+    var id: Self { self }
+    var symbol: String {
+        switch self {
+        case .all: return "music.note.list"
+        case .keys: return "pianokeys"
+        case .strings: return "guitars"
+        case .winds: return "wind"
+        case .percussion: return "drum"
+        case .electronic: return "waveform"
+        }
+    }
+    var instruments: [Instrument] {
+        switch self {
+        case .all: return Array(Instrument.allCases.prefix { $0 != .puppy })
+        case .keys: return [.piano, .xylophone, .bells, .electricPiano, .musicBox]
+        case .strings: return [.guitar, .electricGuitar, .bassGuitar, .violin, .cello, .ukulele, .harp]
+        case .winds: return [.trumpet, .flute, .saxophone]
+        case .percussion: return [.drums, .kick, .snare, .hiHat, .tambourine]
+        case .electronic: return [.synth, .synthPad]
         }
     }
 }
@@ -234,15 +317,25 @@ struct SampleSong: Identifiable {
             phrase(phraseData.0, durations: phraseData.1, instrument: .piano,
                    start: index * 16)
         }
-        // Soft musical pulses give the melody bounce without drums or animals.
-        let accents = [0, 8, 16, 24, 32, 40].enumerated().map { index, step in
-            MusicNote(step: step, row: index.isMultiple(of: 2) ? 8 : 6,
-                      instrument: .xylophone)
-        }
+        // An editable staff arrangement of the home theme's piano hook and accompaniment.
+        let accents = [
+            MusicNote(step: 0, row: 8, instrument: .harp),
+            MusicNote(step: 5, row: 6, instrument: .ukulele),
+            MusicNote(step: 8, row: 7, instrument: .cello),
+            MusicNote(step: 13, row: 5, instrument: .harp),
+            MusicNote(step: 18, row: 8, instrument: .ukulele),
+            MusicNote(step: 21, row: 5, instrument: .harp),
+            MusicNote(step: 24, row: 6, instrument: .cello),
+            MusicNote(step: 29, row: 6, instrument: .harp),
+            MusicNote(step: 34, row: 8, instrument: .ukulele),
+            MusicNote(step: 37, row: 6, instrument: .harp),
+            MusicNote(step: 42, row: 6, instrument: .ukulele),
+            MusicNote(step: 46, row: 8, instrument: .harp)
+        ]
         let song = Song(title: "Pluki Theme", tempo: 132,
                         notes: decorate(melody, with: accents), sheetSteps: 48)
         return SampleSong(id: "pluki-theme",
-                          detail: "Original · joyful piano melody with gentle xylophone rhythm", song: song)
+                          detail: "Original · piano melody with harp, cello and ukulele", song: song)
     }
 
     private static var twinkle: Song {
