@@ -9,6 +9,20 @@ struct SongStoreChecks {
         let legacy = Song(title: "Existing draft", tempo: 125, loop: true,
                           notes: [MusicNote(step: 3, row: 4, instrument: .frog)])
         defaults.set(try JSONEncoder().encode(legacy), forKey: "plinka-native-song-v1")
+        precondition(Song().representativeInstrument == nil)
+        var cover = Song(notes: [MusicNote(step: 3, row: 1, instrument: .trumpet),
+                                 MusicNote(step: 0, row: 2, instrument: .bells)])
+        precondition(cover.representativeInstrument == .bells)
+        cover.notes.append(MusicNote(step: 5, row: 3, instrument: .trumpet))
+        precondition(cover.representativeInstrument == .trumpet)
+        cover.notes.append(MusicNote(step: 3, row: 4, instrument: .bells))
+        cover.notes[1].step = 3
+        precondition(cover.representativeInstrument == .bells)
+        cover.notes.reverse()
+        precondition(cover.representativeInstrument == .bells)
+        for sample in SampleSong.all {
+            precondition(sample.song.notes.contains { $0.instrument == sample.coverInstrument })
+        }
         let store = SongStore(defaults: defaults)
         precondition(store.song == legacy && store.hasUnsavedChanges)
         precondition(store.saveSong(named: "First"))

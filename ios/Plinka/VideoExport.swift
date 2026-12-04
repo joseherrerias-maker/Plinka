@@ -46,7 +46,7 @@ struct SongVideoExportView: View {
                                 model.saveToPhotos()
                             }
                         }
-                        .buttonStyle(.borderedProminent).tint(.green)
+                        .buttonStyle(.borderedProminent).tint(PlukiStyle.green)
                         .disabled(model.saving || model.saved)
                         if model.saving { ProgressView("Saving…") }
                         Button("Make another format") { model.clearPreview() }
@@ -59,7 +59,7 @@ struct SongVideoExportView: View {
                         Button("Cancel", role: .cancel) { model.cancel() }
                     } else {
                         Image(systemName: "music.note.tv.fill")
-                            .font(.system(size: 64)).foregroundStyle(.green).padding()
+                            .font(.system(size: 64)).foregroundStyle(PlukiStyle.green).padding()
                         Picker("Video format", selection: $shape) {
                             ForEach(VideoShape.allCases) { value in Text(value.rawValue).tag(value) }
                         }.pickerStyle(.segmented)
@@ -67,17 +67,19 @@ struct SongVideoExportView: View {
                             .multilineTextAlignment(.center).foregroundStyle(.secondary)
                         Button("Create video", systemImage: "video.fill") {
                             model.start(song: song, shape: shape)
-                        }.buttonStyle(.borderedProminent).tint(.green)
+                        }.buttonStyle(.borderedProminent).tint(PlukiStyle.green)
                             .disabled(song.notes.isEmpty)
                     }
                     if let message = model.message {
                         Text(message).font(.callout).multilineTextAlignment(.center)
                             .accessibilityLabel(message)
                     }
-                }.padding(24).frame(maxWidth: 560).frame(maxWidth: .infinity)
+                }.padding(20).studioSurface(radius: 24).padding(14).frame(maxWidth: 560).frame(maxWidth: .infinity)
             }
-            .background(Color(red: 1, green: 0.98, blue: 0.93))
+            .background(PlukiStyle.mint.ignoresSafeArea())
+            .foregroundStyle(PlukiStyle.ink)
             .navigationTitle("Export video")
+            .toolbar { ToolbarItem(placement: .principal) { StudioPageTitle(title: "Export video") } }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -329,14 +331,19 @@ private enum SongVideoRenderer {
 private struct VideoArtwork {
     let song: Song
     let size: CGSize
+    let reducedMotion = UIAccessibility.isReduceMotionEnabled
     let stickers: [Instrument: UIImage]
     let background: UIImage?
+    let last: Double
+    let notesByStep: [Int: [MusicNote]]
     private let ink = UIColor(red: 0.13, green: 0.22, blue: 0.34, alpha: 1)
     private let blue = UIColor(red: 0.13, green: 0.69, blue: 0.90, alpha: 1)
 
     init(song: Song, size: CGSize) {
         self.song = song
         self.size = size
+        last = Double(song.notes.map(\.step).max() ?? 0)
+        notesByStep = Dictionary(grouping: song.notes, by: \.step)
         stickers = Dictionary(uniqueKeysWithValues: Instrument.allCases.compactMap { instrument in
             UIImage(named: instrument.rawValue).map { (instrument, $0) }
         })
@@ -357,11 +364,11 @@ private struct VideoArtwork {
         let logo = CGRect(x: (size.width - 280) / 2, y: vertical ? 24 : 12, width: 280, height: vertical ? 72 : 60)
         UIColor.white.withAlphaComponent(0.82).setFill()
         UIBezierPath(roundedRect: logo, cornerRadius: 26).fill()
-        let green = UIColor(red: 0.20, green: 0.75, blue: 0.43, alpha: 1)
-        if let note = UIImage(systemName: "music.note", withConfiguration: UIImage.SymbolConfiguration(pointSize: 46, weight: .black)) {
-            drawImage(note.withTintColor(green, renderingMode: .alwaysOriginal),
-                      in: CGRect(x: logo.minX + 25, y: logo.midY - 27, width: 43, height: 54))
-        }
+        PlukiCharacter.draw(in: context,
+                            rect: CGRect(x: logo.minX + 12, y: logo.minY, width: 66, height: logo.height),
+                            beat: time * max(65, min(160, song.tempo)) / 60,
+                            blink: time.truncatingRemainder(dividingBy: 4.4) > 4.24,
+                            reduced: reducedMotion)
         text("pluki!", rect: CGRect(x: logo.minX + 79, y: logo.midY - 29, width: 180, height: 60), font: 46, centered: false)
         text(song.title, rect: CGRect(x: 50, y: vertical ? 110 : 80, width: size.width - 100, height: 54), font: vertical ? 30 : 25, centered: true)
         text("Made with pluki!", rect: CGRect(x: 24, y: paper.maxY + 12, width: size.width - 48, height: 36), font: 28.75, centered: true)
@@ -374,7 +381,6 @@ private struct VideoArtwork {
         let rowHeight = (bottom - top) / 8
         let cell: CGFloat = vertical ? 140 : 145
         let step = time / (30 / max(65, min(160, song.tempo)))
-        let last = Double(song.notes.map(\.step).max() ?? 0)
         let playStep = min(step, last + 0.6)
         let firstX = left + cell * 0.5
         let visible = right - firstX
@@ -382,7 +388,9 @@ private struct VideoArtwork {
         let offset = min(maxOffset, max(0, CGFloat(playStep) * cell - visible * 0.33))
         context.saveGState()
         context.clip(to: CGRect(x: left, y: paper.minY + 15, width: right - left, height: paper.height - 30))
-        for beat in 0..<song.stepCount {
+        let firstVisible = max(0, Int(floor((left - firstX + offset) / cell)) - 1)
+        let endVisible = min(song.stepCount, Int(ceil((right - firstX + offset) / cell)) + 2)
+        for beat in firstVisible..<endVisible {
             let x = firstX + CGFloat(beat) * cell - offset
             guard x >= left - cell, x <= right + cell else { continue }
             context.setStrokeColor(ink.withAlphaComponent(0.14).cgColor)
@@ -404,18 +412,20 @@ private struct VideoArtwork {
         context.setStrokeColor(blue.cgColor); context.setLineWidth(4)
         context.move(to: CGPoint(x: playX, y: paper.minY + 65))
         context.addLine(to: CGPoint(x: playX, y: paper.maxY - 35)); context.strokePath()
-        for note in song.notes {
-            let x = firstX + CGFloat(note.step) * cell - offset
-            guard x > left - cell, x < right + cell, let image = stickers[note.instrument] else { continue }
-            let age = step - Double(note.step)
-            let pulse: CGFloat = age >= 0 && age < 1 ? 1 + 0.12 * CGFloat(sin(age * .pi)) : 1
-            let length = min(cell * 0.80, rowHeight * 1.60) * pulse
-            let rect = CGRect(x: x - length / 2, y: top + CGFloat(note.row) * rowHeight - length / 2, width: length, height: length)
-            if age >= 0 && age < 1 {
-                blue.withAlphaComponent(0.18).setFill()
-                UIBezierPath(roundedRect: rect.insetBy(dx: -4, dy: -4), cornerRadius: 18).fill()
+        for column in firstVisible..<endVisible {
+            for note in notesByStep[column] ?? [] {
+                let x = firstX + CGFloat(note.step) * cell - offset
+                guard x > left - cell, x < right + cell, let image = stickers[note.instrument] else { continue }
+                let age = step - Double(note.step)
+                let pulse: CGFloat = age >= 0 && age < 1 ? 1 + 0.12 * CGFloat(sin(age * .pi)) : 1
+                let length = min(cell * 0.80, rowHeight * 1.60) * pulse
+                let rect = CGRect(x: x - length / 2, y: top + CGFloat(note.row) * rowHeight - length / 2, width: length, height: length)
+                if age >= 0 && age < 1 {
+                    blue.withAlphaComponent(0.18).setFill()
+                    UIBezierPath(roundedRect: rect.insetBy(dx: -4, dy: -4), cornerRadius: 18).fill()
+                }
+                drawImage(image, in: rect)
             }
-            drawImage(image, in: rect)
         }
         context.restoreGState()
         drawImage(ClefArtwork.image, in: CGRect(x: paper.minX + 10, y: top + rowHeight * 1.4, width: gutter - 17, height: rowHeight * 5.4))
@@ -468,6 +478,34 @@ enum VideoExportSmokeCheck {
                 generator.appliesPreferredTrackTransform = true
                 let (frame, _) = try await generator.image(at: CMTime(seconds: 6, preferredTimescale: 30))
                 try UIImage(cgImage: frame).pngData()?.write(to: documents.appendingPathComponent("\(shape.rawValue).png"))
+            }
+            if ProcessInfo.processInfo.arguments.contains("--check-full-songs"),
+               let twinkle = SampleSong.all.first(where: { $0.id == "twinkle" }) {
+                let url = try await SongVideoRenderer.export(song: twinkle.song, size: VideoShape.vertical.size) { _ in }
+                defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+                let destination = documents.appendingPathComponent("Twinkle.mp4")
+                try? FileManager.default.removeItem(at: destination)
+                try FileManager.default.copyItem(at: url, to: destination)
+            }
+            if ProcessInfo.processInfo.arguments.contains("--check-long-export") {
+                var longSong = Song(title: "500 beat export", tempo: 160, sheetSteps: Song.maximumSteps)
+                longSong.notes = (0..<Song.maximumSteps).map { step in
+                    MusicNote(step: step, row: step % 9, instrument: step.isMultiple(of: 3) ? .bells : .piano)
+                }
+                let url = try await SongVideoRenderer.export(song: longSong, size: VideoShape.landscape.size) { _ in }
+                defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+                let asset = AVURLAsset(url: url)
+                let seconds = try await asset.load(.duration).seconds
+                guard seconds > 187, seconds < 189 else { throw SongVideoError.failed }
+                let generator = AVAssetImageGenerator(asset: asset)
+                generator.requestedTimeToleranceBefore = .zero
+                generator.requestedTimeToleranceAfter = .zero
+                for (index, t) in [0.0, 93.75, 187.25].enumerated() {
+                    let (frame, _) = try await generator.image(at: CMTime(seconds: t, preferredTimescale: 30))
+                    try UIImage(cgImage: frame).pngData()?.write(to: documents.appendingPathComponent("long-\(index).png"))
+                }
+                try "PASS: 1,000 notes / 500 beats, \(seconds)s, audio/video tracks and start/middle/end frames."
+                    .write(to: documents.appendingPathComponent("long-export.txt"), atomically: true, encoding: .utf8)
             }
             // Cancel after the first frame and ensure the renderer never returns a partial movie.
             let cancelled = Task { try await SongVideoRenderer.export(song: song, size: VideoShape.vertical.size) { _ in } }

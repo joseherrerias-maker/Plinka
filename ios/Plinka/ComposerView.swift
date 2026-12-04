@@ -1,21 +1,17 @@
 import SwiftUI
 import UIKit
 import StoreKit
+import AVFoundation
 import CoreText
 import UniformTypeIdentifiers
-
-private enum PlukiStyle {
-    static let ink = Color(red: 0.13, green: 0.22, blue: 0.34)
-    static let green = Color(red: 0.20, green: 0.75, blue: 0.43)
-    static let blue = Color(red: 0.13, green: 0.69, blue: 0.90)
-    static let paper = Color(red: 1, green: 0.98, blue: 0.93)
-}
 
 struct ComposerView: View {
     @StateObject private var store = SongStore()
     @StateObject private var audio = PlinkaAudio()
     @Environment(\.scenePhase) private var scenePhase
     @State private var showHome = true
+    @State private var studioVisible = !StudioOpening.hasPlayed
+    @State private var audioInterrupted = false
     @State private var confirmClear = false
     @State private var showSongMenu = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -43,8 +39,6 @@ struct ComposerView: View {
     @State private var showVideoExport = false
     @State private var saveTitle = ""
     @FocusState private var saveNameFocused: Bool
-    @State private var pendingDelete: SavedSong?
-    @State private var confirmDelete = false
     @State private var soundGroup: SoundGroup = .instruments
 
     #if DEBUG
@@ -52,7 +46,7 @@ struct ComposerView: View {
     #endif
 
     private var versionLabel: String {
-        let build = Bundle.main.object(forInfoDictionaryKey: "PlukiReleaseBuild") as? String ?? "?"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         return "Build \(build)"
     }
 
@@ -62,11 +56,31 @@ struct ComposerView: View {
                 // Keep the composer mounted so Home/Continue preserves its scroll position.
                 composerContent
                     .opacity(showHome ? 0 : 1)
-                    .allowsHitTesting(!showHome && !showSongMenu)
-                    .accessibilityHidden(showHome || showSongMenu)
-                if showHome {
+                    .allowsHitTesting(!studioVisible && !showHome && !showSongMenu)
+                    .accessibilityHidden(studioVisible || showHome || showSongMenu)
+                if showHome && !studioVisible {
                     homeScreen(size: geometry.size)
                         .accessibilityHidden(showSongMenu)
+                }
+                if studioVisible {
+                    ZStack {
+                        Color("StudioLaunchBackground").ignoresSafeArea()
+                        Image("PebblesoftLogo").resizable().scaledToFit()
+                            .frame(width: min(520, geometry.size.width * 0.82))
+                            .accessibilityLabel("Pebblesoft Apps")
+                    }
+                    .transition(.opacity)
+                    .task(id: scenePhase == .active) {
+                        guard scenePhase == .active else { return }
+                        if !StudioOpening.hasPlayed {
+                            StudioOpening.hasPlayed = true
+                            audio.playStudioIdent()
+                            try? await Task.sleep(for: .milliseconds(1220))
+                        }
+                        guard !Task.isCancelled else { return }
+                        audio.stopStudioIdent()
+                        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.24)) { studioVisible = false }
+                    }
                 }
                 if showSongMenu {
                     songMenuOverlay(size: geometry.size)
@@ -76,12 +90,8 @@ struct ComposerView: View {
         }
         // Artwork fills the scene, while interactive controls stay inside the
         // system-provided safe region (asymmetric on iPhone Duo when closed).
-        .background {
-            Image("studio-room")
-                .resizable().scaledToFill()
-                .overlay(.white.opacity(showHome ? 0.18 : 0.12))
-                .ignoresSafeArea()
-        }
+        .background { StudioBackdrop() }
+        .preferredColorScheme(.light)
         .foregroundStyle(PlukiStyle.ink)
         .overlay(alignment: .topLeading) {
             #if DEBUG
@@ -94,7 +104,6 @@ struct ComposerView: View {
         .task {
             if scenePhase == .active {
                 ReviewMilestone.recordDay()
-                if showHome { audio.startHomeTheme() }
             }
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--parent-keypad-check") {
@@ -109,11 +118,16 @@ struct ComposerView: View {
             await runVisualTourIfRequested()
             #endif
         }
-        .onChange(of: showHome) { _, isHome in
-            if isHome && scenePhase == .active {
-                audio.startHomeTheme()
-            } else {
-                audio.stopHomeTheme()
+        .onChange(of: shouldPlayTheme, initial: true) { _, allowed in
+            if allowed { audio.startHomeTheme() }
+            else { audio.stopHomeTheme(fade: !showSongs && !showSamples && scenePhase == .active && !audioInterrupted) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { note in
+            guard let type = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt else { return }
+            audioInterrupted = type == AVAudioSession.InterruptionType.began.rawValue
+            if audioInterrupted {
+                audio.stopStudioIdent()
+                audio.suspendPlayback()
             }
         }
         .fullScreenCover(isPresented: $showRename, onDismiss: { renameFocused = false }) { renameSongSheet }
@@ -183,18 +197,26 @@ struct ComposerView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 ReviewMilestone.recordDay()
-                if showHome { audio.startHomeTheme() }
             } else {
                 audio.stopHomeTheme(fade: false)
             }
+            if phase != .active {
+                audio.stopStudioIdent()
+                audio.stopLibraryPreview()
+            }
             if phase == .background {
-                audio.pause()
+                audio.suspendPlayback()
                 parentApproved = false
                 openImportAfterSettingsDismiss = false
                 openExportAfterSettingsDismiss = false
                 settingsPath.removeAll()
             }
         }
+    }
+
+    private var shouldPlayTheme: Bool {
+        showHome && !studioVisible && !showSongs && !showSamples && !showSettings &&
+            !showImport && !showProjectExport && !confirmImport && audio.previewID == nil && !audioInterrupted && scenePhase == .active
     }
 
     private func receiveSongFile(_ result: Result<[URL], Error>) {
@@ -231,6 +253,7 @@ struct ComposerView: View {
                     Text("Updates the current song title. Use Save song to keep it in your saved projects.")
                 }
             }
+            .studioPage()
             .navigationTitle("Rename song")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -272,6 +295,7 @@ struct ComposerView: View {
                     Text("Keep this song on this device. Use a different name to save a new copy.")
                 }
             }
+            .studioPage()
             .navigationTitle("Save song")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -332,128 +356,96 @@ struct ComposerView: View {
             }
             .padding(padding)
             .frame(width: geometry.size.width, height: geometry.size.height, alignment: .top)
-            .background {
-                Image("studio-room").resizable().scaledToFill()
-                    .overlay(.white.opacity(0.12)).ignoresSafeArea()
-            }
+            .background { StudioBackdrop() }
             .clipped()
         }
     }
 
-    private func homeBrand(compact: Bool) -> some View {
-        VStack(spacing: compact ? 6 : 12) {
-            wordmark(small: compact)
-            Text("Your little music studio")
-                .font(.system(compact ? .callout : .title3, design: .rounded, weight: .bold))
-                .multilineTextAlignment(.center)
+    private func homeBrand(height: CGFloat) -> some View {
+        VStack(spacing: 5) {
+            HStack(spacing: 5) {
+                Image(systemName: "music.note").foregroundStyle(PlukiStyle.green)
+                Text("pluki!").tracking(-2)
+            }.font(.system(size: height < 110 ? 34 : 48, weight: .black, design: .rounded))
+                .accessibilityLabel("Pluki")
+            Text("Your little music studio").font(.system(.headline, design: .rounded))
+            ZStack(alignment: .bottom) {
+                Ellipse().fill(PlukiStyle.ink.opacity(0.09))
+                    .frame(width: height * 0.54, height: max(4, height * 0.045))
+                PlukiMascot(dancing: audio.homeIsPlaying, beat: audio.homeBeat)
+                    .frame(width: height * 0.92, height: height)
+            }.padding(.top, 5)
         }
-        .padding(compact ? 12 : 20)
-        .background(PlukiStyle.paper.opacity(0.86), in: RoundedRectangle(cornerRadius: compact ? 22 : 28))
     }
 
     private func homeScreen(size: CGSize) -> some View {
-        // Use the available SwiftUI safe-area viewport, not a hardcoded
-        // Duo model, orientation, or UIScreen size. Folding resizes this view.
-        let compact = size.height < 790 && size.width < 540
+        let wide = size.height < 500 && size.width >= 540
+        let hero = min(240, max(92, size.height * (wide ? 0.37 : 0.25)))
         return ScrollView {
             Group {
-                if size.height < 500 && size.width >= 540 {
-                    HStack(alignment: .top, spacing: 14) {
-                        homeBrand(compact: true).frame(maxWidth: 200)
-                        homeMenu(compact: true).frame(maxWidth: 340)
+                if wide {
+                    HStack(spacing: 28) {
+                        homeBrand(height: hero)
+                        homeMenu.frame(maxWidth: 360)
                     }
                 } else {
-                    VStack(spacing: compact ? 12 : 24) {
-                        homeBrand(compact: compact)
-                        homeMenu(compact: compact)
+                    VStack(spacing: min(26, size.height * 0.027)) {
+                        homeBrand(height: hero)
+                        homeMenu.frame(maxWidth: 420)
                     }
                 }
             }
-            .padding(compact || size.height < 500 ? 12 : 24)
-            .frame(maxWidth: .infinity)
-            .frame(minHeight: size.height)
-        }
+            .padding(18).frame(maxWidth: .infinity, minHeight: size.height)
+        }.scrollBounceBehavior(.basedOnSize)
     }
 
-    private func homeMenu(compact: Bool) -> some View {
-        VStack(spacing: compact ? 3 : 6) {
+    private var homeMenu: some View {
+        VStack(spacing: 12) {
             Button {
-                if store.hasMeaningfulDraft { showHome = false }
-                else { startNewSong() }
+                if store.hasMeaningfulDraft { showHome = false } else { startNewSong() }
             } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: store.hasMeaningfulDraft ? "play.fill" : "music.note")
-                        .font(.system(size: 26, weight: .bold))
-                        .frame(width: 48, height: 48)
-                        .background(.white.opacity(0.20), in: RoundedRectangle(cornerRadius: 14))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(store.hasMeaningfulDraft ? "Continue song" : "Make music")
-                            .font(.system(.title3, design: .rounded, weight: .bold))
-                        Text(store.hasMeaningfulDraft ? "Pick up your melody" : "Create your own melody")
-                            .font(.system(.caption, design: .rounded, weight: .medium))
-                            .opacity(0.9)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .foregroundStyle(.white)
-                .padding(compact ? 10 : 12)
-                .frame(maxWidth: .infinity, minHeight: compact ? 68 : 72)
-                .background(PlukiStyle.green.gradient, in: RoundedRectangle(cornerRadius: 20))
-                .contentShape(RoundedRectangle(cornerRadius: 20))
+                Label("Make Music", systemImage: "play.fill")
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 64)
+                    .studioSurface(PlukiStyle.green, radius: 32)
             }
-            .buttonStyle(.plain)
             .accessibilityIdentifier("home-primary-action")
-            if store.hasMeaningfulDraft {
-                homeSecondaryRow("New song", icon: "plus.circle.fill", color: PlukiStyle.green, compact: compact) { startNewSong() }
+            .accessibilityHint(store.hasMeaningfulDraft ? "Continue your current song" : "Create a new melody")
+            HStack(spacing: 12) {
+                homeTile("My Songs", symbol: "folder.fill", surface: PlukiStyle.honey, ink: Color(red: 0.66, green: 0.36, blue: 0.01)) {
+                    audio.stop(); showSongs = true
+                }
+                homeTile("Sample Songs", symbol: "music.note.list", surface: PlukiStyle.lavender, ink: Color(red: 0.42, green: 0.25, blue: 0.66)) {
+                    audio.stop(); showSamples = true
+                }
             }
-            Divider().padding(.horizontal, 8)
-            homeSecondaryRow("Open song", icon: "folder.fill", color: .orange, compact: compact) {
-                audio.stop(); showSongs = true
-            }
-            homeSecondaryRow("Samples", icon: "music.note.list", color: .purple, compact: compact) {
-                audio.stop(); showSamples = true
-            }
-            homeSecondaryRow("Help & About", icon: "info.circle.fill", color: PlukiStyle.blue, compact: compact) {
-                showSettings = true
-            }
-        }
-        .padding(compact ? 10 : 12)
-        .frame(maxWidth: 340)
-        .background(PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 28))
-        .overlay(RoundedRectangle(cornerRadius: 28).stroke(.white.opacity(0.9), lineWidth: 2))
-        .shadow(color: PlukiStyle.ink.opacity(0.15), radius: 14, y: 6)
+            HStack {
+                if store.hasMeaningfulDraft {
+                    Button { startNewSong() } label: { Label("New song", systemImage: "plus").padding(.horizontal, 12).frame(minHeight: 44).studioSurface(radius: 22) }
+                }
+                Spacer()
+                Button { showSettings = true } label: {
+                    Label("Help & About", systemImage: "info.circle.fill")
+                        .padding(.horizontal, 12).frame(minHeight: 44).studioSurface(radius: 22)
+                }
+            }.font(.system(.footnote, design: .rounded, weight: .semibold))
+        }.buttonStyle(StudioPress())
     }
 
-    private func homeSecondaryRow(_ title: String, icon: String, color: Color,
-                                  compact: Bool, action: @escaping () -> Void) -> some View {
+    private func homeTile(_ title: String, symbol: String, surface: Color, ink: Color,
+                          action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: 12) {
-                Image(systemName: icon)
-                    .font(.system(size: compact ? 21 : 23, weight: .semibold))
-                    .foregroundStyle(color)
-                    .frame(width: compact ? 46 : 52, height: compact ? 46 : 52)
-                    .background(color.opacity(0.16), in: RoundedRectangle(cornerRadius: 15))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 15)
-                            .strokeBorder(.white.opacity(0.55), lineWidth: 1)
-                    }
-                Text(title)
-                    .font(.system(.headline, design: .rounded, weight: .bold))
-                    .foregroundStyle(PlukiStyle.ink)
-                Spacer(minLength: 0)
+            VStack(spacing: 6) {
+                Image(systemName: symbol).font(.system(size: 30, weight: .semibold)).foregroundStyle(ink)
+                Text(title).font(.system(.headline, design: .rounded, weight: .bold))
             }
-            .padding(.horizontal, 7)
-            .frame(maxWidth: .infinity, minHeight: compact ? 54 : 62)
-            .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 16))
-            .contentShape(RoundedRectangle(cornerRadius: 16))
+            .padding(8).frame(maxWidth: .infinity, minHeight: 82).studioSurface(surface, radius: 22)
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("home-\(title.lowercased().replacingOccurrences(of: " ", with: "-"))")
     }
 
     private func songMenuOverlay(size: CGSize) -> some View {
         ZStack {
-            Color.black.opacity(0.15)
+            PlukiStyle.mint.opacity(0.45)
                 .contentShape(Rectangle())
                 .onTapGesture { dismissSongMenu() }
                 .accessibilityHidden(true)
@@ -483,7 +475,7 @@ struct ComposerView: View {
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .background(PlukiStyle.blue.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(StudioPress())
                     .accessibilityLabel("Rename song, \(store.song.title)")
                     .accessibilityIdentifier("rename-song")
                     navigationActions(inSong: true)
@@ -494,10 +486,10 @@ struct ComposerView: View {
                     }
                 }.padding(14)
             }
-            .frame(width: min(360, size.width - 24), height: min(470, max(100, size.height - 24)))
+            .frame(width: min(360, size.width - 24), height: min(640, max(100, size.height - 24)))
             .background(PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 28))
-            .overlay(RoundedRectangle(cornerRadius: 28).stroke(.white.opacity(0.9), lineWidth: 2))
-            .shadow(color: PlukiStyle.ink.opacity(0.18), radius: 16, y: 7)
+            .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(.white.opacity(0.65)))
+            .shadow(color: PlukiStyle.ink.opacity(0.12), radius: 8, y: 4)
             .accessibilityAddTraits(.isModal)
             .accessibilityAction(.escape) { dismissSongMenu() }
         }
@@ -553,12 +545,7 @@ struct ComposerView: View {
         Group {
             if compactLandscape {
                 HStack(spacing: 6) {
-                    Image(systemName: "music.note")
-                        .font(.system(size: 25, weight: .black))
-                        .foregroundStyle(PlukiStyle.green)
-                        .frame(width: 44, height: 44)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 15))
-                        .accessibilityLabel("Pluki")
+                    editorBrand(compact: true)
                     Spacer(minLength: 0)
                     transport(showRestart: false)
                     editButtons(showClear: false)
@@ -567,16 +554,7 @@ struct ComposerView: View {
             } else if narrow {
                 VStack(spacing: 6) {
                     HStack {
-                        if iconOnlyBrand {
-                            Image(systemName: "music.note")
-                                .font(.system(size: 25, weight: .black))
-                                .foregroundStyle(PlukiStyle.green)
-                                .frame(width: 44, height: 44)
-                                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 15))
-                                .accessibilityLabel("Pluki")
-                        } else {
-                            wordmark(small: true)
-                        }
+                        editorBrand(compact: iconOnlyBrand)
                         Spacer(minLength: 4)
                         editButtons()
                     }
@@ -587,7 +565,7 @@ struct ComposerView: View {
                 }
             } else {
                 HStack(spacing: short ? 8 : 18) {
-                    wordmark(small: short)
+                    editorBrand(compact: short)
                     Spacer(minLength: 0)
                     transport()
                     tempo(compact: short)
@@ -597,16 +575,17 @@ struct ComposerView: View {
         }
     }
 
-    private func wordmark(small: Bool) -> some View {
-        HStack(spacing: 5) {
-            Image(systemName: "music.note").foregroundStyle(PlukiStyle.green)
-            Text("pluki!").tracking(-1).fixedSize(horizontal: true, vertical: false)
+    private func editorBrand(compact: Bool) -> some View {
+        HStack(spacing: 0) {
+            let hidden = showHome || showSongs || showSamples || studioVisible
+            PlukiMascot(dancing: !hidden && audio.isPlaying && !audio.isPaused && audio.previewID == nil,
+                        beat: audio.playbackBeat, finished: hidden ? nil : audio.finishedAt, calm: hidden)
+                .frame(width: compact ? 23 : 36, height: compact ? 35 : 46)
+            Text("pluki!").tracking(-1)
+                .font(.system(size: compact ? 18 : 27, weight: .black, design: .rounded))
         }
-        .font(.system(size: small ? 25 : 35, weight: .black, design: .rounded))
-        .padding(.horizontal, small ? 10 : 18)
-        .frame(height: small ? 44 : 62)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
-        .accessibilityLabel("Pluki")
+        .padding(.horizontal, compact ? 4 : 9).frame(minHeight: 44)
+        .studioSurface(radius: 16).accessibilityLabel("Pluki")
     }
 
     private func transport(showRestart: Bool = true) -> some View {
@@ -621,11 +600,11 @@ struct ComposerView: View {
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(.white)
                     .frame(width: 48, height: 48)
-                    .background(PlukiStyle.green.gradient, in: Circle())
+                    .background(PlukiStyle.green, in: Circle())
                     .overlay(Circle().strokeBorder(.white.opacity(0.6), lineWidth: 2))
                     .shadow(color: PlukiStyle.green.opacity(0.3), radius: 4, y: 3)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(StudioPress())
             .disabled(store.song.notes.isEmpty)
             .opacity(store.song.notes.isEmpty ? 0.5 : 1)
             .accessibilityLabel(audio.isPaused ? "Resume" : (audio.isPlaying ? "Pause" : "Play"))
@@ -684,7 +663,7 @@ struct ComposerView: View {
             }
             .padding(6)
             .contentShape(RoundedRectangle(cornerRadius: 16))
-        }.buttonStyle(.plain)
+        }.buttonStyle(StudioPress())
     }
 
     private func openSample(_ sample: SampleSong) {
@@ -697,29 +676,14 @@ struct ComposerView: View {
         showSamples = false
     }
 
-    private var samplesView: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(SampleSong.all) { sample in
-                        Button {
-                            openSample(sample)
-                        } label: {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(sample.song.title).font(.headline)
-                                Text(sample.detail).font(.subheadline).foregroundStyle(.secondary)
-                                Text("\(sample.song.stepCount / 8) measures")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 6)
-                        }
-                    }
-                } footer: {
-                    Text("Open a starter, press Play, and make it yours. Save keeps your own copy; the samples always stay available.")
-                }
-            }
-            .navigationTitle("Samples")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showSamples = false } } }
-        }
+    private var samplesView: some View { library(.samples) }
+
+    private func library(_ collection: SongLibrary.Collection) -> some View {
+        SongLibrary(collection: collection, store: store, audio: audio, newSong: {
+            audio.stopLibraryPreview()
+            startNewSong()
+            showSongs = false
+        }, openSaved: openSavedSong, openSample: openSample)
     }
 
     private func openSavedSong(_ saved: SavedSong) {
@@ -732,64 +696,20 @@ struct ComposerView: View {
         showSongs = false
     }
 
-    private var savedSongsView: some View {
-        NavigationStack {
-            List {
-                if store.savedSongs.isEmpty {
-                    ContentUnavailableView("No saved songs yet", systemImage: "music.note.list",
-                        description: Text("Choose Save from the song menu to keep your melody."))
-                }
-                ForEach(store.savedSongs) { saved in
-                    HStack {
-                    Button { openSavedSong(saved) } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(saved.song.title).font(.headline)
-                            Text("\(saved.song.notes.count) notes · \(Int(saved.song.tempo)) BPM")
-                                .font(.subheadline).foregroundStyle(.secondary)
-                            if saved.isRecovery == true {
-                                Label("Recovered draft", systemImage: "arrow.uturn.backward.circle")
-                                    .font(.caption.bold()).foregroundStyle(PlukiStyle.blue)
-                            }
-                            Text(saved.savedAt, style: .date).font(.caption).foregroundStyle(.secondary)
-                        }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                    }.buttonStyle(.borderless)
-                    Button(role: .destructive) {
-                        pendingDelete = saved
-                        confirmDelete = true
-                    } label: {
-                        Image(systemName: "trash").frame(width: 44, height: 44)
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("Delete \(saved.song.title)")
-                    }
-                }
-            }
-            .alert("Delete saved song?", isPresented: $confirmDelete) {
-                Button("Delete", role: .destructive) {
-                    if let saved = pendingDelete { store.deleteSavedSong(id: saved.id) }
-                    pendingDelete = nil
-                }
-                Button("Cancel", role: .cancel) { pendingDelete = nil }
-            } message: {
-                Text("Remove \"\(pendingDelete?.song.title ?? "this song")\" from saved songs? This cannot be undone. Your current melody will stay open.")
-            }
-            .navigationTitle("Open song")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showSongs = false } } }
-        }
-    }
+    private var savedSongsView: some View { library(.saved) }
 
     private func tool(_ icon: String, title: String, disabled: Bool = false, selected: Bool = false,
                       action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon).font(.system(size: 18, weight: .bold))
                 .frame(width: 44, height: 44)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 15))
+                .studioSurface(radius: 14)
                 .overlay(RoundedRectangle(cornerRadius: 15)
                     .fill(selected ? PlukiStyle.green.opacity(0.22) : .clear))
                 .overlay(RoundedRectangle(cornerRadius: 15)
                     .strokeBorder(selected ? PlukiStyle.green : .clear, lineWidth: 2))
         }
-        .buttonStyle(.plain).disabled(disabled).opacity(disabled ? 0.4 : 1)
+        .buttonStyle(StudioPress()).disabled(disabled).opacity(disabled ? 0.52 : 1)
         .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
@@ -806,7 +726,7 @@ struct ComposerView: View {
         }
         .padding(.horizontal, 8)
         .frame(minWidth: compact ? 82 : 95, maxWidth: compact ? 155 : 240, minHeight: 44)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 15))
+        .studioSurface(radius: 14)
     }
 
     private func instrumentTray(short: Bool) -> some View {
@@ -815,22 +735,22 @@ struct ComposerView: View {
                 HStack(spacing: 6) {
                     ForEach(SoundGroup.allCases) { group in
                         Button {
-                            withAnimation(.easeInOut(duration: 0.3)) {
+                            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.22)) {
                                 proxy.scrollTo(group.instruments[0], anchor: .leading)
                             }
                         } label: {
                             Label(group.rawValue, systemImage: group.icon)
                                 .font(.system(size: short ? 11 : 12, weight: .bold, design: .rounded))
-                                .frame(maxWidth: .infinity, minHeight: short ? 24 : 28)
-                                .background(soundGroup == group ? PlukiStyle.blue.opacity(0.16) : .clear,
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .background(soundGroup == group ? PlukiStyle.selected : .clear,
                                             in: Capsule())
                                 .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(StudioPress())
                         .disabled(audio.isPlaying)
                         .accessibilityAddTraits(soundGroup == group ? [.isSelected] : [])
                     }
-                }.padding(.horizontal, 8).padding(.top, 4)
+                }.padding(.horizontal, 8).padding(.top, short ? 1 : 2)
                 GeometryReader { geometry in
                     let cardWidth: CGFloat = max(short ? 72 : 92, (geometry.size.width - 72) / 8)
                     let funWidth = CGFloat(SoundGroup.fun.instruments.count) * (cardWidth + 8) - 8
@@ -844,19 +764,19 @@ struct ComposerView: View {
                                 } label: {
                                     VStack(spacing: 0) {
                                         InstrumentSticker(instrument: instrument)
-                                            .frame(height: short ? 41 : 74)
+                                            .frame(height: short ? 31 : 66)
                                         Text(instrument.label)
                                             .font(.system(size: short ? 10 : 12, weight: .bold, design: .rounded))
                                             .lineLimit(1)
                                     }
-                                    .frame(width: cardWidth, height: short ? 56 : 98)
+                                    .frame(width: cardWidth, height: short ? 44 : 86)
                                     .background(store.chosen == instrument && !store.erasing
-                                        ? Color(red: 0.86, green: 0.97, blue: 1) : instrument.tint.opacity(0.16),
+                                        ? PlukiStyle.selected : instrument.tint.opacity(0.085),
                                         in: RoundedRectangle(cornerRadius: 15))
                                     .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(
                                         store.chosen == instrument && !store.erasing ? PlukiStyle.blue : .clear, lineWidth: 2))
                                 }
-                                .buttonStyle(.plain).disabled(audio.isPlaying)
+                                .buttonStyle(StudioPress()).disabled(audio.isPlaying)
                                 .id(instrument)
                                 .background(GeometryReader { card in
                                     Color.clear.preference(key: SoundPositionKey.self, value: [
@@ -866,7 +786,7 @@ struct ComposerView: View {
                                 .accessibilityLabel(instrument.label)
                                 .accessibilityAddTraits(store.chosen == instrument ? [.isSelected] : [])
                             }
-                        }.padding(.horizontal, 8).padding(.vertical, 4)
+                        }.padding(.horizontal, 8).padding(.vertical, short ? 1 : 3)
                             .padding(.trailing, endPadding)
                     }
                     .coordinateSpace(name: "soundTray")
@@ -894,78 +814,82 @@ struct ComposerView: View {
 
     private var settings: some View {
         NavigationStack(path: $settingsPath) {
-            Form {
-                Section("Help") {
-                    NavigationLink { PlukiHelpView() } label: {
-                        Label("How to play & help", systemImage: "questionmark.circle.fill")
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    StudioSection {
+                        NavigationLink { PlukiHelpView() } label: {
+                            StudioRowLabel(title: "How to play & help", symbol: "questionmark.circle.fill", color: PlukiStyle.blue)
+                        }
+                        Divider()
+                        Button { parentApproved = false; parentCheck = true } label: {
+                            StudioRowLabel(title: "For parents", symbol: "person.2.fill", color: .indigo)
+                        }
                     }
-                }
-                if let error = audio.audioError { Section { Text(error).foregroundStyle(.red) } }
-                Section {
-                    Button { parentApproved = false; parentCheck = true } label: {
-                        Label("For parents", systemImage: "person.2.fill")
-                    }
-                }
-                Section("About Pluki") {
-                    VStack(alignment: .leading, spacing: 2) {
+                    if let error = audio.audioError { Text(error).foregroundStyle(.red) }
+                    StudioSection(title: "About Pluki") {
                         Text("Developed by").font(.caption).foregroundStyle(.secondary)
-                        Image("PebblesoftLogo")
-                            .resizable().scaledToFit()
-                            .frame(maxWidth: 240, maxHeight: 110)
-                            .accessibilityLabel("Pebblesoft Apps")
+                        Image("PebblesoftLogo").resizable().scaledToFit()
+                            .frame(maxWidth: 180, maxHeight: 78).accessibilityLabel("Pebblesoft Apps")
+                        Text(versionLabel).font(.subheadline).foregroundStyle(.secondary)
+                        Divider().padding(.vertical, 4)
+                        NavigationLink { PlukiPrivacyView() } label: {
+                            StudioRowLabel(title: "Privacy policy", symbol: "hand.raised.fill", color: PlukiStyle.blue)
+                        }
+                        Divider()
+                        NavigationLink {
+                            ScrollView { Text(soundCredits).font(.footnote).textSelection(.enabled).padding() }
+                                .background(PlukiStyle.paper.ignoresSafeArea()).navigationTitle("Sound credits")
+                        } label: {
+                            StudioRowLabel(title: "Sound credits", symbol: "music.note", color: .purple)
+                        }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(versionLabel).foregroundStyle(.secondary)
-                    NavigationLink { PlukiPrivacyView() } label: {
-                        Label("Privacy policy", systemImage: "hand.raised.fill")
-                    }
-                    NavigationLink("Sound credits") {
-                        ScrollView {
-                            Text(soundCredits).font(.footnote).textSelection(.enabled).padding()
-                        }.navigationTitle("Sound credits")
-                    }
-                }
-            }
+                }.padding(16).frame(maxWidth: 650).frame(maxWidth: .infinity)
+            }.buttonStyle(StudioPress())
             .navigationDestination(for: SettingsRoute.self) { route in
                 switch route {
                 case .contact: PlukiContactView()
                 case .parents:
-                    List {
-                        Text("Songs stay on this device. You can export a song as a video from the song menu.")
-                        Section {
-                            Button {
-                                audio.stop()
-                                do {
-                                    projectExportDocument = try PlukiProjectDocument(song: store.song)
-                                    projectExportFilename = PlukiProjectDocument.filename(for: store.song.title)
-                                    openExportAfterSettingsDismiss = true
-                                    showSettings = false
-                                } catch {
-                                    projectExportError = error.localizedDescription
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 18) {
+                            Label("Songs stay on this device. You can export a song as a video from the song menu.", systemImage: "internaldrive")
+                                .font(.subheadline).padding(12).studioSurface(PlukiStyle.selected)
+                            StudioSection(title: "Save & Transfer Projects") {
+                                Button {
+                                    audio.stop()
+                                    do {
+                                        projectExportDocument = try PlukiProjectDocument(song: store.song)
+                                        projectExportFilename = PlukiProjectDocument.filename(for: store.song.title)
+                                        openExportAfterSettingsDismiss = true
+                                        showSettings = false
+                                    } catch {
+                                        projectExportError = error.localizedDescription
+                                    }
+                                } label: {
+                                    StudioRowLabel(title: "Export Pluki Project", symbol: "square.and.arrow.up", color: PlukiStyle.blue)
                                 }
-                            } label: {
-                                Label("Export Pluki Project", systemImage: "square.and.arrow.up")
+                                .disabled(store.song.notes.isEmpty).opacity(store.song.notes.isEmpty ? 0.5 : 1)
+                                Divider()
+                                Button {
+                                    audio.stop()
+                                    openImportAfterSettingsDismiss = true
+                                    showSettings = false
+                                } label: {
+                                    StudioRowLabel(title: "Import Pluki Project", symbol: "square.and.arrow.down", color: PlukiStyle.blue)
+                                }
+                                Text("Save an editable .pluki project to Files or share it with another device. To export a saved song, open it first. An import creates a separate saved copy.")
+                                    .font(.footnote).padding(.top, 4)
                             }
-                            .disabled(store.song.notes.isEmpty)
-                            Button {
-                                audio.stop()
-                                openImportAfterSettingsDismiss = true
-                                showSettings = false
-                            } label: {
-                                Label("Import Pluki Project", systemImage: "square.and.arrow.down")
+                            StudioSection(title: "Contact & support") {
+                                NavigationLink(value: SettingsRoute.contact) {
+                                    StudioRowLabel(title: "Contact & website", symbol: "envelope.fill", color: PlukiStyle.blue)
+                                }
                             }
-                        } header: {
-                            Text("Save & Transfer Projects")
-                        } footer: {
-                            Text("Save an editable .pluki project to Files or share it with another device. To export a saved song, open it first. An import creates a separate saved copy.")
-                        }
-                        Section("Contact & support") {
-                            NavigationLink(value: SettingsRoute.contact) {
-                                Label("Contact & website", systemImage: "envelope.fill")
-                            }
-                        }
-                    }
+                        }.padding(16).frame(maxWidth: 650).frame(maxWidth: .infinity)
+                    }.buttonStyle(StudioPress())
+                    .studioPage()
                     .navigationTitle("For parents")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { ToolbarItem(placement: .principal) { StudioPageTitle(title: "For parents") } }
                     .task {
                         try? await Task.sleep(for: .seconds(1))
                         guard !Task.isCancelled, scenePhase == .active,
@@ -983,10 +907,13 @@ struct ComposerView: View {
                     parentApproved = true
                 }
             }
+            .studioPage()
             .navigationTitle("Help & About")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .principal) { StudioPageTitle(title: "Help & About") } }
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showSettings = false } } }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
     }
 }
 
@@ -1115,7 +1042,7 @@ private struct StaffView: View {
         }
         .background(PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 22))
         .clipShape(RoundedRectangle(cornerRadius: 22))
-        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.8), lineWidth: 2))
+        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(.white.opacity(0.7), lineWidth: 1))
         .overlay(alignment: .topTrailing) {
             if store.erasing {
                 Text("Eraser on").font(.caption.bold())
@@ -1234,12 +1161,12 @@ private final class StaffGridView: UIView {
 
     override func draw(_ rect: CGRect) {
         guard let context = UIGraphicsGetCurrentContext(), bounds.width > 0 else { return }
-        let ink = UIColor(red: 0.13, green: 0.22, blue: 0.34, alpha: 1)
+        let ink = UIColor(PlukiStyle.ink)
         let left = max(0, metrics.gutter - 12 - offset.x)
         let right = min(bounds.width, metrics.width - offset.x)
         guard right > left else { return }
         context.setStrokeColor(ink.withAlphaComponent(0.85).cgColor)
-        context.setLineWidth(1.6)
+        context.setLineWidth(1.35)
         for row in stride(from: 0, through: 8, by: 2) {
             let y = metrics.top + CGFloat(row) * metrics.row - offset.y
             context.move(to: CGPoint(x: left, y: y))

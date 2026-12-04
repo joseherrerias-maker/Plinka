@@ -94,6 +94,20 @@ struct Song: Codable, Equatable {
     static let automaticSheetLimit = 500 * 2
     static let maximumSteps = automaticSheetLimit
     var stepCount: Int { max(32, min(Self.maximumSteps, sheetSteps ?? 32)) }
+
+    // Derived from the song, so older saves and recovered drafts need no migration.
+    var representativeInstrument: Instrument? {
+        var counts: [Instrument: (count: Int, first: Int)] = [:]
+        for note in notes {
+            let previous = counts[note.instrument] ?? (0, note.step)
+            counts[note.instrument] = (previous.count + 1, min(previous.first, note.step))
+        }
+        return counts.min { a, b in
+            if a.value.count != b.value.count { return a.value.count > b.value.count }
+            if a.value.first != b.value.first { return a.value.first < b.value.first }
+            return a.key.rawValue < b.key.rawValue
+        }?.key
+    }
 }
 
 // Pluki arrangements of traditional/classical themes and original compositions.
@@ -171,6 +185,18 @@ struct SampleSong: Identifiable {
     let id: String
     let detail: String
     let song: Song
+
+    var coverInstrument: Instrument? {
+        switch id {
+        case "pluki-theme", "ode-to-joy": return .piano
+        case "frere-jacques": return .flute
+        case "animal-parade": return .puppy
+        case "twinkle": return .bells
+        case "old-macdonald": return .cow
+        case "pluki-pop": return .synth
+        default: return song.representativeInstrument
+        }
+    }
 
     private static func phrase(_ pitches: [Int], durations: [Int],
                                instrument: Instrument, start: Int = 0) -> [MusicNote] {

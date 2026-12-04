@@ -20,9 +20,10 @@ struct PlukiHelpView: View {
             Section("Troubleshooting") {
                 tip("No sound?", icon: "speaker.wave.2.fill", detail: "Turn up media volume and check whether audio is playing through Bluetooth headphones or a speaker. Stop the song and try Play again.")
                 tip("Video will not save?", icon: "photo", detail: "Check available device storage. If Photos access was denied, a grown-up can allow Pluki to add to Photos in device Settings, then try again.")
-                tip("Where are my songs?", icon: "music.note", detail: "Open song shows projects saved on this device. Continue song returns to the current draft. Deleting the app can remove its songs; a video is not an editable project backup.")
+                tip("Where are my songs?", icon: "music.note", detail: "Open song shows projects saved on this device. Make Music returns to the current draft. Deleting the app can remove its songs; a video is not an editable project backup.")
             }
         }
+        .studioPage()
         .navigationTitle("How to play & help")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -49,6 +50,7 @@ struct PlukiPrivacyView: View {
             Text(policy).frame(maxWidth: .infinity, alignment: .leading)
                 .textSelection(.enabled).padding(24)
         }
+        .background(PlukiStyle.paper.ignoresSafeArea())
         .navigationTitle("Privacy policy")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -95,6 +97,7 @@ struct PlukiContactView: View {
                 destinationButton("Pebblesoft Apps website", icon: "globe", destination: .website)
             }
         }
+        .studioPage()
         .navigationTitle("Contact & website")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $pending, onDismiss: openApprovedDestination) { destination in
@@ -159,7 +162,7 @@ struct PlukiParentGate: View {
             .disabled(answer.isEmpty)
         }
         .buttonStyle(.bordered)
-        .tint(.primary)
+        .tint(PlukiStyle.ink)
     }
 
     private func digitButton(_ digit: Int) -> some View {
@@ -207,7 +210,7 @@ struct PlukiParentGate: View {
                     dismiss()
                 }
             }
-            .buttonStyle(.borderedProminent).tint(.green)
+            .buttonStyle(.borderedProminent).tint(PlukiStyle.green)
             .disabled(answer.count != 4)
             .accessibilityIdentifier("parent-continue")
         }
@@ -239,21 +242,24 @@ struct PlukiParentGate: View {
                     } else {
                         VStack(spacing: 22) {
                             Image(systemName: "person.crop.circle.badge.checkmark")
-                                .font(.system(size: 48)).foregroundStyle(.green)
+                                .font(.system(size: 48)).foregroundStyle(PlukiStyle.green)
                             Text("For a grown-up")
                                 .font(.system(.title2, design: .rounded, weight: .bold))
                             Text(instruction)
                             challenge
                             padAndContinue
                         }
-                        .padding(24)
+                        .padding(18)
+                        .studioSurface(radius: 22).padding(12)
                         .frame(maxWidth: 420).frame(maxWidth: .infinity)
                     }
                 }
                 .multilineTextAlignment(.center)
             }
-            .background(Color(red: 1, green: 0.98, blue: 0.93))
+            .background(PlukiStyle.mint.ignoresSafeArea())
+            .foregroundStyle(PlukiStyle.ink)
             .navigationTitle("Parent check")
+            .toolbar { ToolbarItem(placement: .principal) { StudioPageTitle(title: "Parent check") } }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

@@ -12,6 +12,12 @@ final class PlinkaAudio: ObservableObject {
     @Published private(set) var playheadStep: Double?
     @Published var audioError: String?
 
+    @Published private(set) var previewID: String?
+    @Published private(set) var homeIsPlaying = false
+    @Published private(set) var finishedAt: Date?
+    private var ident: AVAudioPlayer?
+    private var homeBeatSeconds: Double = 1
+    private var homeLoopSeconds: Double = 1
     private let engine = AVAudioEngine()
     private let player = AVAudioPlayerNode()
     private let homePlayer = AVAudioPlayerNode()
@@ -22,6 +28,9 @@ final class PlinkaAudio: ObservableObject {
     private var activeBuffer: AVAudioPCMBuffer?
     private var ticker: Timer?
     private var pausedStep: Double = 0
+    private var clockOffset: Double = 0
+    private var lastElapsed: Double = 0
+    private var resumeFrame: AVAudioFrameCount?
     private var phraseDuration: TimeInterval = 0
     private var stepSeconds: TimeInterval = 0
     private var lastStep = 0
@@ -75,13 +84,59 @@ final class PlinkaAudio: ObservableObject {
         if !engine.isRunning { try engine.start() }
     }
 
+    func playStudioIdent() {
+        guard let url = Bundle.main.url(forResource: "pebblesoft-studio-ident", withExtension: "wav", subdirectory: "Sounds") else { return }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+            try session.setActive(true)
+            ident = try AVAudioPlayer(contentsOf: url)
+            ident?.volume = 0.28
+            ident?.prepareToPlay()
+            ident?.play()
+        } catch { stopStudioIdent() }
+    }
+
+    func stopStudioIdent() {
+        ident?.stop()
+        ident = nil
+    }
+
+    func homeBeat() -> Double? {
+        guard homeIsPlaying, let renderTime = homePlayer.lastRenderTime,
+              let time = homePlayer.playerTime(forNodeTime: renderTime), time.sampleRate > 0 else { return nil }
+        let seconds = max(0, Double(time.sampleTime) / time.sampleRate)
+        return seconds.truncatingRemainder(dividingBy: homeLoopSeconds) / homeBeatSeconds
+    }
+
+    func playbackBeat() -> Double? {
+        guard isPlaying, !isPaused, stepSeconds > 0, let elapsed = elapsedAudioTime else { return nil }
+        let local = looping ? elapsed.truncatingRemainder(dividingBy: phraseDuration) : elapsed
+        return local / (2 * stepSeconds)
+    }
+
+    func toggleLibraryPreview(id: String, song: Song) {
+        let stopping = previewID == id
+        stop()
+        guard !stopping, !song.notes.isEmpty else { return }
+        var preview = song
+        preview.loop = false
+        start(preview)
+        if isPlaying { previewID = id }
+    }
+
+    func stopLibraryPreview() {
+        if previewID != nil { stop() }
+    }
+
     // The home music uses the same notes and instruments as the editable sample.
     // Ambient audio respects the device's silent switch; editor sounds stay unchanged.
     func startHomeTheme() {
-        guard !isPlaying else { return }
+        guard !isPlaying, ident == nil else { return }
         homeFadeTask?.cancel()
         homeFadeTask = nil
         if homePlayer.isPlaying {
+            homeIsPlaying = true
             homePlayer.volume = 0.23
             return
         }
@@ -92,10 +147,13 @@ final class PlinkaAudio: ObservableObject {
             var theme = SampleSong.plukiTheme.song
             theme.loop = true
             let rendered = render(song: theme, exactLoopSteps: theme.sheetSteps)
+            homeLoopSeconds = rendered.duration
+            homeBeatSeconds = 2 * rendered.stepSeconds
             homeBuffer = rendered.buffer
             homePlayer.volume = 0.23
             homePlayer.scheduleBuffer(rendered.buffer, at: nil, options: [.loops])
             homePlayer.play()
+            homeIsPlaying = true
         } catch {
             homePlayer.stop()
             homeBuffer = nil
@@ -104,9 +162,10 @@ final class PlinkaAudio: ObservableObject {
     }
 
     func stopHomeTheme(fade: Bool = true) {
+        homeIsPlaying = false
         homeFadeTask?.cancel()
         homeFadeTask = nil
-        guard homePlayer.isPlaying else { homeBuffer = nil; return }
+        guard homePlayer.isPlaying else { homePlayer.stop(); homeBuffer = nil; return }
         guard fade else {
             homePlayer.stop()
             homeBuffer = nil
@@ -129,6 +188,7 @@ final class PlinkaAudio: ObservableObject {
     func preview(_ instrument: Instrument, row: Int) {
         guard !isPlaying, SongStore.pitches.indices.contains(row) else { return }
         do {
+            stopHomeTheme(fade: false)
             try prepareAudio()
             let preview = Song(notes: [MusicNote(step: 0, row: row, instrument: instrument)])
             let rendered = render(song: preview, minimumDuration: 0.48)
@@ -145,6 +205,11 @@ final class PlinkaAudio: ObservableObject {
     func playOrPause(_ song: Song) {
         if isPlaying {
             if isPaused {
+                do {
+                    try prepareAudio()
+                    if let frame = resumeFrame { try reschedule(from: frame) }
+                }
+                catch { audioError = "Pluki could not resume audio."; return }
                 player.play()
                 isPaused = false
                 startTicker()
@@ -159,6 +224,11 @@ final class PlinkaAudio: ObservableObject {
     func start(_ song: Song) {
         guard !song.notes.isEmpty else { return }
         do {
+            finishedAt = nil
+            clockOffset = 0
+            lastElapsed = 0
+            resumeFrame = nil
+            stopHomeTheme(fade: false)
             try prepareAudio()
             player.stop()
             let rendered = render(song: song)
@@ -183,6 +253,11 @@ final class PlinkaAudio: ObservableObject {
     }
 
     func stop() {
+        previewID = nil
+        resumeFrame = nil
+        clockOffset = 0
+        lastElapsed = 0
+        finishedAt = nil
         stopTicker()
         player.stop()
         activeBuffer = nil
@@ -218,16 +293,55 @@ final class PlinkaAudio: ObservableObject {
         stopTicker()
     }
 
+    // An interruption can discard scheduled buffers even when the node was paused.
+    // Retain the rendered phrase and restore the actual sample offset on the next Play.
+    func suspendPlayback() {
+        if previewID != nil { stop(); return }
+        guard isPlaying, let buffer = activeBuffer, resumeFrame == nil else { return }
+        let elapsed = max(lastElapsed, elapsedAudioTime ?? 0)
+        let local = looping ? elapsed.truncatingRemainder(dividingBy: phraseDuration) : elapsed
+        let frame = min(Int(buffer.frameLength) - 1, max(0, Int(local * format.sampleRate)))
+        resumeFrame = AVAudioFrameCount(frame)
+        pausedStep = min(Double(lastStep) + 0.8, local / stepSeconds)
+        isPaused = true
+        stopTicker()
+        player.stop()
+    }
+
+    private func reschedule(from frame: AVAudioFrameCount) throws {
+        guard let buffer = activeBuffer, frame < buffer.frameLength,
+              let samples = buffer.floatChannelData?[0] else { throw CocoaError(.fileReadCorruptFile) }
+        // Borrow the existing mono float samples. A long song needs no second PCM allocation.
+        let remaining = buffer.frameLength - frame
+        let view = UnsafeMutablePointer<AudioBufferList>.allocate(capacity: 1)
+        view.initialize(to: AudioBufferList(mNumberBuffers: 1, mBuffers: AudioBuffer(
+            mNumberChannels: 1, mDataByteSize: remaining * 4, mData: samples.advanced(by: Int(frame)))))
+        let tail = AVAudioPCMBuffer(pcmFormat: format, bufferListNoCopy: view) { _ in
+            withExtendedLifetime(buffer) { view.deinitialize(count: 1); view.deallocate() }
+        }
+        guard let tail else {
+            view.deinitialize(count: 1)
+            view.deallocate()
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        tail.frameLength = remaining
+        player.scheduleBuffer(tail)
+        if looping { player.scheduleBuffer(buffer, at: nil, options: [.loops]) }
+        clockOffset = Double(frame) / format.sampleRate
+        lastElapsed = clockOffset
+        resumeFrame = nil
+    }
+
     // Use the audio player's sample timeline so pauses and render startup do
     // not introduce wall-clock drift into the playhead or scrolling.
     private var elapsedAudioTime: TimeInterval? {
         guard let nodeTime = player.lastRenderTime,
               let time = player.playerTime(forNodeTime: nodeTime), time.sampleRate > 0 else { return nil }
-        return max(0, Double(time.sampleTime) / time.sampleRate)
+        return clockOffset + max(0, Double(time.sampleTime) / time.sampleRate)
     }
 
     func currentPlaybackStep() -> Double? {
-        guard isPlaying, stepSeconds > 0 else { return nil }
+        guard isPlaying, previewID == nil, stepSeconds > 0 else { return nil }
         if isPaused { return pausedStep }
         guard let elapsed = elapsedAudioTime else { return 0 }
         let local = looping ? elapsed.truncatingRemainder(dividingBy: phraseDuration) : elapsed
@@ -236,7 +350,13 @@ final class PlinkaAudio: ObservableObject {
 
     private func tick() {
         guard isPlaying, !isPaused, let elapsed = elapsedAudioTime else { return }
-        if !looping && elapsed >= phraseDuration { stop(); return }
+        lastElapsed = elapsed
+        if !looping && elapsed >= phraseDuration {
+            let editorFinished = previewID == nil
+            stop()
+            if editorFinished { finishedAt = Date() }
+            return
+        }
         // Only publish beat changes for sticker highlighting. The scroll view
         // reads the continuous sample position independently on each frame.
         if let step = currentPlaybackStep() {
@@ -438,3 +558,75 @@ final class PlinkaAudio: ObservableObject {
         }
     }
 }
+
+#if DEBUG
+extension PlinkaAudio {
+    /// Runs on a disposable simulator through the real sample clock. It never opens a song store.
+    static func checkPlaybackClock() async {
+        let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let engine = PlinkaAudio()
+        struct Failure: Error { let message: String }
+        func check(_ value: Bool, _ message: String) throws {
+            if !value { throw Failure(message: message) }
+        }
+        func waitUntil(_ ready: () -> Bool, seconds: Double = 5) async throws {
+            let deadline = Date().addingTimeInterval(seconds)
+            while !ready() {
+                if Date() > deadline { throw Failure(message: "Timed out waiting for the player clock") }
+                try await Task.sleep(for: .milliseconds(15))
+            }
+        }
+        var result = ""
+        do {
+            engine.startHomeTheme()
+            try await waitUntil { (engine.homeBeat() ?? 0) > 0.4 }
+            try check(engine.homeIsPlaying, "Home theme did not start")
+            var song = Song(notes: [MusicNote(step: 0, row: 4, instrument: .piano),
+                                    MusicNote(step: 7, row: 3, instrument: .bells)])
+            for bpm in [65.0, 160.0] {
+                song.tempo = bpm
+                engine.start(song)
+                try await waitUntil { (engine.playbackBeat() ?? 0) > 0.4 }
+                let beat = engine.playbackBeat() ?? -1
+                let step = engine.currentPlaybackStep() ?? -1
+                try check(abs(step / 2 - beat) < 0.04, "Editor and mascot clocks differ at \(bpm)")
+                try check(!engine.homeIsPlaying, "Overlapping home and editor audio")
+                engine.pause()
+                let paused = engine.currentPlaybackStep()
+                try await Task.sleep(for: .milliseconds(120))
+                try check(paused == engine.currentPlaybackStep() && engine.playbackBeat() == nil, "Pause moved")
+                engine.playOrPause(song)
+                try await waitUntil { (engine.currentPlaybackStep() ?? 0) > (paused ?? 0) }
+                engine.suspendPlayback()
+                let suspended = engine.currentPlaybackStep() ?? 0
+                try check(engine.isPaused && suspended > 0 && engine.playbackBeat() == nil, "Interruption lost position")
+                engine.playOrPause(song)
+                try await waitUntil { (engine.currentPlaybackStep() ?? 0) > suspended + 0.1 }
+                engine.stop()
+            }
+            song.loop = true
+            engine.start(song)
+            try await waitUntil { (engine.playbackBeat() ?? 0) > 3 }
+            try await waitUntil { (engine.playbackBeat() ?? 100) < 0.4 }
+            engine.toggleLibraryPreview(id: "a", song: song)
+            try check(engine.previewID == "a" && song.loop, "Preview changed the composition")
+            engine.toggleLibraryPreview(id: "b", song: song)
+            try check(engine.previewID == "b" && engine.currentPlaybackStep() == nil, "Preview reached editor")
+            try await waitUntil { (engine.playbackBeat() ?? 0) > 0.4 }
+            engine.toggleLibraryPreview(id: "b", song: song)
+            try check(!engine.isPlaying && engine.previewID == nil, "Stop left a preview running")
+            for _ in 0..<8 { engine.start(song); engine.stop() }
+            engine.start(Song())
+            try check(!engine.isPlaying, "Empty composition started")
+            song.loop = false
+            engine.start(song)
+            try await waitUntil { engine.finishedAt != nil }
+            try check(!engine.isPlaying && engine.playbackBeat() == nil, "Natural finish retained player state")
+            result = "PASS: native home/editor/preview clocks, 65/160 BPM, pause/resume, interruption rescheduling, loop wrap, rapid restarts, empty song and natural finish."
+        } catch { result = "FAIL: \(error)" }
+        engine.stop()
+        engine.stopHomeTheme(fade: false)
+        try? result.write(to: folder.appendingPathComponent("clock-check.txt"), atomically: true, encoding: .utf8)
+    }
+}
+#endif
