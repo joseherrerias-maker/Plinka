@@ -57,6 +57,8 @@ struct ComposerView: View {
                 composerContent
                     .opacity(showHome ? 0 : 1)
                     .allowsHitTesting(!studioVisible && !showHome && !showSongMenu)
+                    .disabled(studioVisible || showHome || showSongMenu)
+                    .accessibilityElement(children: (studioVisible || showHome || showSongMenu) ? .ignore : .contain)
                     .accessibilityHidden(studioVisible || showHome || showSongMenu)
                 if showHome && !studioVisible {
                     homeScreen(size: geometry.size)
@@ -444,7 +446,8 @@ struct ComposerView: View {
     }
 
     private func songMenuOverlay(size: CGSize) -> some View {
-        ZStack {
+        let wide = size.width >= 600 && size.height < 480
+        return ZStack {
             PlukiStyle.mint.opacity(0.45)
                 .contentShape(Rectangle())
                 .onTapGesture { dismissSongMenu() }
@@ -478,7 +481,13 @@ struct ComposerView: View {
                     .buttonStyle(StudioPress())
                     .accessibilityLabel("Rename song, \(store.song.title)")
                     .accessibilityIdentifier("rename-song")
-                    navigationActions(inSong: true)
+                    if wide {
+                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 3) {
+                            navigationActions(inSong: true)
+                        }
+                    } else {
+                        navigationActions(inSong: true)
+                    }
                     Divider().padding(.horizontal, 12)
                     songMenuRow("Back to home", icon: "house.fill", color: .orange) {
                         audio.pause()
@@ -486,10 +495,11 @@ struct ComposerView: View {
                     }
                 }.padding(14)
             }
-            .frame(width: min(360, size.width - 24), height: min(640, max(100, size.height - 24)))
+            .frame(width: min(wide ? 650 : 360, size.width - 24), height: min(640, max(100, size.height - 24)))
             .background(PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 28))
             .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(.white.opacity(0.65)))
             .shadow(color: PlukiStyle.ink.opacity(0.12), radius: 8, y: 4)
+            .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
             .accessibilityAction(.escape) { dismissSongMenu() }
         }
@@ -527,7 +537,6 @@ struct ComposerView: View {
         songMenuRow("Samples", icon: "music.note.list", color: .purple) {
             audio.stop(); showSamples = true
         }
-        Divider().padding(.horizontal, 12)
         songMenuRow("Help & About", icon: "info.circle.fill", color: PlukiStyle.blue) {
             showSettings = true
         }
@@ -628,9 +637,13 @@ struct ComposerView: View {
             }
             .accessibilityValue(store.erasing ? "On" : "Off")
             if showClear {
-                tool("trash", title: "Clear all notes",
-                     disabled: audio.isPlaying || store.song.notes.isEmpty) {
-                    confirmClear = true
+                if showSongMenu {
+                    Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+                } else {
+                    tool("trash", title: "Clear all notes",
+                         disabled: audio.isPlaying || store.song.notes.isEmpty) {
+                        confirmClear = true
+                    }
                 }
             }
             tool("line.3.horizontal", title: "Song menu", selected: showSongMenu) {
@@ -711,6 +724,7 @@ struct ComposerView: View {
         }
         .buttonStyle(StudioPress()).disabled(disabled).opacity(disabled ? 0.52 : 1)
         .accessibilityLabel(title)
+        .accessibilityHidden(showSongMenu || showHome || studioVisible)
         .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
 

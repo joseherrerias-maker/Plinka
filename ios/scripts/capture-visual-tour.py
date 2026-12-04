@@ -14,7 +14,13 @@ kind = next((d['identifier'] for d in types if d['name'] == device_name), None)
 if not kind:
     raise SystemExit(f'Required device unavailable: {device_name}; no silent substitution')
 runtimes = json.loads(run('xcrun', 'simctl', 'list', 'runtimes', '-j'))['runtimes']
-runtime = next(r['identifier'] for r in sorted(runtimes, key=lambda r: tuple(int(v) for v in r['version'].split('.')), reverse=True) if r['isAvailable'] and r['name'].startswith('iOS'))
+# Some profiles, including iPhone Duo, ship only in specific runtimes.
+available = sorted(runtimes, key=lambda r: tuple(map(int, r['version'].split('.'))), reverse=True)
+runtime = next((r['identifier'] for r in available
+                if r['isAvailable'] and r['name'].startswith('iOS')
+                and any(d['identifier'] == kind for d in r.get('supportedDeviceTypes', []))), None)
+if not runtime:
+    raise SystemExit(f'Install an iOS runtime that supports {device_name}')
 uid = run('xcrun', 'simctl', 'create', 'Pluki Visual Review', kind, runtime)
 try:
     subprocess.run(['defaults', 'write', 'com.apple.iphonesimulator', 'ConnectHardwareKeyboard', '-bool', 'NO'], check=True)
@@ -42,7 +48,8 @@ try:
         if ready.exists():
             name = ready.read_text()
             if name and name not in seen:
-                run('xcrun', 'simctl', 'io', uid, 'screenshot', str(out / (name + '.png')))
+                display = ['--display=1'] if device_name == 'iPhone Duo' else []
+                run('xcrun', 'simctl', 'io', uid, 'screenshot', *display, str(out / (name + '.png')))
                 seen.add(name)
                 (folder / 'visual-ack.txt').write_text(name)
                 print(f'{device_name}: {name}', flush=True)
