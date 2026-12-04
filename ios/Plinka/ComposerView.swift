@@ -746,47 +746,85 @@ struct ComposerView: View {
         .studioSurface(radius: 14)
     }
 
+    private var visibleSounds: [Instrument] {
+        family.instruments + SoundGroup.animals.instruments + SoundGroup.fun.instruments
+    }
+
+    private func familyPicker(proxy: ScrollViewProxy) -> some View {
+        Button { showFamilies = true } label: {
+            HStack(spacing: 2) {
+                Image(systemName: family.symbol)
+                Image(systemName: "chevron.down").font(.caption2)
+            }
+            .frame(width: 48, height: 44)
+            .foregroundStyle(PlukiStyle.ink)
+            .background(PlukiStyle.selected, in: Capsule())
+        }
+        .buttonStyle(StudioPress())
+        .accessibilityLabel("Choose an instrument family")
+        .accessibilityValue(family.rawValue)
+        .disabled(audio.isPlaying)
+        .popover(isPresented: $showFamilies) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Choose an instrument family").font(.headline)
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
+                    ForEach(InstrumentFamily.allCases) { item in
+                        Button {
+                            family = item
+                            showFamilies = false
+                            proxy.scrollTo(item.instruments[0], anchor: .leading)
+                        } label: {
+                            Label(item.rawValue, systemImage: item.symbol)
+                                .font(.system(.caption, design: .rounded, weight: .bold))
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .background(item == family ? PlukiStyle.selected : PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                        .buttonStyle(StudioPress())
+                        .accessibilityAddTraits(item == family ? [.isSelected] : [])
+                    }
+                }
+            }
+            .frame(width: 278).padding(12)
+            .presentationCompactAdaptation(.popover)
+        }
+    }
+
+    private func instrumentCard(_ instrument: Instrument, width: CGFloat, short: Bool) -> some View {
+        Button {
+            store.choose(instrument)
+            audio.preview(instrument, row: 5)
+        } label: {
+            VStack(spacing: 0) {
+                InstrumentSticker(instrument: instrument)
+                    .frame(height: short ? 31 : 66)
+                Text(instrument.label)
+                    .font(.system(size: short ? 10 : 12, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+            }
+            .frame(width: width, height: short ? 44 : 86)
+            .background(store.chosen == instrument && !store.erasing
+                ? PlukiStyle.selected : instrument.tint.opacity(0.085),
+                in: RoundedRectangle(cornerRadius: 15))
+            .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(
+                store.chosen == instrument && !store.erasing ? PlukiStyle.blue : .clear, lineWidth: 2))
+        }
+        .buttonStyle(StudioPress()).disabled(audio.isPlaying)
+        .id(instrument)
+        .background(GeometryReader { card in
+            Color.clear.preference(key: SoundPositionKey.self, value: [
+                instrument: card.frame(in: .named("soundTray")).minX
+            ])
+        })
+        .accessibilityLabel(instrument.label)
+        .accessibilityAddTraits(store.chosen == instrument ? [.isSelected] : [])
+    }
+
     private func instrumentTray(short: Bool) -> some View {
         ScrollViewReader { proxy in
             VStack(spacing: 2) {
                 HStack(spacing: 6) {
                     if soundGroup == .instruments {
-                        Button { showFamilies = true } label: {
-                            HStack(spacing: 2) {
-                                Image(systemName: family.symbol)
-                                Image(systemName: "chevron.down").font(.caption2)
-                            }
-                            .frame(width: 48, height: 44)
-                            .foregroundStyle(PlukiStyle.ink)
-                            .background(PlukiStyle.selected, in: Capsule())
-                        }
-                        .buttonStyle(StudioPress())
-                        .accessibilityLabel("Choose an instrument family")
-                        .accessibilityValue(family.rawValue)
-                        .disabled(audio.isPlaying)
-                        .popover(isPresented: $showFamilies) {
-                            VStack(alignment: .leading, spacing: 10) {
-                                Text("Choose an instrument family").font(.headline)
-                                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
-                                    ForEach(InstrumentFamily.allCases) { item in
-                                        Button {
-                                            family = item
-                                            showFamilies = false
-                                            proxy.scrollTo(item.instruments[0], anchor: .leading)
-                                        } label: {
-                                            Label(item.rawValue, systemImage: item.symbol)
-                                                .font(.system(.caption, design: .rounded, weight: .bold))
-                                                .frame(maxWidth: .infinity, minHeight: 44)
-                                                .background(item == family ? PlukiStyle.selected : PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 12))
-                                        }
-                                        .buttonStyle(StudioPress())
-                                        .accessibilityAddTraits(item == family ? [.isSelected] : [])
-                                    }
-                                }
-                            }
-                            .frame(width: 278).padding(12)
-                            .presentationCompactAdaptation(.popover)
-                        }
+                        familyPicker(proxy: proxy)
                     }
                     ForEach(SoundGroup.allCases) { group in
                         Button {
@@ -812,34 +850,8 @@ struct ComposerView: View {
                     let endPadding = max(0, geometry.size.width - 16 - funWidth)
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
-                            ForEach(family.instruments + SoundGroup.animals.instruments + SoundGroup.fun.instruments) { instrument in
-                                Button {
-                                    store.choose(instrument)
-                                    audio.preview(instrument, row: 5)
-                                } label: {
-                                    VStack(spacing: 0) {
-                                        InstrumentSticker(instrument: instrument)
-                                            .frame(height: short ? 31 : 66)
-                                        Text(instrument.label)
-                                            .font(.system(size: short ? 10 : 12, weight: .bold, design: .rounded))
-                                            .lineLimit(1)
-                                    }
-                                    .frame(width: cardWidth, height: short ? 44 : 86)
-                                    .background(store.chosen == instrument && !store.erasing
-                                        ? PlukiStyle.selected : instrument.tint.opacity(0.085),
-                                        in: RoundedRectangle(cornerRadius: 15))
-                                    .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(
-                                        store.chosen == instrument && !store.erasing ? PlukiStyle.blue : .clear, lineWidth: 2))
-                                }
-                                .buttonStyle(StudioPress()).disabled(audio.isPlaying)
-                                .id(instrument)
-                                .background(GeometryReader { card in
-                                    Color.clear.preference(key: SoundPositionKey.self, value: [
-                                        instrument: card.frame(in: .named("soundTray")).minX
-                                    ])
-                                })
-                                .accessibilityLabel(instrument.label)
-                                .accessibilityAddTraits(store.chosen == instrument ? [.isSelected] : [])
+                            ForEach(visibleSounds) { instrument in
+                                instrumentCard(instrument, width: cardWidth, short: short)
                             }
                         }.padding(.horizontal, 8).padding(.vertical, short ? 1 : 3)
                             .padding(.trailing, endPadding)
