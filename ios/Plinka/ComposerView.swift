@@ -354,7 +354,7 @@ struct ComposerView: View {
             let gap: CGFloat = short ? 8 : 12
             let toolbar: CGFloat = compactLandscape ? 52 : (narrow ? 108 : (short ? 52 : 72))
 
-            let tray: CGFloat = short ? 130 : 198
+            let tray: CGFloat = short ? 138 : 212
             let priorTray: CGFloat = short ? 104 : 154
             let staffHeight = max(100, geometry.size.height - 2 * padding - 2 * gap - toolbar - tray)
             VStack(spacing: gap) {
@@ -813,11 +813,11 @@ struct ComposerView: View {
         return ZStack(alignment: .topTrailing) {
             Button { selectSound(sound) } label: {
                 VStack(spacing: short ? 2 : 3) {
-                    InstrumentSticker(instrument: sound).frame(width: short ? 76 : 116, height: short ? 53 : 102)
+                    InstrumentSticker(instrument: sound).frame(width: short ? 85 : 130, height: short ? 60 : 114)
                     Text(sound.label).font(.system(size: short ? 13 : 15, weight: .bold, design: .rounded))
                         .lineLimit(1).minimumScaleFactor(0.75)
                 }
-                .frame(width: width, height: short ? 79 : 142).contentShape(Rectangle())
+                .frame(width: width, height: short ? 87 : 156).contentShape(Rectangle())
             }
             .accessibilityLabel(sound.label)
             .accessibilityIdentifier("tile-" + root.rawValue)
@@ -855,8 +855,15 @@ struct ComposerView: View {
                                 proxy.scrollTo(group.instruments[0], anchor: .leading)
                             }
                         } label: {
-                            Label(group.rawValue, systemImage: group.icon)
-                                .font(.system(size: short ? 11 : 12, weight: .bold, design: .rounded))
+                            HStack(spacing: 5) {
+                                Image(systemName: group.icon)
+                                    .font(.system(size: short ? 13 : 14, weight: .bold, design: .rounded))
+                                    .accessibilityHidden(true)
+                                Text(group.rawValue)
+                                    .font(.system(size: short ? 13.25 : 14.5, weight: .bold, design: .rounded))
+                                    .lineLimit(1).minimumScaleFactor(0.88)
+                            }
+                                .foregroundStyle(PlukiStyle.ink)
                                 .frame(maxWidth: .infinity, minHeight: 44)
                                 .background(soundGroup == group ? PlukiStyle.selected : .clear,
                                             in: Capsule())
