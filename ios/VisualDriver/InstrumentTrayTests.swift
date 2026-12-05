@@ -8,7 +8,7 @@ final class InstrumentTrayTests: XCTestCase {
         app.launch()
         let preview = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Preview ' AND label CONTAINS 'Moonlit Strings'")).firstMatch
         XCTAssertTrue(preview.waitForExistence(timeout: 15))
-        let shot = XCTAttachment(screenshot: app.screenshot())
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = "My-Songs-Violin-and-Kick"
         shot.lifetime = .keepAlways
         add(shot)
@@ -25,7 +25,7 @@ final class InstrumentTrayTests: XCTestCase {
             XCTAssertTrue(app.buttons["tile-piano"].waitForExistence(timeout: 20))
             for category in ["Instruments", "Animals", "Fun"] {
                 app.buttons[category].tap()
-                let image = XCTAttachment(screenshot: app.screenshot())
+                let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 image.name = (orientation == .portrait ? "portrait-" : "landscape-") + category
                 image.lifetime = .keepAlways
                 add(image)
@@ -56,7 +56,7 @@ final class InstrumentTrayTests: XCTestCase {
                 more.tap()
                 let item = app.buttons["variant-" + choice]
                 XCTAssertTrue(item.waitForExistence(timeout: 4))
-                let picture = XCTAttachment(screenshot: app.screenshot())
+                let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 picture.name = (orientation == .portrait ? "portrait-" : "landscape-") + root
                 picture.lifetime = .keepAlways
                 add(picture)
