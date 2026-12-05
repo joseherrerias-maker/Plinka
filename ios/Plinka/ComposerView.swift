@@ -353,7 +353,7 @@ struct ComposerView: View {
             let padding: CGFloat = short ? 8 : 16
             let gap: CGFloat = short ? 8 : 12
             let toolbar: CGFloat = compactLandscape ? 52 : (narrow ? 108 : (short ? 52 : 72))
-            let tray: CGFloat = short ? 94 : 140
+            let tray: CGFloat = short ? 104 : 154
             let staffHeight = max(100, geometry.size.height - 2 * padding - 2 * gap - toolbar - tray)
             VStack(spacing: gap) {
                 toolbarView(narrow: narrow, short: short,
@@ -810,20 +810,20 @@ struct ComposerView: View {
         let selected = store.chosen == sound && !store.erasing
         return HStack(spacing: 0) {
             Button { selectSound(sound) } label: {
-                VStack(spacing: 0) {
-                    InstrumentSticker(instrument: sound).frame(height: short ? 29 : 60)
-                    Text(sound.label).font(.system(size: short ? 10 : 12, weight: .bold, design: .rounded))
+                VStack(spacing: short ? 2 : 3) {
+                    InstrumentSticker(instrument: sound).frame(height: short ? 36 : 70)
+                    Text(sound.label).font(.system(size: short ? 11 : 13, weight: .bold, design: .rounded))
                         .lineLimit(1).minimumScaleFactor(0.75)
                 }
-                .frame(width: width, height: short ? 44 : 86).contentShape(Rectangle())
+                .frame(width: width, height: short ? 54 : 98).contentShape(Rectangle())
             }
             .accessibilityLabel(sound.label)
             .accessibilityIdentifier("tile-" + root.rawValue)
             .accessibilityAddTraits(selected ? [.isSelected] : [])
             if expandable {
                 Button { openTile = root } label: {
-                    Image(systemName: "chevron.up.circle.fill")
-                        .font(.system(size: 20, weight: .semibold)).foregroundStyle(PlukiStyle.blue)
+                    Image(systemName: "chevron.up.circle")
+                        .font(.system(size: 17, weight: .medium)).foregroundStyle(PlukiStyle.blue)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
                 .accessibilityLabel("More " + root.label + " sounds")
