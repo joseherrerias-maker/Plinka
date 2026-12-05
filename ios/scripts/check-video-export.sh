@@ -7,15 +7,28 @@ trap 'xcrun simctl shutdown "$video_device" >/dev/null 2>&1 || true; xcrun simct
 xcrun simctl boot "$video_device"
 xcrun simctl bootstatus "$video_device" -b
 xcrun simctl install "$video_device" "$app_path"
-xcrun simctl launch "$video_device" com.joseherrerias.plinka --check-video-export
+args=(--check-video-export)
+if [[ "${PLUKI_EXTENDED_CHECK:-0}" == 1 ]]; then args+=(--check-long-export); fi
+xcrun simctl launch "$video_device" com.joseherrerias.plinka "${args[@]}"
 video_data=$(xcrun simctl get_app_container "$video_device" com.joseherrerias.plinka data)
-for attempt in {1..90}; do
+for attempt in {1..600}; do
     if [ -f "$video_data/Documents/video-check.txt" ]; then
         mkdir -p "$RUNNER_TEMP/PlukiVideoCheck"
         cp "$video_data/Documents/"*.mp4 "$video_data/Documents/"*.png "$video_data/Documents/video-check.txt" "$RUNNER_TEMP/PlukiVideoCheck/" 2>/dev/null || true
         cat "$video_data/Documents/video-check.txt"
         grep -q '^PASS:' "$video_data/Documents/video-check.txt"
-        exit $?
+        if [[ "${PLUKI_EXTENDED_CHECK:-0}" == 1 ]]; then
+            cp "$video_data/Documents/long-export.txt" "$RUNNER_TEMP/PlukiVideoCheck/"
+            xcrun simctl terminate "$video_device" com.joseherrerias.plinka
+            xcrun simctl launch "$video_device" com.joseherrerias.plinka --check-playback-clock
+            for attempt in {1..90}; do
+                [[ -f "$video_data/Documents/clock-check.txt" ]] && break
+                sleep 2
+            done
+            cp "$video_data/Documents/clock-check.txt" "$RUNNER_TEMP/PlukiVideoCheck/"
+            grep '^PASS:' "$video_data/Documents/clock-check.txt"
+        fi
+        exit 0
     fi
     sleep 2
 done

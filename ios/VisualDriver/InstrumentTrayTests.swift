@@ -1,6 +1,21 @@
 import XCTest
 
 final class InstrumentTrayTests: XCTestCase {
+    @MainActor func testSavedSongThumbnailsAndPreview() {
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["--thumbnail-check"]
+        app.launch()
+        let preview = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Preview ' AND label CONTAINS 'Moonlit Strings'")).firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 15))
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "My-Songs-Violin-and-Kick"
+        shot.lifetime = .keepAlways
+        add(shot)
+        preview.tap()
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Stop preview,'")).firstMatch.exists)
+    }
+
     @MainActor func testFiveExpandableTiles() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
@@ -15,7 +30,10 @@ final class InstrumentTrayTests: XCTestCase {
                 let more = app.buttons["expand-" + root]
                 for _ in 0..<12 {
                     if more.isHittable && tray.frame.contains(more.frame) { break }
-                    tray.swipeLeft(velocity: .slow)
+                    let towardLeft = !more.exists || more.frame.midX > tray.frame.midX
+                    let start = tray.coordinate(withNormalizedOffset: CGVector(dx: towardLeft ? 0.72 : 0.35, dy: 0.5))
+                    let end = tray.coordinate(withNormalizedOffset: CGVector(dx: towardLeft ? 0.40 : 0.67, dy: 0.5))
+                    start.press(forDuration: 0.1, thenDragTo: end)
                 }
                 more.tap()
                 let item = app.buttons["variant-" + choice]
@@ -26,10 +44,11 @@ final class InstrumentTrayTests: XCTestCase {
                 add(picture)
                 item.tap()
                 let primary = app.buttons["tile-" + root]
-                XCTAssertFalse(item.exists)
+                XCTAssertTrue(item.waitForNonExistence(timeout: 5))
                 primary.tap()
                 XCTAssertTrue(primary.isSelected)
                 more.tap()
+                XCTAssertTrue(item.waitForExistence(timeout: 4))
                 XCTAssertTrue(item.isSelected)
                 item.tap()
             }

@@ -2,7 +2,7 @@ import Foundation
 
 @main
 struct PlukiThemeChecks {
-    static func main() {
+    @MainActor static func main() {
         let sounds = Instrument.musicalInstruments
         precondition(sounds.count == 22 && Set(sounds).count == 22)
         for sound in sounds {
@@ -12,6 +12,16 @@ struct PlukiThemeChecks {
             let saved = try! JSONEncoder().encode(Song(notes: notes))
             precondition((try! JSONDecoder().decode(Song.self, from: saved)).representativeInstrument == sound)
         }
+        let suite = "PlukiTrayChecks-" + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = SongStore(defaults: defaults)
+        for (index, sound) in sounds.enumerated() {
+            store.choose(sound)
+            precondition(store.tap(step: index, row: index % 9)?.instrument == sound)
+        }
+        precondition(store.saveSong(named: "All 22"))
+        precondition(SongStore(defaults: defaults).savedSongs.first?.song.notes == store.song.notes)
         let sample = SampleSong.plukiTheme
         let song = sample.song
         precondition(sample.id == "pluki-theme" && song.title == "Pluki Theme")

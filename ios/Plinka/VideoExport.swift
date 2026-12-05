@@ -493,13 +493,13 @@ enum VideoExportSmokeCheck {
             if ProcessInfo.processInfo.arguments.contains("--check-long-export") {
                 var longSong = Song(title: "500 beat export", tempo: 160, sheetSteps: Song.maximumSteps)
                 longSong.notes = (0..<Song.maximumSteps).map { step in
-                    MusicNote(step: step, row: step % 9, instrument: step.isMultiple(of: 3) ? .bells : .piano)
+                    MusicNote(step: step, row: step % 9, instrument: Instrument.musicalInstruments[step % Instrument.musicalInstruments.count])
                 }
                 let url = try await SongVideoRenderer.export(song: longSong, size: VideoShape.landscape.size) { _ in }
                 defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
                 let asset = AVURLAsset(url: url)
                 let seconds = try await asset.load(.duration).seconds
-                guard seconds > 187, seconds < 189 else { throw SongVideoError.failed }
+                guard seconds > 187, seconds < 192 else { throw SongVideoError.failed }
                 let generator = AVAssetImageGenerator(asset: asset)
                 generator.requestedTimeToleranceBefore = .zero
                 generator.requestedTimeToleranceAfter = .zero

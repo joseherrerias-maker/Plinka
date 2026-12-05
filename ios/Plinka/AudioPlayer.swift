@@ -514,8 +514,8 @@ extension PlinkaAudio {
             engine.startHomeTheme()
             try await waitUntil { (engine.homeBeat() ?? 0) > 0.4 }
             try check(engine.homeIsPlaying, "Home theme did not start")
-            var song = Song(notes: [MusicNote(step: 0, row: 4, instrument: .piano),
-                                    MusicNote(step: 7, row: 3, instrument: .bells)])
+            var song = Song(notes: [MusicNote(step: 0, row: 4, instrument: .violin),
+                                    MusicNote(step: 7, row: 3, instrument: .kick)])
             for bpm in [65.0, 160.0] {
                 song.tempo = bpm
                 engine.start(song)

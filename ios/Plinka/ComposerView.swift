@@ -106,6 +106,7 @@ struct ComposerView: View {
             #endif
         }
         .task {
+            store.choose(activeVariant(store.chosen))
             if scenePhase == .active {
                 ReviewMilestone.recordDay()
             }
@@ -118,6 +119,16 @@ struct ComposerView: View {
             if ProcessInfo.processInfo.arguments.contains("--editor-check") {
                 store.openSample(SampleSong.all[0])
                 showHome = false
+            }
+            if ProcessInfo.processInfo.arguments.contains("--thumbnail-check") {
+                for (title, sound) in [("Moonlit Strings", Instrument.violin), ("Pocket Parade", .kick)] {
+                    guard store.newSong() else { continue }
+                    store.choose(sound)
+                    for step in 0..<4 { _ = store.tap(step: step * 2, row: 6 - step) }
+                    _ = store.saveSong(named: title)
+                }
+                showHome = false
+                showSongs = true
             }
             await runVisualTourIfRequested()
             #endif
