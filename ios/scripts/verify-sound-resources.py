@@ -8,24 +8,25 @@ import hashlib
 import json
 
 root = Path(sys.argv[1]) / "Sounds"
-for name in ("puppy", "chicken", "pig", "cow", "frog"):
-    with wave.open(str(root / f"{name}.wav")) as sound:
-        assert sound.getnchannels() == 1, name
-        assert sound.getframerate() == 44100, name
-        assert sound.getsampwidth() == 2, name
-        assert 0 < sound.getnframes() <= 44100 * 3, name
-        samples = array.array("h", sound.readframes(sound.getnframes()))
-        assert max(abs(v) for v in samples) > 1000, f"Silent recording: {name}"
-        assert max(abs(v) for v in samples) < 32767, f"Clipped recording: {name}"
+manifest = json.loads((root / "Orchestra-Sources.json").read_text())
+expected = {"clap"}
+for animal in ["puppy", "kitten", "chicken", "pig", "cow", "frog"]:
+    expected.update([animal, animal + "-short"])
+    if animal not in ["puppy", "frog"]:
+        expected.add(animal + "-long")
+recordings = [item for item in manifest if "file" in item]
+assert {item["identifier"] for item in recordings} == expected
 credits = (root / "CREDITS.txt").read_text()
-assert "CC BY-SA" not in credits and "CC BY 3.0" not in credits
-for source in json.loads((Path(__file__).resolve().parents[1] / "SOUND-SOURCES-16.json").read_text()):
-    assert source["license"] == "CC0-1.0"
-    assert source["source_url"] in credits
-    data = (root / (source["instrument"] + ".wav")).read_bytes()
-    assert hashlib.sha256(data).hexdigest() == source["bundled_sha256"], source["instrument"]
-assert credits.count("CC0 1.0.") >= 5
-print("All five offline animal recordings and their credits are bundled.")
+for item in recordings:
+    path = root / item["file"]
+    assert item["license"] == "CC0-1.0" and item["source_url"] in credits
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+    with wave.open(str(path)) as sound:
+        assert (sound.getnchannels(), sound.getframerate(), sound.getsampwidth()) == (1, 44100, 2)
+        assert abs(sound.getnframes() / 44100 - item["duration_seconds"]) < 0.00002
+        samples = array.array("h", sound.readframes(sound.getnframes()))
+        assert 1000 < max(abs(v) for v in samples) < 32767
+print("Verified every expressive animal take and handclap against the licensed asset manifest.")
 
 bank = json.loads((root / "Instruments/Bank.json").read_text())
 assert len(bank) == 21  # Drums shares the independent kick and snare patches.

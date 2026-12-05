@@ -74,6 +74,39 @@ final class InstrumentTrayTests: XCTestCase {
         }
     }
 
+    @MainActor func testOrchestra() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        app.launchArguments = ["--orchestra-check"]
+        for orientation in [UIDeviceOrientation.portrait, .landscapeRight] {
+            XCUIDevice.shared.orientation = orientation
+            app.launch()
+            for (id, pitched) in [("staff-note-0-4", false), ("staff-note-1-5", true)] {
+                let note = app.descendants(matching: .any)[id].firstMatch
+                XCTAssertTrue(note.waitForExistence(timeout: 15))
+                note.press(forDuration: 0.75)
+                XCTAssertTrue(app.staticTexts["Make your sound"].waitForExistence(timeout: 5))
+                XCTAssertEqual(app.buttons["Big pitch change, Low"].exists, pitched)
+                XCTAssertEqual(app.buttons["Small pitch change, Higher"].exists, pitched)
+                app.buttons["Sound length, Short"].tap()
+                XCTAssertTrue(app.buttons["Sound length, Short"].isSelected)
+                app.buttons["Done"].tap()
+            }
+            app.buttons["Fun"].tap()
+            let tray = app.scrollViews["sound-tray"]
+            let robot = app.buttons["tile-robot"]
+            for _ in 0..<12 {
+                if robot.exists && tray.frame.contains(robot.frame) { break }
+                tray.swipeLeft()
+            }
+            XCTAssertTrue(robot.isHittable)
+            robot.tap()
+            XCTAssertTrue(robot.isSelected)
+            capture(orientation == .portrait ? "Orchestra-portrait" : "Orchestra-landscape")
+            app.terminate()
+        }
+    }
+
     @MainActor func testTrayOverview() {
         let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
         app.launchArguments = ["--editor-check"]

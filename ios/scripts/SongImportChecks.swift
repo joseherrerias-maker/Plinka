@@ -82,6 +82,21 @@ struct SongImportChecks {
         let reopened = SongStore(defaults: defaults)
         let saved = reopened.savedSongs.first { $0.song.title == "Expressive stickers" }!
         precondition(reopened.openSong(saved) && reopened.song.notes == editedNotes)
+        for sound in Instrument.animals + [.robot, .clap, .pop] {
+            let options = sound.canShapeSound ? sound.soundLengths : [.normal]
+            for length in options {
+                let settings = NoteSound(length: length)
+                let note = MusicNote(step: 0, row: 5, instrument: sound,
+                                     sound: length == .normal ? nil : settings)
+                let testSong = Song(notes: [note], sheetSteps: 32)
+                let copy = try PlukiSongFile.decode(PlukiSongFile.encode(testSong))
+                precondition(copy == testSong)
+            }
+        }
+        for sound in Instrument.animals + [.clap, .pop] {
+            let note = MusicNote(step: 0, row: 5, instrument: sound, sound: NoteSound(octave: .up))
+            rejected(Song(notes: [note], sheetSteps: 32))
+        }
         // Isolate the legacy import and recovery fixtures from the expressive project.
         defaults.removePersistentDomain(forName: suite)
         let legacyStore = SongStore(defaults: defaults)

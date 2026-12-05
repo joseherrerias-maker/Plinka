@@ -7,7 +7,7 @@ bash "$SCRIPT_DIR/../scripts/prepare-app-icon.sh"
 
 # The archive uses a newer Xcode than the GitHub device matrix. Exercise the
 # owner’s device profile here if Apple has provisioned its simulator runtime.
-if [[ "${CI_BUILD_NUMBER:-}" == 41 ]]; then
+if [[ "${CI_BUILD_NUMBER:-}" == 42 ]]; then
     ios_dir="$(cd "$SCRIPT_DIR/.." && pwd)"
     duo_type="$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys; print(next((d["identifier"] for d in json.load(sys.stdin)["devicetypes"] if d["name"]=="iPhone Duo"), ""))')"
     if [[ -z "$duo_type" ]]; then
@@ -25,6 +25,6 @@ if [[ "${CI_BUILD_NUMBER:-}" == 41 ]]; then
     xcrun simctl install "$duo_id" "$TMPDIR/DiscoveryDuo/Build/Products/Debug-iphonesimulator/Plinka.app"
     command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
     xcodegen generate --spec "$ios_dir/VisualDriver/project.yml"
-    xcodebuild -quiet test -project "$ios_dir/VisualDriver/VisualDriver.xcodeproj" -scheme VisualDriver -destination "id=$duo_id" -parallel-testing-enabled NO -only-testing:VisualDriver/InstrumentTrayTests/testMakeYourSound -only-testing:VisualDriver/InstrumentTrayTests/testIndicatorComposition CODE_SIGNING_ALLOWED=NO
-    echo 'DISCOVERY: iPhone Duo portrait and landscape note-panel tests passed'
+    xcodebuild -quiet test -project "$ios_dir/VisualDriver/VisualDriver.xcodeproj" -scheme VisualDriver -destination "id=$duo_id" -parallel-testing-enabled NO -only-testing:VisualDriver/InstrumentTrayTests/testOrchestra CODE_SIGNING_ALLOWED=NO
+    echo 'DISCOVERY: iPhone Duo portrait and landscape Orchestra tests passed'
 fi

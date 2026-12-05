@@ -37,8 +37,27 @@ final class PlinkaAudio: ObservableObject {
     private var stepSeconds: TimeInterval = 0
     private var lastStep = 0
     private var looping = false
-    private static let recordedInstruments: [Instrument] = [.puppy, .chicken, .pig, .cow, .frog]
-    private var recordings: [Instrument: [Float]] = [:]
+    // Decode each one-shot once. All preview, transport and export paths use this bank.
+    private static let recordingKeys = Instrument.animals.flatMap { animal in
+        animal.soundLengths.map { recordingKey(animal, $0) }
+    } + ["clap"]
+
+    private static func recordingKey(_ instrument: Instrument, _ length: SoundLength) -> String {
+        length == .normal ? instrument.rawValue : instrument.rawValue + "-" + length.rawValue
+    }
+
+    private static let recordings: [String: [Float]] = {
+        var result = [String: [Float]]()
+        for key in recordingKeys {
+            guard let url = Bundle.main.url(forResource: key, withExtension: "wav", subdirectory: "Sounds"),
+                  let file = try? AVAudioFile(forReading: url),
+                  file.processingFormat.sampleRate == 44_100, file.processingFormat.channelCount == 1,
+                  let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
+                  (try? file.read(into: buffer)) != nil, let channel = buffer.floatChannelData?[0], buffer.frameLength > 0 else { continue }
+            result[key] = Array(UnsafeBufferPointer(start: channel, count: Int(buffer.frameLength)))
+        }
+        return result
+    }()
 
     init() {
         engine.attach(player)
@@ -46,18 +65,7 @@ final class PlinkaAudio: ObservableObject {
         engine.attach(homePlayer)
         engine.connect(homePlayer, to: engine.mainMixerNode, format: format)
         engine.mainMixerNode.outputVolume = 0.72
-        for instrument in Self.recordedInstruments {
-            guard let url = Bundle.main.url(forResource: instrument.rawValue,
-                                            withExtension: "wav", subdirectory: "Sounds"),
-                  let file = try? AVAudioFile(forReading: url),
-                  file.processingFormat.sampleRate == 44_100,
-                  file.processingFormat.channelCount == 1,
-                  let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat,
-                                                 frameCapacity: AVAudioFrameCount(file.length)),
-                  (try? file.read(into: buffer)) != nil,
-                  let channel = buffer.floatChannelData?[0], buffer.frameLength > 0 else { continue }
-            recordings[instrument] = Array(UnsafeBufferPointer(start: channel, count: Int(buffer.frameLength)))
-        }
+
     }
 
     /// Use exactly the playback synthesis, including recorded animal sounds and gain.
@@ -67,7 +75,7 @@ final class PlinkaAudio: ObservableObject {
     }
 
     func writeTimedExportAudio(_ song: Song, to url: URL) throws -> (duration: Double, intervals: [UUID: SoundInterval]) {
-        guard !song.notes.isEmpty, recordings.count == Self.recordedInstruments.count else {
+        guard !song.notes.isEmpty, Self.recordings.count == Self.recordingKeys.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
         var onePass = song
@@ -82,7 +90,7 @@ final class PlinkaAudio: ObservableObject {
     }
 
     private func prepareAudio() throws {
-        guard recordings.count == Self.recordedInstruments.count else {
+        guard Self.recordings.count == Self.recordingKeys.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
         try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
@@ -425,11 +433,14 @@ final class PlinkaAudio: ObservableObject {
             guard SongStore.pitches.indices.contains(note.row) else { continue }
             let settings = note.settings
             let pitch = SongStore.pitches[note.row] + settings.semitones
-            let ratio = pow(2.0, Double(pitch - 69) / 12)
+            let ratio = note.instrument == .clap ? 1.0 : pow(2.0, Double(pitch - 69) / 12)
             let voice = try InstrumentSamples.shared.voice(note.instrument, pitch: pitch,
                 gate: settings.length.gate(at: bpm), counters: &counters)
-            let count = voice?.count ?? recordings[note.instrument].map { Int(ceil(Double($0.count) / ratio)) }
-                ?? Int(0.60 * rate)
+            let recording = Self.recordings[Self.recordingKey(note.instrument, settings.length)]
+            let count: Int
+            if let voice { count = voice.count }
+            else if let recording { count = Int(ceil(Double(recording.count) / ratio)) }
+            else { count = Int(effectSeconds(note.instrument, length: settings.length, tempo: bpm) * rate) }
             let start = Double(note.step) * stepSeconds
             let offset = Int(start * rate)
             if settings.length != .normal {
@@ -443,7 +454,7 @@ final class PlinkaAudio: ObservableObject {
             } else {
                 mix.withUnsafeMutableBufferPointer { output in
                     if let base = output.baseAddress {
-                        addNote(note.instrument, frequency: 440 * ratio, into: base, offset: offset, count: count)
+                        addNote(note.instrument, recording: recording, frequency: 440 * ratio, into: base, offset: offset, count: count)
                     }
                 }
             }
@@ -460,10 +471,20 @@ final class PlinkaAudio: ObservableObject {
                             stepSeconds: stepSeconds, lastStep: last)
     }
 
-    private func addNote(_ instrument: Instrument, frequency f: Double,
+    private func effectSeconds(_ instrument: Instrument, length: SoundLength, tempo: Double) -> Double {
+        if instrument == .pop { return 0.112 }
+        guard instrument == .robot else { return 0.60 }
+        switch length {
+        case .short: return 0.12
+        case .normal: return 0.225
+        case .long: return 120 / tempo + 0.025
+        }
+    }
+
+    private func addNote(_ instrument: Instrument, recording: [Float]?, frequency f: Double,
                          into output: UnsafeMutablePointer<Float>, offset: Int, count: Int) {
         let rate = format.sampleRate
-        if let recording = recordings[instrument] {
+        if let recording {
             // Pitch follows the staff; sample tails are included in phrase length.
             let ratio = f / 440.0
             for i in 0..<count {
@@ -481,12 +502,18 @@ final class PlinkaAudio: ObservableObject {
             let t = Double(i) / rate
             var value: Double
             switch instrument {
-            case .kitten:
-                // A voiced meow: rising then falling pitch and a nasal overtone.
-                let phase = tau * f * (0.85 * t + 0.9 * t * t - t * t * t)
-                let envelope = min(1, t * 22) * exp(-5 * t)
-                value = (sin(phase) * 0.60 + sin(2 * phase) * 0.28
-                    + sin(3 * phase) * 0.12) * envelope
+            case .pop:
+                // A single rounded pressure pulse with a fast falling pitch.
+                let phase = tau * (175 * t + 290 * (1 - exp(-75 * t)) / 75)
+                value = sin(phase) * exp(-47 * t) * 1.05
+            case .robot:
+                // A vowel-like change of timbre on one stable musical fundamental.
+                let phase = tau * f * t
+                let vowel = (1 + tanh((t - 0.065) * 65)) / 2
+                let voice = sin(phase) + (0.32 - 0.19 * vowel) * sin(2 * phase)
+                    + (0.08 + 0.22 * vowel) * sin(3 * phase) + 0.07 * sin(5 * phase)
+                let release = min(1, Double(count - 1 - i) / (rate * 0.025))
+                value = voice * (0.53 + 0.20 * exp(-14 * t)) * release
             case .sparkle:
                 // Three overlapping bright chimes form a tiny upward flourish.
                 value = 0

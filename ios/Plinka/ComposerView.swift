@@ -120,6 +120,11 @@ struct ComposerView: View {
                 store.openSample(SampleSong.all[0])
                 showHome = false
             }
+            if ProcessInfo.processInfo.arguments.contains("--orchestra-check") {
+                store.song = Song(notes: [MusicNote(step: 0, row: 4, instrument: .chicken),
+                                          MusicNote(step: 1, row: 5, instrument: .robot)])
+                showHome = false
+            }
             if ProcessInfo.processInfo.arguments.contains("--indicator-check") {
                 store.song = .indicatorExample
                 showHome = false
@@ -1073,8 +1078,8 @@ private enum SoundGroup: String, CaseIterable, Identifiable {
     var instruments: [Instrument] {
         switch self {
         case .instruments: return Instrument.trayRoots
-        case .animals: return [.puppy, .kitten, .chicken, .pig, .cow, .frog]
-        case .fun: return [.sparkle, .boing, .bubbles, .whistle, .laser]
+        case .animals: return Instrument.animals
+        case .fun: return Instrument.fun
         }
     }
 }
@@ -1192,23 +1197,26 @@ private struct NoteSoundPanel: View {
                         Spacer()
                         Button("Done") { dismiss() }.font(.headline).frame(minWidth: 44, minHeight: 44)
                     }
-                    choices("Big pitch change", labels: ["Low", "Normal", "High"],
-                            selected: note.settings.octave.rawValue + 1) { index in
-                        change(note) { $0.octave = SoundStep.allCases[index] }
-                    } symbol: { index in
-                        SoundMarkSymbol(mark: .range(SoundStep.allCases[index]))
+                    if note.instrument.canShapePitch {
+                        choices("Big pitch change", labels: ["Low", "Normal", "High"],
+                                selected: note.settings.octave.rawValue + 1) { index in
+                            change(note) { $0.octave = SoundStep.allCases[index] }
+                        } symbol: { index in
+                            SoundMarkSymbol(mark: .range(SoundStep.allCases[index]))
+                        }
+                        choices("Small pitch change", labels: ["Lower", "Original", "Higher"],
+                                selected: note.settings.fine.rawValue + 1) { index in
+                            change(note) { $0.fine = SoundStep.allCases[index] }
+                        } symbol: { index in
+                            SoundMarkSymbol(mark: .fine(SoundStep.allCases[index]))
+                        }
                     }
-                    choices("Small pitch change", labels: ["Lower", "Original", "Higher"],
-                            selected: note.settings.fine.rawValue + 1) { index in
-                        change(note) { $0.fine = SoundStep.allCases[index] }
+                    let lengths = note.instrument.soundLengths
+                    choices("Sound length", labels: lengths.map { $0.rawValue.capitalized },
+                            selected: lengths.firstIndex(of: note.settings.length) ?? 1) { index in
+                        change(note) { $0.length = lengths[index] }
                     } symbol: { index in
-                        SoundMarkSymbol(mark: .fine(SoundStep.allCases[index]))
-                    }
-                    choices("Sound length", labels: ["Short", "Normal", "Long"],
-                            selected: SoundLength.allCases.firstIndex(of: note.settings.length) ?? 1) { index in
-                        change(note) { $0.length = SoundLength.allCases[index] }
-                    } symbol: { index in
-                        SoundMarkSymbol(mark: .length(SoundLength.allCases[index]))
+                        SoundMarkSymbol(mark: .length(lengths[index]))
                     }
                     Button { store.useForPlacement(note.settings, instrument: note.instrument) } label: {
                         Label("Use for next notes", systemImage: store.placementSounds[note.instrument] == note.settings ? "checkmark.circle.fill" : "square.on.square")

@@ -17,7 +17,7 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
     case hiHat = "hi-hat"
     case tambourine
     case synthPad = "synth-pad"
-    case puppy, kitten, chicken, pig, cow, frog, sparkle, boing, bubbles, whistle, laser
+    case puppy, kitten, chicken, pig, cow, frog, sparkle, boing, bubbles, whistle, laser, clap, pop, robot
 
     var id: String { rawValue }
     var label: String {
@@ -55,6 +55,9 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
         case .bubbles: return "Bubbles"
         case .whistle: return "Whistle"
         case .laser: return "Laser"
+        case .clap: return "Clap"
+        case .pop: return "Pop"
+        case .robot: return "Robot"
         }
     }
     var emoji: String {
@@ -92,6 +95,9 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
         case .bubbles: return "🫧"
         case .whistle: return "🎵"
         case .laser: return "🚀"
+        case .clap: return "👏"
+        case .pop: return "💥"
+        case .robot: return "🤖"
         }
     }
     var tint: Color {
@@ -129,6 +135,9 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
         case .bubbles: return Color.cyan
         case .whistle: return Color.mint
         case .laser: return Color.blue
+        case .clap: return Color.orange
+        case .pop: return Color.pink
+        case .robot: return Color.teal
         }
     }
 }
@@ -173,9 +182,23 @@ struct NoteSound: Codable, Equatable {
 }
 
 extension Instrument {
-    var canShapeSound: Bool {
-        Instrument.musicalInstruments.contains(self) && !Instrument.drums.variants.contains(self)
+    static let animals: [Instrument] = [.puppy, .kitten, .chicken, .pig, .cow, .frog]
+    static let fun: [Instrument] = [.sparkle, .boing, .bubbles, .whistle, .laser, .clap, .pop, .robot]
+
+    var canShapeSound: Bool { canShapePitch || Self.animals.contains(self) }
+    var canShapePitch: Bool {
+        self == .robot || Instrument.musicalInstruments.contains(self) && !Instrument.drums.variants.contains(self)
     }
+    var soundLengths: [SoundLength] {
+        // These recordings contain a short, complete call with very little tail.
+        self == .puppy || self == .frog ? [.short, .normal] : SoundLength.allCases
+    }
+
+    func supports(_ sound: NoteSound) -> Bool {
+        canShapeSound && soundLengths.contains(sound.length)
+            && (canShapePitch || (sound.octave == .center && sound.fine == .center))
+    }
+
     var holdsTone: Bool {
         [.violin, .cello, .flute, .trumpet, .saxophone, .synthPad, .synth].contains(self)
     }
@@ -282,8 +305,8 @@ struct PlukiSongFile: Codable {
         var cells = Set<String>()
         var ids = Set<UUID>()
         for note in song.notes {
-            guard note.sound == nil || note.instrument.canShapeSound else {
-                throw ImportError.invalid("This one-shot sound cannot use note settings.")
+            guard note.sound == nil || note.instrument.supports(note.settings) else {
+                throw ImportError.invalid("These sound settings are unavailable for this sticker.")
             }
             guard (0..<length).contains(note.step), (0..<9).contains(note.row),
                   cells.insert("\(note.step):\(note.row)").inserted,
@@ -490,13 +513,13 @@ final class SongStore: ObservableObject {
     @Published private(set) var placementSounds: [Instrument: NoteSound] = [:]
 
     func useForPlacement(_ settings: NoteSound, instrument: Instrument) {
-        guard instrument.canShapeSound else { return }
+        guard instrument.supports(settings) else { return }
         placementSounds[instrument] = settings == NoteSound() ? nil : settings
     }
 
     func editSound(id: UUID, settings: NoteSound) {
         guard let index = song.notes.firstIndex(where: { $0.id == id }),
-              song.notes[index].instrument.canShapeSound, song.notes[index].settings != settings else { return }
+              song.notes[index].instrument.supports(settings), song.notes[index].settings != settings else { return }
         remember()
         song.notes[index].sound = settings == NoteSound() ? nil : settings
     }

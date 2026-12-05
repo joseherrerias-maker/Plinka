@@ -5,7 +5,10 @@ struct PlukiThemeChecks {
     @MainActor static func main() {
         let sounds = Instrument.musicalInstruments
         precondition(sounds.count == 22 && Set(sounds).count == 22)
-        for sound in sounds {
+        let inventory = sounds + Instrument.animals + Instrument.fun
+        precondition(Instrument.animals.count == 6 && Instrument.fun.count == 8 && inventory.count == 36)
+        precondition(Set(inventory) == Set(Instrument.allCases) && Set(inventory).count == inventory.count)
+        for sound in inventory {
             let notes = [MusicNote(step: 0, row: 3, instrument: .bells),
                          MusicNote(step: 2, row: 4, instrument: sound),
                          MusicNote(step: 4, row: 5, instrument: sound)]
@@ -16,11 +19,11 @@ struct PlukiThemeChecks {
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = SongStore(defaults: defaults)
-        for (index, sound) in sounds.enumerated() {
+        for (index, sound) in inventory.enumerated() {
             store.choose(sound)
             precondition(store.tap(step: index, row: index % 9)?.instrument == sound)
         }
-        precondition(store.saveSong(named: "All 22"))
+        precondition(store.saveSong(named: "All 36"))
         precondition(SongStore(defaults: defaults).savedSongs.first?.song.notes == store.song.notes)
         let sample = SampleSong.plukiTheme
         let song = sample.song

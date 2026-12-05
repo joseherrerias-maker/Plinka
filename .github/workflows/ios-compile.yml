@@ -87,6 +87,7 @@ jobs:
         if: contains(github.event.head_commit.message, '[video-check]')
         timeout-minutes: 30
         env:
+          PLUKI_ORCHESTRA_CHECK: ${{ contains(github.event.head_commit.message, '[orchestra]') && '1' || '0' }}
           PLUKI_INDICATOR_CHECK: ${{ contains(github.event.head_commit.message, '[indicator-check]') && '1' || '0' }}
           PLUKI_DISCOVERY_CHECK: ${{ contains(github.event.head_commit.message, '[discovery]') && '1' || '0' }}
           PLUKI_EXTENDED_CHECK: ${{ contains(github.event.head_commit.message, '[tray-check]') && '1' || '0' }}

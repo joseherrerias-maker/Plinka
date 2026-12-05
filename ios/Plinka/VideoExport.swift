@@ -512,10 +512,61 @@ enum VideoExportSmokeCheck {
         try report.write(to: documents.appendingPathComponent("discovery-check.txt"), atomically: true, encoding: .utf8)
     }
 
+    private static func exportOrchestra(in documents: URL) async throws {
+        let audio = PlinkaAudio()
+        let stable = Instrument.musicalInstruments + [.sparkle, .boing, .bubbles, .whistle, .laser]
+        let notes = stable.enumerated().map { MusicNote(step: $0.offset * 2, row: $0.offset % 9, instrument: $0.element) }
+        func save(_ song: Song, _ name: String) throws {
+            _ = try audio.writeExportAudio(song, to: documents.appendingPathComponent(name + ".caf"))
+        }
+        try save(Song(notes: notes), "Stable-42")
+        for instrument in Instrument.animals + [.clap, .pop, .robot] {
+            let lengths = instrument.canShapeSound ? instrument.soundLengths : [.normal]
+            for length in lengths {
+                let note = MusicNote(step: 0, row: 5, instrument: instrument, sound: NoteSound(length: length))
+                try save(Song(notes: [note]), instrument.rawValue + "-" + length.rawValue)
+            }
+        }
+        let settings = [NoteSound(octave: .down), NoteSound(), NoteSound(octave: .up),
+                        NoteSound(fine: .down), NoteSound(), NoteSound(fine: .up)]
+        try save(Song(tempo: 110, notes: settings.enumerated().map {
+            MusicNote(step: $0.offset * 3, row: 5, instrument: .robot, sound: $0.element)
+        }), "Robot-pitches")
+        let suite = "OrchestraMedia-" + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = SongStore(defaults: defaults)
+        for name in ["Chicken-Groove", "Plukis-Animal-Orchestra", "Robot-Party"] {
+            let bytes = try Data(contentsOf: documents.appendingPathComponent(name + ".pluki"))
+            let song = try PlukiSongFile.decode(bytes)
+            guard store.importSong(song), store.saveSong(named: song.title),
+                  let record = store.savedSongs.first(where: { $0.song.title == song.title }),
+                  store.openSong(record), store.song.notes.count == song.notes.count,
+                  try PlukiSongFile.decode(PlukiSongFile.encode(store.song)) == store.song else {
+                throw SongVideoError.failed
+            }
+            try save(store.song, name)
+            let url = try await SongVideoRenderer.export(song: store.song, size: VideoShape.vertical.size) { _ in }
+            defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+            try FileManager.default.copyItem(at: url, to: documents.appendingPathComponent(name + ".mp4"))
+            if name == "Chicken-Groove" {
+                for bpm in [65, 110, 160] {
+                    var phrase = song
+                    phrase.notes = song.notes.filter { $0.step < 16 }
+                    phrase.tempo = Double(bpm)
+                    try save(phrase, "Rhythm-" + String(bpm))
+                }
+            }
+        }
+    }
+
     static func runIfRequested() async {
         guard ProcessInfo.processInfo.arguments.contains("--check-video-export") else { return }
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         do {
+            if ProcessInfo.processInfo.arguments.contains("--orchestra-media") {
+                try await exportOrchestra(in: documents)
+            }
             if ProcessInfo.processInfo.arguments.contains("--discovery-media") {
                 try await exportDiscovery(in: documents)
             }

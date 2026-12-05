@@ -1,0 +1,358 @@
+[
+  {
+    "identifier": "chicken-short",
+    "file": "chicken-short.wav",
+    "instrument": "chicken",
+    "variant": "short",
+    "title": "Chicken Single Alarm Call",
+    "creator": "Rudmer_Rotteveel",
+    "source_url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "8221a0c29b26da066c3d90dc27879303e802444993abe1575c73d4a787df1e1d",
+    "source_window_seconds": [
+      0.739,
+      0.838
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; 2.70 dB gain.",
+    "duration_seconds": 0.099,
+    "sha256": "f80a0f22dc56c0d9a638b305ddd6befb48fb48d26382a7d81c539390980d62fb"
+  },
+  {
+    "identifier": "chicken",
+    "file": "chicken.wav",
+    "instrument": "chicken",
+    "variant": "normal",
+    "title": "Chicken Single Alarm Call",
+    "creator": "Rudmer_Rotteveel",
+    "source_url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "8221a0c29b26da066c3d90dc27879303e802444993abe1575c73d4a787df1e1d",
+    "source_window_seconds": [
+      0.733,
+      0.901
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; 2.70 dB gain.",
+    "duration_seconds": 0.168,
+    "sha256": "38d37dc2aa04adaf034fca215ba0f5d427b5584ebcfff3867c88f0c2d35d43c3"
+  },
+  {
+    "identifier": "chicken-long",
+    "file": "chicken-long.wav",
+    "instrument": "chicken",
+    "variant": "long",
+    "title": "Chicken Single Alarm Call",
+    "creator": "Rudmer_Rotteveel",
+    "source_url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "8221a0c29b26da066c3d90dc27879303e802444993abe1575c73d4a787df1e1d",
+    "source_window_seconds": [
+      0.314,
+      0.665
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; -0.24 dB gain.",
+    "duration_seconds": 0.351,
+    "sha256": "20e0e5e1c8303231c1b5e149e99f5db2b7372f827dee02dc178c3a4da28d82dc"
+  },
+  {
+    "identifier": "puppy-short",
+    "file": "puppy-short.wav",
+    "instrument": "puppy",
+    "variant": "short",
+    "title": "Dog bark 3",
+    "creator": "Sadiquecat",
+    "source_url": "https://freesound.org/people/Sadiquecat/sounds/850824/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "ce738ed165f01eb0e26a00ea1626dad89a0b711eb49208df537c9e96e29214be",
+    "source_window_seconds": [
+      0.013,
+      0.118
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; 1.32 dB gain.",
+    "duration_seconds": 0.10501,
+    "sha256": "61e51948dc5426751e6e27fd446394529792220e913162b4474e4febc7236891"
+  },
+  {
+    "identifier": "puppy",
+    "file": "puppy.wav",
+    "instrument": "puppy",
+    "variant": "normal",
+    "title": "Dog bark 3",
+    "creator": "Sadiquecat",
+    "source_url": "https://freesound.org/people/Sadiquecat/sounds/850824/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "ce738ed165f01eb0e26a00ea1626dad89a0b711eb49208df537c9e96e29214be",
+    "source_window_seconds": [
+      0.009,
+      0.22
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; 1.43 dB gain.",
+    "duration_seconds": 0.211,
+    "sha256": "8822c6592d7c9a907e5d20ad13d2e78825f08bc9a649c4a8fc2690479520093f"
+  },
+  {
+    "identifier": "pig-short",
+    "file": "pig-short.wav",
+    "instrument": "pig",
+    "variant": "short",
+    "title": "Pig - Grunt 2 - 96kHz.wav",
+    "creator": "JarredGibb",
+    "source_url": "https://freesound.org/people/JarredGibb/sounds/233170/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "c6924f57e669036b3f98c3b0212d6e02e94fa964cf3aa42bf258d7dbcfce9055",
+    "source_window_seconds": [
+      0.089,
+      0.217
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; 1.97 dB gain.",
+    "duration_seconds": 0.128,
+    "sha256": "fe509e95b246147318e73e990939cfe092d997ab7906978df39b22b19faa6afc"
+  },
+  {
+    "identifier": "pig",
+    "file": "pig.wav",
+    "instrument": "pig",
+    "variant": "normal",
+    "title": "Pig - Grunt 2 - 96kHz.wav",
+    "creator": "JarredGibb",
+    "source_url": "https://freesound.org/people/JarredGibb/sounds/233170/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "c6924f57e669036b3f98c3b0212d6e02e94fa964cf3aa42bf258d7dbcfce9055",
+    "source_window_seconds": [
+      0.086,
+      0.348
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; 1.97 dB gain.",
+    "duration_seconds": 0.262,
+    "sha256": "2522df7e308a512e235747172c1c7063797f8dd73d50c76877a30e2d25d0f26d"
+  },
+  {
+    "identifier": "pig-long",
+    "file": "pig-long.wav",
+    "instrument": "pig",
+    "variant": "long",
+    "title": "Pig - Grunt 2 - 96kHz.wav",
+    "creator": "JarredGibb",
+    "source_url": "https://freesound.org/people/JarredGibb/sounds/233170/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "c6924f57e669036b3f98c3b0212d6e02e94fa964cf3aa42bf258d7dbcfce9055",
+    "source_window_seconds": [
+      0.084,
+      0.733
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; 1.97 dB gain.",
+    "duration_seconds": 0.649,
+    "sha256": "f709611bc33fe9ed5b5d1ce5b6acd063e49b5c35c39e17a013429230e9898be9"
+  },
+  {
+    "identifier": "cow-short",
+    "file": "cow-short.wav",
+    "instrument": "cow",
+    "variant": "short",
+    "title": "Cow - Moo 2 - 96kHz.wav",
+    "creator": "JarredGibb",
+    "source_url": "https://freesound.org/people/JarredGibb/sounds/233129/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "f82993de90a49a27342ab3d51baf4ede1285329871d5171a48f37661f2b1f3cf",
+    "source_window_seconds": [
+      1.282,
+      1.513
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; -1.69 dB gain.",
+    "duration_seconds": 0.231,
+    "sha256": "780ac9b4a59f05cdbe3a980727fab08366ca6569e32a85ef0cf713678de1c623"
+  },
+  {
+    "identifier": "cow",
+    "file": "cow.wav",
+    "instrument": "cow",
+    "variant": "normal",
+    "title": "Cow - Moo 2 - 96kHz.wav",
+    "creator": "JarredGibb",
+    "source_url": "https://freesound.org/people/JarredGibb/sounds/233129/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "f82993de90a49a27342ab3d51baf4ede1285329871d5171a48f37661f2b1f3cf",
+    "source_window_seconds": [
+      1.048,
+      1.539
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; -2.41 dB gain.",
+    "duration_seconds": 0.491,
+    "sha256": "54742b4ac0858ea0bce9706949c841e899ef2fac331356fcf9969fcdfd038202"
+  },
+  {
+    "identifier": "cow-long",
+    "file": "cow-long.wav",
+    "instrument": "cow",
+    "variant": "long",
+    "title": "Cow - Moo 2 - 96kHz.wav",
+    "creator": "JarredGibb",
+    "source_url": "https://freesound.org/people/JarredGibb/sounds/233129/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "f82993de90a49a27342ab3d51baf4ede1285329871d5171a48f37661f2b1f3cf",
+    "source_window_seconds": [
+      0.197,
+      1.571
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; -0.71 dB gain.",
+    "duration_seconds": 1.37399,
+    "sha256": "a81e8ad7ff417017b86b767f67cd5965cda10c0e9569ffcab99279c53361df06"
+  },
+  {
+    "identifier": "frog-short",
+    "file": "frog-short.wav",
+    "instrument": "frog",
+    "variant": "short",
+    "title": "Frog.ogg",
+    "creator": "egomassive, from Craig Smith’s R01-47-Frog Ribbits",
+    "source_url": "https://freesound.org/people/egomassive/sounds/536759/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "9810b4302d19a01c5f56e75b33fa388b9802692b6595b0035c1faa01d3f72d36",
+    "source_window_seconds": [
+      0.272,
+      0.365
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; -1.10 dB gain.",
+    "duration_seconds": 0.09299,
+    "sha256": "e4c5af8b31b8526f6111abd72c8a23c4e23fa6a51f8bfeee4769d3a742337873"
+  },
+  {
+    "identifier": "frog",
+    "file": "frog.wav",
+    "instrument": "frog",
+    "variant": "normal",
+    "title": "Frog.ogg",
+    "creator": "egomassive, from Craig Smith’s R01-47-Frog Ribbits",
+    "source_url": "https://freesound.org/people/egomassive/sounds/536759/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Build 41 bundled mono WAV",
+    "source_sha256": "9810b4302d19a01c5f56e75b33fa388b9802692b6595b0035c1faa01d3f72d36",
+    "source_window_seconds": [
+      0.021,
+      0.239
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; -0.37 dB gain.",
+    "duration_seconds": 0.218,
+    "sha256": "e9781d3339b6476a475c4aa9b1235cf86055b7dd7ecc4a6269505418b907d7f9"
+  },
+  {
+    "identifier": "kitten-short",
+    "file": "kitten-short.wav",
+    "instrument": "kitten",
+    "variant": "short",
+    "title": "Cat Meow",
+    "creator": "Jofae (original), qubodup (edit)",
+    "source_url": "https://freesound.org/people/qubodup/sounds/813119/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Freesound HQ preview",
+    "source_sha256": "fee516f6d91d690a466961591e81e8504ec8142fe5ff6f565dd3f8c6c71ef7b0",
+    "source_window_seconds": [
+      0.065,
+      0.281
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; -0.19 dB gain.",
+    "duration_seconds": 0.21601,
+    "sha256": "bb4b8678eb375125aed001bfda1f717d7b4a5caf488dfc7856e51e0b0560b545"
+  },
+  {
+    "identifier": "kitten",
+    "file": "kitten.wav",
+    "instrument": "kitten",
+    "variant": "normal",
+    "title": "Cat Meow",
+    "creator": "Jofae (original), qubodup (edit)",
+    "source_url": "https://freesound.org/people/qubodup/sounds/813119/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Freesound HQ preview",
+    "source_sha256": "fee516f6d91d690a466961591e81e8504ec8142fe5ff6f565dd3f8c6c71ef7b0",
+    "source_window_seconds": [
+      0,
+      0.373
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; -1.12 dB gain.",
+    "duration_seconds": 0.37299,
+    "sha256": "0a205a2eac805d368ba7f87c585fe36d025fc3885c7d7fdb7e87ddd388cd51a2"
+  },
+  {
+    "identifier": "kitten-long",
+    "file": "kitten-long.wav",
+    "instrument": "kitten",
+    "variant": "long",
+    "title": "Cat Meow",
+    "creator": "Jofae (original), qubodup (edit)",
+    "source_url": "https://freesound.org/people/qubodup/sounds/813119/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Freesound HQ preview",
+    "source_sha256": "fee516f6d91d690a466961591e81e8504ec8142fe5ff6f565dd3f8c6c71ef7b0",
+    "source_window_seconds": [
+      0,
+      0.449
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 9/25 ms cosine fades; -1.12 dB gain.",
+    "duration_seconds": 0.449,
+    "sha256": "35f049aa232577de8d14e20efb886a18b7324c7fbf1cf50a7c87022af3007439"
+  },
+  {
+    "identifier": "clap",
+    "file": "clap.wav",
+    "instrument": "clap",
+    "variant": "normal",
+    "title": "Solo Clap",
+    "creator": "Ashe Kirk (OwlStorm / Owlish Media)",
+    "source_url": "https://freesound.org/people/OwlStorm/sounds/151219/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_input": "Freesound HQ preview",
+    "source_sha256": "a653c0d7ea9929d4ed7a6ef942accbf87d220c3542f071ffb60ca5827bf01442",
+    "source_window_seconds": [
+      0.718,
+      0.865
+    ],
+    "processing": "44.1 kHz mono PCM; isolated one call at original speed; 52 Hz high pass; 2/12 ms cosine fades; -1.22 dB gain.",
+    "duration_seconds": 0.14698,
+    "sha256": "e5758c0d589f650c3393188552db53c0b7f2a5fe330e68606434dfe99867d2c7"
+  },
+  {
+    "identifier": "pop",
+    "creator": "Pluki project",
+    "source_url": "https://github.com/joseherrerias-maker/Plinka/blob/main/ios/Plinka/AudioPlayer.swift",
+    "license": "Original Pluki synthesis; no third-party audio",
+    "processing": "Single rounded exponential bubble-burst transient; no repeated attack.",
+    "duration_seconds": 0.112
+  },
+  {
+    "identifier": "robot",
+    "creator": "Pluki project",
+    "source_url": "https://github.com/joseherrerias-maker/Plinka/blob/main/ios/Plinka/AudioPlayer.swift",
+    "license": "Original Pluki synthesis; no third-party audio",
+    "processing": "Phase-coherent tuned carrier, shifting odd/even harmonics and a rounded release. Short 0.12 s; Long 120/BPM plus 0.025 s release.",
+    "duration_seconds": 0.225
+  }
+]

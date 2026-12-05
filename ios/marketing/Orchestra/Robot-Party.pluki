@@ -1,0 +1,911 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Robot Party",
+    "tempo": 144,
+    "loop": false,
+    "sheetSteps": 96,
+    "notes": [
+      {
+        "id": "404279cf-f319-557b-8b6c-d87954c4c5aa",
+        "step": 0,
+        "row": 5,
+        "instrument": "robot"
+      },
+      {
+        "id": "8b8250c8-2256-5292-8748-e3bb7fc4b182",
+        "step": 0,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "13f2cfbf-d16d-5f63-b907-aae053326351",
+        "step": 1,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "7d5347c6-43a1-5a81-9dd2-3c3ff36142ed",
+        "step": 1,
+        "row": 5,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "245c5126-c5e1-5f24-aef9-7bd6945423cc",
+        "step": 2,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "edf28819-4c0f-5a74-8068-12406ef88b1d",
+        "step": 3,
+        "row": 3,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "f1b57dee-808d-5c9c-8982-966ac8bbd26c",
+        "step": 3,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "60d5589c-ddad-5abf-bf5d-34e70d30260b",
+        "step": 4,
+        "row": 2,
+        "instrument": "robot"
+      },
+      {
+        "id": "3486f730-959c-57da-8867-8c618231dac0",
+        "step": 4,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "453f1c23-7ee1-5e04-af9b-51f117ddac29",
+        "step": 4,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "8d0a2b0c-97b3-5cec-a149-ca944bc845a7",
+        "step": 5,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "338d2858-c1c5-530d-927f-1c200bdabcd4",
+        "step": 6,
+        "row": 3,
+        "instrument": "robot"
+      },
+      {
+        "id": "c8093e89-97fd-51d5-824a-0bb51f22c30f",
+        "step": 6,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "94f49756-5d2e-5d99-b34a-58b520b7947d",
+        "step": 7,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "4a3f185b-126f-5373-991c-03fcb4747566",
+        "step": 8,
+        "row": 5,
+        "instrument": "robot"
+      },
+      {
+        "id": "82dada8f-8700-59ff-bcb1-4e66e38cc7d2",
+        "step": 8,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "43e4506c-b072-5833-8bf1-76d2ad1c1f7b",
+        "step": 8,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "f486db08-0c81-56c3-89b7-05b3b90de09b",
+        "step": 9,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "a04c4968-4288-5e2e-9141-ddb3e159f34b",
+        "step": 10,
+        "row": 6,
+        "instrument": "robot"
+      },
+      {
+        "id": "70071e46-5aa5-5d71-a967-7dae11a66d48",
+        "step": 10,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "2dd6ab0c-1f5b-581f-a0b6-320f1a91219a",
+        "step": 11,
+        "row": 5,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "9aa23894-4e13-5b2d-b2a2-fac4a3ba9daf",
+        "step": 11,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "284f27dd-30e6-5e77-b3d1-f7b8e9fe217f",
+        "step": 12,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "975c3962-bebd-5421-93f2-4de5651ad45d",
+        "step": 12,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "fb0ac79e-cc0d-5891-ada4-df60e840cca8",
+        "step": 13,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "6a3017c5-4467-50d2-a57a-9dfc699cecb5",
+        "step": 13,
+        "row": 4,
+        "instrument": "robot",
+        "sound": {
+          "length": "normal",
+          "octave": 0,
+          "fine": 1
+        }
+      },
+      {
+        "id": "ea8c1be8-348a-5d15-a39a-d219333ebe4b",
+        "step": 14,
+        "row": 2,
+        "instrument": "robot"
+      },
+      {
+        "id": "290c36ee-9a59-5e15-a53b-1e6f4c7af5e9",
+        "step": 14,
+        "row": 3,
+        "instrument": "synth",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "303ba776-d2ba-5261-a66f-742425794ee9",
+        "step": 14,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "260f266b-d35e-5566-92b6-a3c91f1a13a6",
+        "step": 15,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "fce98ce0-29c1-5aef-96b0-70ebaa3459d7",
+        "step": 16,
+        "row": 5,
+        "instrument": "robot"
+      },
+      {
+        "id": "649909c4-79cc-525d-99de-02e5b912f4ec",
+        "step": 16,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "caace044-f298-59c2-8464-b55c150a8c64",
+        "step": 17,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "fd53df2e-3e51-59aa-9fd0-17ff85f4b633",
+        "step": 17,
+        "row": 5,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "aa159a86-0376-5537-b6a4-033cd008c357",
+        "step": 18,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "a7752a85-c35d-5207-acad-650d69fafe03",
+        "step": 19,
+        "row": 3,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "d0c9c41b-cbed-52cf-a720-657af68460c4",
+        "step": 19,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "cbb25dbd-4ae2-5130-bb5f-dbab477fcdd2",
+        "step": 20,
+        "row": 2,
+        "instrument": "robot"
+      },
+      {
+        "id": "c10d1e4d-b974-584c-a411-9707ce455ab8",
+        "step": 20,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c47c409f-c6f3-5bb8-8a0c-aa6855093ba5",
+        "step": 20,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "6cf9b791-303f-56ea-a309-14be225c785b",
+        "step": 21,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "ea41522c-9bc8-5056-9b12-c81b3a191271",
+        "step": 22,
+        "row": 1,
+        "instrument": "robot"
+      },
+      {
+        "id": "0ec4c0e2-5a56-53d8-abbe-cb2650a0ad40",
+        "step": 22,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "caae3ec4-0662-5a74-ab8e-3c31351b150f",
+        "step": 23,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c7f4afea-4804-5309-997c-cf04b8c88ed4",
+        "step": 24,
+        "row": 0,
+        "instrument": "robot"
+      },
+      {
+        "id": "cd1da613-aee6-53d3-abef-98fab220fc73",
+        "step": 24,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "7b5824da-b464-521e-a421-1c2eb73af337",
+        "step": 24,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "9262e94e-83f7-5058-ac0d-b47b8b76acfb",
+        "step": 25,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "a208aebe-76a9-57c7-b0f5-43538b33b16b",
+        "step": 26,
+        "row": 1,
+        "instrument": "robot"
+      },
+      {
+        "id": "6a005a23-2351-5ace-b123-e6986ca28022",
+        "step": 26,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "a08b5d3c-134a-5a89-8054-5d6d748a1f23",
+        "step": 27,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "439cfa76-6184-5c72-96e8-46be4025555c",
+        "step": 28,
+        "row": 2,
+        "instrument": "robot"
+      },
+      {
+        "id": "b6a50a84-0c30-5429-a455-2ec4450728a8",
+        "step": 28,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "adc4a280-a360-5a08-99a4-290acb82a8c8",
+        "step": 29,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "fe841397-0902-549b-aa70-1e1d754be551",
+        "step": 30,
+        "row": 3,
+        "instrument": "synth",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "8c334afa-53f3-55c4-8e35-940e716a5575",
+        "step": 30,
+        "row": 5,
+        "instrument": "robot"
+      },
+      {
+        "id": "bb19217c-77bf-5ff3-aaf9-d868d2c72681",
+        "step": 30,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "55a244ad-4ca8-5785-9a25-d938e565ade0",
+        "step": 31,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "f9443a1a-6a7d-53cb-bc7d-b09dd6065233",
+        "step": 32,
+        "row": 3,
+        "instrument": "robot",
+        "sound": {
+          "length": "normal",
+          "octave": 1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "93f0ac41-61ec-55ad-87c2-bc90d5be17f0",
+        "step": 32,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "e499044c-731d-5d58-98b9-85812fbbe1d3",
+        "step": 33,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "1e35bbf0-330f-5625-8eab-41743852ac3f",
+        "step": 34,
+        "row": 2,
+        "instrument": "robot",
+        "sound": {
+          "length": "normal",
+          "octave": 1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "1e8ae5fe-b44e-552f-9d0e-4f38c3299b0d",
+        "step": 34,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "2136bbe0-f88d-5c8d-8b0f-3f38b12929be",
+        "step": 35,
+        "row": 1,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "274ba990-4c48-579b-b9cd-9cd01b1d416b",
+        "step": 35,
+        "row": 3,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "4e8e7ecf-1ee8-5fa6-8c20-bab87f0fe01c",
+        "step": 36,
+        "row": 3,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "2122fea3-b142-5a76-adbe-bb38cfbe6b0b",
+        "step": 36,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "00ee25de-8388-5331-a094-83953b28c44a",
+        "step": 37,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "ba7fc1e0-f832-5faf-bb1c-d829e8818168",
+        "step": 37,
+        "row": 3,
+        "instrument": "robot",
+        "sound": {
+          "length": "normal",
+          "octave": 1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c72d002f-34cd-50c5-8ee7-395219d734a9",
+        "step": 38,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "81b647cc-9bc4-5f13-9483-7ff83f5eefda",
+        "step": 39,
+        "row": 3,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "e2e784ec-92e6-5dac-ac39-fda217e497c5",
+        "step": 39,
+        "row": 5,
+        "instrument": "robot",
+        "sound": {
+          "length": "normal",
+          "octave": 1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "361b0ef5-8047-59d3-b491-e6f45afa5ae1",
+        "step": 40,
+        "row": 6,
+        "instrument": "robot"
+      },
+      {
+        "id": "40d06939-2e46-5ba8-9335-567823fa10e4",
+        "step": 40,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "37a6edf3-525b-5e4f-b48f-b9dd6369bdf7",
+        "step": 41,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "748b1fbe-a7cb-5373-8eb0-714eb805dbe6",
+        "step": 42,
+        "row": 4,
+        "instrument": "robot"
+      },
+      {
+        "id": "5d7376a5-6494-5d31-8a39-14756d6a64ee",
+        "step": 42,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "a2044da3-18d7-50f2-b3d9-a3753d9ddf2e",
+        "step": 43,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "a20db980-2505-59d3-b6a6-52102007e771",
+        "step": 44,
+        "row": 2,
+        "instrument": "robot"
+      },
+      {
+        "id": "30950c3d-f056-54d2-b5dd-2996b6da7901",
+        "step": 44,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "108ff210-623a-5545-bc89-6d1dfe39d039",
+        "step": 44,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "d7949e6c-d798-59d1-a96c-5c2e7df94c53",
+        "step": 45,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "c9e4d102-7907-592e-b201-7c625624221a",
+        "step": 46,
+        "row": 3,
+        "instrument": "synth",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "09e91c75-a55d-5bfa-83cd-9a0e00a39a90",
+        "step": 46,
+        "row": 4,
+        "instrument": "robot"
+      },
+      {
+        "id": "4a0a67b7-2005-55b6-ba76-d4c99e5f0451",
+        "step": 46,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "2de1876a-2365-5996-84be-1e5e8091100c",
+        "step": 47,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "2a54b159-706e-5415-b2fd-1b12bc8cc99b",
+        "step": 48,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "3842c402-cd00-5e4f-8773-b7b54dac31ab",
+        "step": 48,
+        "row": 5,
+        "instrument": "robot"
+      },
+      {
+        "id": "94439ef6-177e-568a-b4b8-5591bd65762b",
+        "step": 48,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "fe3e3d42-4a8d-52ad-9530-67dfe0a8cb32",
+        "step": 49,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "b4960d53-e1f0-5f2a-9d5c-ee381dfc54d4",
+        "step": 49,
+        "row": 5,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "0746dd44-71fd-51f7-afd1-a2033c38aa68",
+        "step": 50,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "b0c2004c-bd7e-5b2f-aab7-f9e655abca30",
+        "step": 51,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c05b89fe-11e7-500b-8325-37bfa20f3997",
+        "step": 51,
+        "row": 3,
+        "instrument": "robot",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c474aeed-1fbb-56c2-9c48-e4ae476af574",
+        "step": 52,
+        "row": 2,
+        "instrument": "robot"
+      },
+      {
+        "id": "51e85c86-7e56-5f41-9d29-e8767ceefae3",
+        "step": 52,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "1b481d6c-ada3-5b8b-9edd-63b4048913b0",
+        "step": 53,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "1a9931bb-06a7-545d-ae8a-164c04daaab8",
+        "step": 54,
+        "row": 1,
+        "instrument": "robot"
+      },
+      {
+        "id": "4a86ad76-0a21-5c8e-aa84-b1aeda92e24a",
+        "step": 54,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "564d4c85-3882-5aa2-86e0-a85b0d5dabd9",
+        "step": 55,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "7628ead4-29c2-56e8-a457-fd1c79c19532",
+        "step": 56,
+        "row": 2,
+        "instrument": "robot"
+      },
+      {
+        "id": "1c86fbfa-f608-5ae3-9694-e91b6dae8fd7",
+        "step": 56,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c51fabb9-336d-5c59-9952-1735b50dae68",
+        "step": 56,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "809f8e20-b8ee-5dba-9ee8-c72eaec2bc49",
+        "step": 57,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "b9d9ee57-779d-58a9-af8a-9f84a432d76e",
+        "step": 58,
+        "row": 4,
+        "instrument": "robot"
+      },
+      {
+        "id": "a7dfaa33-da2e-50f3-8349-4f497936b2b5",
+        "step": 58,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "689590c7-fcf4-56fc-89d9-23ad50feb623",
+        "step": 59,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c7f1714f-1466-5429-ad17-8fdaf410d8e5",
+        "step": 60,
+        "row": 5,
+        "instrument": "robot",
+        "sound": {
+          "length": "long",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "5a9c60e0-2ab3-52d6-8b58-3e308efc1b9b",
+        "step": 60,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "b2fe1da6-1c18-5472-8332-c44058cdb647",
+        "step": 61,
+        "row": 0,
+        "instrument": "pop"
+      },
+      {
+        "id": "b1ff0b23-59f2-5218-9dad-6c8384327643",
+        "step": 62,
+        "row": 3,
+        "instrument": "synth",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c636308f-7397-557d-be2d-fbda14e071f4",
+        "step": 62,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "dd3712a9-8b50-51a0-bfaf-4e8f8061a230",
+        "step": 62,
+        "row": 8,
+        "instrument": "clap"
+      },
+      {
+        "id": "359d90e4-ec6c-58b3-8967-103342f18785",
+        "step": 63,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "length": "short",
+          "octave": -1,
+          "fine": 0
+        }
+      }
+    ]
+  }
+}

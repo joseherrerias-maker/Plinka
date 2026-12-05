@@ -21,13 +21,15 @@ Original recording: “R01-47-Frog Ribbits” by Craig Smith, CC0.
 https://freesound.org/people/egomassive/sounds/536759/
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Changes by the Pluki project: mono 44.1 kHz PCM conversion, peak normalization,
-and edge fades. Puppy, cow and pig use the complete Freesound HQ preview
-one-shots; chicken and frog use short excerpts. Playback changes pitch with
-staff position. All five recorded animal sources are listed as CC0 1.0.
-Credits are retained to acknowledge the creators; no endorsement is implied.
+Kitten: “Cat Meow” by qubodup, edited from “Cat Call (Meow)” by Jofae, CC0 1.0.
+https://freesound.org/people/qubodup/sounds/813119/
 
-Kitten and the musical/fun effects are synthesized by Pluki offline.
+Clap: “Solo Clap” by OwlStorm (Ashe Kirk / Owlish Media), CC0 1.0.
+https://freesound.org/people/OwlStorm/sounds/151219/
+
+Build 42 uses individual calls from the original Puppy, Chicken, Pig, Cow and Frog recordings. Kitten now uses a recorded cat. Pluki trimmed, filtered, levelled and faded each take at its original speed. Short and Long choices use individual excerpts. Puppy and Frog have Short and Normal. Existing animal notes retain their positions and staff pitch and now play the refined calls by default.
+
+Pop and Robot are original Pluki synthesized sounds. The per-take details, source links, durations and checksums are in Orchestra-Sources.json.
 
 PLUKI 2.0 INSTRUMENTS
 Acoustic recordings and sampled FM electric piano are used under Creative Commons CC0 1.0. Sources include Versilian Studios VCSL and VSCO 2 Community Edition (Sam Gossner, Simon Dalzell and contributors), FreePats Spanish Classical Guitar and FSBS Clean Electric Guitar, Mateusz Dąbrowski / FreePats tenor ukulele, Karoryfer Samples Black and Blue Basses and Gogodze Phu Vol II, and rbnuser’s MusicalBoxSingleNotes. Synth and Synth Pad are original Pluki patches. See the per-file manifest for sources and processing.

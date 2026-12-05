@@ -1,0 +1,720 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Chicken Groove",
+    "tempo": 124,
+    "loop": false,
+    "sheetSteps": 96,
+    "notes": [
+      {
+        "id": "37a2b057-770d-5d28-a20f-d5d72964a57d",
+        "step": 0,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "60f891f1-4d6d-5fce-9de8-d0743fbb6390",
+        "step": 0,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "0b90f295-a6b4-59f5-b10f-dbcde7755e02",
+        "step": 1,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "6a6c9f96-4706-5296-8f89-d8b7eb3569d1",
+        "step": 2,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "5c1e977e-dcc7-5591-a261-bc0b126217cf",
+        "step": 2,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "8f664029-d5ff-5131-afea-a712c3ac3685",
+        "step": 3,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "743b9101-ac48-574f-be6e-239741982958",
+        "step": 4,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "a528a73b-95eb-53b8-9edf-673b71f74fc2",
+        "step": 6,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "e3cf4030-3b9c-53e0-b88d-e317498b9054",
+        "step": 6,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "7ae3d3d0-ace1-5270-83ca-456b7f63c80c",
+        "step": 7,
+        "row": 6,
+        "instrument": "frog",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "edd304aa-6142-5565-a320-9f1a8da94a3a",
+        "step": 8,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "01c33a21-2c10-5711-9353-7c02d3dec7a7",
+        "step": 8,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "0dae31ea-1cae-59f6-bf2f-5dd8bbe72e3c",
+        "step": 10,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "fc7a0ba1-7690-5939-b8e8-5c29200bd78d",
+        "step": 10,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "3c53dcb6-fbd3-57a0-9254-68f7f69496c0",
+        "step": 10,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "278cdc92-5861-574b-a758-cbfa06601932",
+        "step": 11,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "418325cd-497e-58ae-869b-7b5228e27b0c",
+        "step": 12,
+        "row": 3,
+        "instrument": "puppy"
+      },
+      {
+        "id": "5f122491-598f-5bde-8e47-87a0da567b5d",
+        "step": 12,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "cfb7f2e1-ca28-5dfe-b47d-8b97e8821854",
+        "step": 13,
+        "row": 2,
+        "instrument": "pig",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "86b9cb97-08bb-5ea8-b65d-0c20b329b96d",
+        "step": 13,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "7a365414-5f32-546a-893b-dc175727f961",
+        "step": 14,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "cef6a78b-561a-5c8b-97ed-3563bf184e90",
+        "step": 14,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "142bc348-dc47-5fd9-9b31-cf0bbf1407fd",
+        "step": 15,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "59e66b5a-d61d-57ef-a95a-b83f79aed85d",
+        "step": 16,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "e2b0fb63-99b6-50ff-b780-9c3f73adfb75",
+        "step": 16,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "1f9e952b-d580-53cf-a755-6eed97f9882a",
+        "step": 17,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "c2d3ad98-b5b3-5bd9-8ea9-afde7936d7d9",
+        "step": 18,
+        "row": 2,
+        "instrument": "pig",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "5fdc6406-ab43-5d65-8e5b-37d9c00e6f36",
+        "step": 18,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "24faa1e9-da1c-5d47-af94-2c6a933119c6",
+        "step": 18,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "d3ff8084-fc67-5bb8-a982-b2bbed62dbf3",
+        "step": 19,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "6bd9e9fc-32ae-5981-be2e-def25a832fbc",
+        "step": 20,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "4a9ea8da-96b7-53c5-96fc-93ab24e2f88b",
+        "step": 22,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "119e2f50-abe2-576f-8e2f-dc8def0b6188",
+        "step": 22,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "245265da-82e8-5da4-ba59-edc6019127f8",
+        "step": 23,
+        "row": 6,
+        "instrument": "frog",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "6b62ff84-eb34-5242-860b-690f8f95bbc2",
+        "step": 24,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "1339122b-25ae-5e9d-8e58-b4f716624ab2",
+        "step": 24,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "5221c1b5-4341-5f16-9eab-433d4ba51795",
+        "step": 26,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "4876217c-8371-51c8-a7af-99d37c6d9641",
+        "step": 26,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "bbbb045a-243b-5f0b-816b-e634e6fedf76",
+        "step": 26,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "b159a84f-18e0-574e-b011-f4858958d80d",
+        "step": 27,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "a56dfa90-b858-5b2a-ba88-08275aea6be3",
+        "step": 28,
+        "row": 3,
+        "instrument": "puppy"
+      },
+      {
+        "id": "2bd20879-88ac-540c-a79e-5406d3880882",
+        "step": 28,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "8a48bdc5-1da3-5438-b2c8-9acab29c80a3",
+        "step": 29,
+        "row": 2,
+        "instrument": "pig",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "de4ec4c6-383e-5ad0-9236-c43959666896",
+        "step": 29,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "6ccd06e9-552b-5aa9-95d5-32fa03615914",
+        "step": 30,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "79d094d7-e5ef-5d40-a3f3-d19645805be2",
+        "step": 30,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "74251f55-e0df-51ae-8cae-6dbcfa6db504",
+        "step": 31,
+        "row": 1,
+        "instrument": "tambourine"
+      },
+      {
+        "id": "57e464d1-8ce8-55d7-9802-ae2b63dd2684",
+        "step": 31,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "e19200b9-e9b6-5bdf-8399-7bbbc5256145",
+        "step": 32,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "a644d90d-e96c-5465-97d3-69d70563c936",
+        "step": 32,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "1523a9d5-54ef-57f4-b185-2f5f67b86337",
+        "step": 33,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "dc17112d-3195-54ef-8db6-1d43fd003063",
+        "step": 34,
+        "row": 2,
+        "instrument": "pig",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "b9aa9885-2030-56ec-a371-596622f8aa82",
+        "step": 34,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "31da84d1-f1cb-5ad1-8ea3-8ef0bdae4ff6",
+        "step": 34,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "dd7b6058-286b-5694-9f06-9d8507135e42",
+        "step": 35,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "1d28014a-5e30-5941-b792-1b2c85c1c5ad",
+        "step": 36,
+        "row": 3,
+        "instrument": "puppy"
+      },
+      {
+        "id": "72624a7b-f3cc-57d6-bf5a-4885291e5a0d",
+        "step": 36,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "39019956-ef5f-5eb2-940c-819f15d64626",
+        "step": 38,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "0751f2ee-03ea-5983-93bf-3d78426117e9",
+        "step": 38,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "a775fd5e-0c7a-5329-b834-494c8d7bc382",
+        "step": 39,
+        "row": 6,
+        "instrument": "frog",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "a344c6e9-288b-5486-8263-b1abc115efe2",
+        "step": 40,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "0657f8eb-8ae3-5bcf-885f-ccf607aa61b7",
+        "step": 40,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "b507719b-e72c-519b-b7bd-ae96702fdb91",
+        "step": 42,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "62bed625-4554-529b-90d9-ae2b1d521993",
+        "step": 42,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "77aad87b-6bf9-5e01-bd1a-317df98cc724",
+        "step": 42,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "a1f79745-9355-57f6-9b30-a4bcaf0944e3",
+        "step": 43,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "bb2eb91e-edd4-5f3f-a4c3-08762b8df4b5",
+        "step": 44,
+        "row": 3,
+        "instrument": "puppy"
+      },
+      {
+        "id": "6216b12a-2e4e-56d6-b093-4e58620aa4d6",
+        "step": 44,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "5e4bb44f-450d-5ccd-ba34-c20025c436cc",
+        "step": 45,
+        "row": 2,
+        "instrument": "pig",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "33987217-730f-5888-b3a2-50db1152ceb9",
+        "step": 45,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "953436ff-0cbf-5bbd-a490-2c8dfc962901",
+        "step": 46,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "1ca12a2c-d97e-582f-b7a2-adf0ace4c195",
+        "step": 46,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "6a503c68-e2d4-5d6d-8fde-d5f2b7944de6",
+        "step": 47,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "264268d9-9053-564d-8755-5e82766f2f2d",
+        "step": 48,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "2a9f4db6-7eef-52f4-a809-db6a90b02240",
+        "step": 48,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "fd6d3eb7-fb23-5960-9b5c-3e207dde50bf",
+        "step": 49,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "df643014-2284-5afb-9405-262a999f18e2",
+        "step": 50,
+        "row": 2,
+        "instrument": "pig",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "31aa676c-d9d1-5792-8bbf-13488d14ea8e",
+        "step": 50,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "d500e3c7-e143-575b-927a-dd74e22a6b29",
+        "step": 50,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "8424fc27-275a-5f04-8a1e-82eeba024c2d",
+        "step": 51,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "f44a9716-084b-5bf8-9496-b3c5ccbd8177",
+        "step": 51,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "7c6470be-883b-54d1-9c98-cc9dd3462233",
+        "step": 52,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "aef5dcbd-9278-5357-9514-f95fa518a0a4",
+        "step": 54,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "799297c6-100a-5eed-9e10-f41e7bd50899",
+        "step": 54,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "7d20ad25-5084-531e-b0c4-80ecc7219d0d",
+        "step": 55,
+        "row": 1,
+        "instrument": "tambourine"
+      },
+      {
+        "id": "2ede500b-f596-53c5-8492-ec6b1f72e292",
+        "step": 55,
+        "row": 6,
+        "instrument": "frog",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "3e421926-5a0d-593e-bd78-ed0b6fa8ead4",
+        "step": 56,
+        "row": 4,
+        "instrument": "chicken"
+      },
+      {
+        "id": "168d0e6a-1995-536a-8a80-9c88e8aacd6c",
+        "step": 56,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "23e02557-068c-5685-a970-8d0341394200",
+        "step": 57,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "8a8879cb-6467-5d35-9c41-65c3fb13abcb",
+        "step": 58,
+        "row": 6,
+        "instrument": "frog"
+      },
+      {
+        "id": "f5b2905a-07b0-5112-9d45-0610d54e110f",
+        "step": 58,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "ef12392e-0556-5e0d-b47d-fd80dfffd950",
+        "step": 59,
+        "row": 4,
+        "instrument": "chicken",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "f818df68-9499-5c7c-9ccf-f25193bccc51",
+        "step": 59,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "dce24c6e-3f5a-502a-83d4-e35563b045a0",
+        "step": 60,
+        "row": 3,
+        "instrument": "puppy"
+      },
+      {
+        "id": "cc2fea9d-bd9a-544a-b434-ce229a6099b1",
+        "step": 60,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "de774707-edb8-556f-b550-b57babc2cc2c",
+        "step": 61,
+        "row": 2,
+        "instrument": "pig",
+        "sound": {
+          "length": "short",
+          "octave": 0,
+          "fine": 0
+        }
+      },
+      {
+        "id": "a16ba65c-40db-50a2-a20a-cf02dc92bc80",
+        "step": 62,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "efc7d1d8-c924-52eb-aa82-af72d84faa6d",
+        "step": 62,
+        "row": 6,
+        "instrument": "frog"
+      }
+    ]
+  }
+}
