@@ -69,6 +69,19 @@ struct SongImportChecks {
         precondition(restoredSound.song.notes == store.song.notes)
         store.editSound(id: store.song.notes[0].id, settings: NoteSound())
         precondition(store.song.notes[0].sound == nil)
+        precondition(store.song.notes[1].settings == shaped)
+        let moved = store.song.notes[1]
+        store.move(id: moved.id, horizontal: 1, vertical: -1)
+        precondition(store.song.notes[1].id == moved.id && store.song.notes[1].settings == shaped)
+        precondition(store.song.notes[1].step == moved.step + 1 && store.song.notes[1].row == moved.row - 1)
+        store.undo()
+        precondition(store.song.notes[1] == moved)
+        store.redo()
+        let editedNotes = store.song.notes
+        precondition(store.saveSong(named: "Expressive stickers"))
+        let reopened = SongStore(defaults: defaults)
+        let saved = reopened.savedSongs.first { $0.song.title == "Expressive stickers" }!
+        precondition(reopened.openSong(saved) && reopened.song.notes == editedNotes)
         // Isolate the legacy import and recovery fixtures from the expressive project.
         defaults.removePersistentDomain(forName: suite)
         let legacyStore = SongStore(defaults: defaults)

@@ -232,7 +232,7 @@ private enum SongVideoRenderer {
         let silentURL = folder.appendingPathComponent("frames.mp4")
         let resultURL = folder.appendingPathComponent("Pluki-song.mp4")
         try Task.checkCancellation()
-        let duration = try PlinkaAudio().writeExportAudio(song, to: soundURL)
+        let (duration, intervals) = try PlinkaAudio().writeTimedExportAudio(song, to: soundURL)
         let writer = try AVAssetWriter(outputURL: silentURL, fileType: .mp4)
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.h264,
@@ -252,7 +252,7 @@ private enum SongVideoRenderer {
         guard writer.startWriting() else { throw writer.error ?? SongVideoError.failed }
         defer { if writer.status == .writing { writer.cancelWriting() } }
         writer.startSession(atSourceTime: .zero)
-        let artwork = VideoArtwork(song: song, size: size)
+        let artwork = VideoArtwork(song: song, size: size, intervals: intervals)
         let frameCount = Int(ceil(duration * 30))
         for frame in 0..<frameCount {
             try Task.checkCancellation()
@@ -339,11 +339,18 @@ private struct VideoArtwork {
     private let ink = UIColor(red: 0.13, green: 0.22, blue: 0.34, alpha: 1)
     private let blue = UIColor(red: 0.13, green: 0.69, blue: 0.90, alpha: 1)
 
-    init(song: Song, size: CGSize) {
+    let intervals: [UUID: SoundInterval]
+    let spacing: [UUID: IndicatorSpacing]
+
+    init(song: Song, size: CGSize, intervals: [UUID: SoundInterval]) {
+        self.intervals = intervals
         self.song = song
         self.size = size
         last = Double(song.notes.map(\.step).max() ?? 0)
         notesByStep = Dictionary(grouping: song.notes, by: \.step)
+        spacing = notesByStep.values.reduce(into: [:]) {
+            $0.merge(IndicatorSpacing.column($1)) { first, _ in first }
+        }
         stickers = Dictionary(uniqueKeysWithValues: Instrument.allCases.compactMap { instrument in
             UIImage(named: instrument.rawValue).map { (instrument, $0) }
         })
@@ -427,6 +434,16 @@ private struct VideoArtwork {
                 drawImage(image, in: rect)
             }
         }
+        // Use the unpulsed artwork bounds, as on the live staff.
+        let side = min(cell * 0.80, rowHeight * 1.60)
+        for column in firstVisible..<endVisible {
+            for note in notesByStep[column] ?? [] where note.settings != NoteSound() {
+                let rect = CGRect(x: firstX + CGFloat(column) * cell - offset - side / 2,
+                                  y: top + CGFloat(note.row) * rowHeight - side / 2, width: side, height: side)
+                SoundMarks.sticker(note.settings, in: rect, row: rowHeight, spacing: spacing[note.id] ?? IndicatorSpacing(),
+                                   progress: reducedMotion ? nil : intervals[note.id]?.progress(at: time), context: context)
+            }
+        }
         context.restoreGState()
         drawImage(ClefArtwork.image, in: CGRect(x: paper.minX + 10, y: top + rowHeight * 1.4, width: gutter - 17, height: rowHeight * 5.4))
     }
@@ -501,6 +518,18 @@ enum VideoExportSmokeCheck {
         do {
             if ProcessInfo.processInfo.arguments.contains("--discovery-media") {
                 try await exportDiscovery(in: documents)
+            }
+            if ProcessInfo.processInfo.arguments.contains("--indicator-media") {
+                let url = try await SongVideoRenderer.export(song: .indicatorExample, size: VideoShape.landscape.size) { _ in }
+                defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+                try FileManager.default.copyItem(at: url, to: documents.appendingPathComponent("See-Your-Sound.mp4"))
+                let frames = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+                frames.requestedTimeToleranceBefore = .zero
+                frames.requestedTimeToleranceAfter = .zero
+                for tick in [6, 30] {
+                    let (frame, _) = try await frames.image(at: CMTime(value: Int64(tick), timescale: 30))
+                    try UIImage(cgImage: frame).pngData()?.write(to: documents.appendingPathComponent("Sound-frame-\(tick).png"))
+                }
             }
             let notes = [MusicNote(step: 0, row: 4, instrument: .piano),
                          MusicNote(step: 2, row: 2, instrument: .chicken),

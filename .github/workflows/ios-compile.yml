@@ -87,6 +87,7 @@ jobs:
         if: contains(github.event.head_commit.message, '[video-check]')
         timeout-minutes: 30
         env:
+          PLUKI_INDICATOR_CHECK: ${{ contains(github.event.head_commit.message, '[indicator-check]') && '1' || '0' }}
           PLUKI_DISCOVERY_CHECK: ${{ contains(github.event.head_commit.message, '[discovery]') && '1' || '0' }}
           PLUKI_EXTENDED_CHECK: ${{ contains(github.event.head_commit.message, '[tray-check]') && '1' || '0' }}
         run: bash ios/scripts/check-video-export.sh "$RUNNER_TEMP/PlinkaDerivedData/Build/Products/Debug-iphonesimulator/Plinka.app"
@@ -131,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: ['iPhone 17 Pro', 'iPhone Duo', 'iPad Pro 11-inch (M4)']
+        device: ['iPhone SE (3rd generation)', 'iPhone 17 Pro', 'iPhone Duo', 'iPad Pro 11-inch (M4)']
     steps:
       - uses: actions/checkout@v4
       - name: Exercise tray and capture native screenshots

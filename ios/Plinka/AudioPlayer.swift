@@ -27,6 +27,8 @@ final class PlinkaAudio: ObservableObject {
                                        sampleRate: 44_100, channels: 1, interleaved: false)!
     private var activeBuffer: AVAudioPCMBuffer?
     private var ticker: Timer?
+    private var pausedSeconds: Double = 0
+    private(set) var soundIntervals: [UUID: SoundInterval] = [:]
     private var pausedStep: Double = 0
     private var clockOffset: Double = 0
     private var lastElapsed: Double = 0
@@ -61,6 +63,10 @@ final class PlinkaAudio: ObservableObject {
     /// Use exactly the playback synthesis, including recorded animal sounds and gain.
     /// Export one pass even when the composer's Loop toggle is enabled.
     func writeExportAudio(_ song: Song, to url: URL) throws -> TimeInterval {
+        try writeTimedExportAudio(song, to: url).duration
+    }
+
+    func writeTimedExportAudio(_ song: Song, to url: URL) throws -> (duration: Double, intervals: [UUID: SoundInterval]) {
         guard !song.notes.isEmpty, recordings.count == Self.recordedInstruments.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
@@ -72,7 +78,7 @@ final class PlinkaAudio: ObservableObject {
         }
         let file = try AVAudioFile(forWriting: url, settings: format.settings)
         try file.write(from: result.buffer)
-        return result.duration
+        return (result.duration, result.intervals)
     }
 
     private func prepareAudio() throws {
@@ -201,6 +207,7 @@ final class PlinkaAudio: ObservableObject {
             let preview = Song(tempo: tempo, notes: [audition])
             let rendered = try render(song: preview, minimumDuration: 0.48)
             player.stop()
+            soundIntervals = rendered.intervals
             activeBuffer = rendered.buffer
             player.scheduleBuffer(rendered.buffer, at: nil, options: [])
             player.play()
@@ -240,6 +247,7 @@ final class PlinkaAudio: ObservableObject {
             try prepareAudio()
             player.stop()
             let rendered = try render(song: song)
+            soundIntervals = rendered.intervals
             activeBuffer = rendered.buffer
             phraseDuration = rendered.duration
             stepSeconds = rendered.stepSeconds
@@ -269,6 +277,7 @@ final class PlinkaAudio: ObservableObject {
         stopTicker()
         player.stop()
         activeBuffer = nil
+        soundIntervals.removeAll()
         isPlaying = false
         isPaused = false
         playheadStep = nil
@@ -295,6 +304,7 @@ final class PlinkaAudio: ObservableObject {
 
     func pause() {
         guard isPlaying, !isPaused else { return }
+        pausedSeconds = compositionSeconds() ?? 0
         pausedStep = currentPlaybackStep() ?? 0
         player.pause()
         isPaused = true
@@ -310,6 +320,7 @@ final class PlinkaAudio: ObservableObject {
         let local = looping ? elapsed.truncatingRemainder(dividingBy: phraseDuration) : elapsed
         let frame = min(Int(buffer.frameLength) - 1, max(0, Int(local * format.sampleRate)))
         resumeFrame = AVAudioFrameCount(frame)
+        pausedSeconds = local
         pausedStep = min(Double(lastStep) + 0.8, local / stepSeconds)
         isPaused = true
         stopTicker()
@@ -348,6 +359,19 @@ final class PlinkaAudio: ObservableObject {
         return clockOffset + max(0, Double(time.sampleTime) / time.sampleRate)
     }
 
+    // Unlike the scrolling playhead, this clock continues through the final note’s tail.
+    func compositionSeconds() -> Double? {
+        guard isPlaying, previewID == nil else { return nil }
+        if isPaused { return pausedSeconds }
+        guard let elapsed = elapsedAudioTime else { return nil }
+        return looping ? elapsed.truncatingRemainder(dividingBy: phraseDuration) : elapsed
+    }
+
+    func beatOverlaps(_ interval: SoundInterval) -> Bool {
+        guard let beat = playheadStep else { return false }
+        return interval.start < (beat + 1) * stepSeconds && interval.end > beat * stepSeconds
+    }
+
     func currentPlaybackStep() -> Double? {
         guard isPlaying, previewID == nil, stepSeconds > 0 else { return nil }
         if isPaused { return pausedStep }
@@ -375,6 +399,7 @@ final class PlinkaAudio: ObservableObject {
 
     private struct RenderResult {
         let buffer: AVAudioPCMBuffer
+        let intervals: [UUID: SoundInterval]
         let duration: TimeInterval
         let stepSeconds: TimeInterval
         let lastStep: Int
@@ -393,6 +418,7 @@ final class PlinkaAudio: ObservableObject {
         let rate = format.sampleRate
         var mix = [Float]()
         mix.reserveCapacity(Int((Double(last) * stepSeconds + 3) * rate))
+        var intervals: [UUID: SoundInterval] = [:]
         var normalEnd = 0.0
         for entry in ordered {
             let note = entry.element
@@ -406,6 +432,9 @@ final class PlinkaAudio: ObservableObject {
                 ?? Int(0.60 * rate)
             let start = Double(note.step) * stepSeconds
             let offset = Int(start * rate)
+            if settings.length != .normal {
+                intervals[note.id] = SoundInterval(start: Double(offset) / rate, end: Double(offset + count) / rate)
+            }
             let needed = offset + count - mix.count
             if needed > 0 { mix.append(contentsOf: repeatElement(0, count: needed)) }
             normalEnd = max(normalEnd, start + Double(count) / rate + 0.03)
@@ -427,7 +456,7 @@ final class PlinkaAudio: ObservableObject {
         for i in 0..<Int(frameCount) {
             samples[i] = i < mix.count ? Float(tanh(Double(mix[i]) * 0.8)) : 0
         }
-        return RenderResult(buffer: buffer, duration: Double(frameCount) / format.sampleRate,
+        return RenderResult(buffer: buffer, intervals: intervals, duration: Double(frameCount) / format.sampleRate,
                             stepSeconds: stepSeconds, lastStep: last)
     }
 

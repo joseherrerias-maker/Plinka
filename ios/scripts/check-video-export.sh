@@ -8,6 +8,7 @@ xcrun simctl boot "$video_device"
 xcrun simctl bootstatus "$video_device" -b
 xcrun simctl install "$video_device" "$app_path"
 args=(--check-video-export)
+if [[ "${PLUKI_INDICATOR_CHECK:-0}" == 1 ]]; then args+=(--indicator-media); fi
 if [[ "${PLUKI_EXTENDED_CHECK:-0}" == 1 ]]; then args+=(--check-long-export); fi
 video_data=$(xcrun simctl get_app_container "$video_device" com.joseherrerias.plinka data)
 if [[ "${PLUKI_DISCOVERY_CHECK:-0}" == 1 ]]; then

@@ -120,6 +120,10 @@ struct ComposerView: View {
                 store.openSample(SampleSong.all[0])
                 showHome = false
             }
+            if ProcessInfo.processInfo.arguments.contains("--indicator-check") {
+                store.song = .indicatorExample
+                showHome = false
+            }
             if ProcessInfo.processInfo.arguments.contains("--note-sound-check") {
                 store.song = Song(notes: [MusicNote(step: 0, row: 4, instrument: .violin)])
                 showHome = false
@@ -1176,6 +1180,11 @@ private struct NoteSoundPanel: View {
                 VStack(alignment: .leading, spacing: 13) {
                     HStack {
                         InstrumentSticker(instrument: note.instrument).frame(width: 56, height: 56)
+                            .overlay {
+                                if note.settings != NoteSound() {
+                                    StickerMarks(sound: note.settings, row: 56)
+                                }
+                            }
                         VStack(alignment: .leading, spacing: 2) {
                             Text(note.instrument.label).font(.title2.bold())
                             Text("Make your sound").font(.subheadline)
@@ -1183,23 +1192,23 @@ private struct NoteSoundPanel: View {
                         Spacer()
                         Button("Done") { dismiss() }.font(.headline).frame(minWidth: 44, minHeight: 44)
                     }
-                    choices("How high?", labels: ["Low", "Normal", "High"],
+                    choices("Big pitch change", labels: ["Low", "Normal", "High"],
                             selected: note.settings.octave.rawValue + 1) { index in
                         change(note) { $0.octave = SoundStep.allCases[index] }
                     } symbol: { index in
-                        Image(systemName: "music.note").offset(y: CGFloat(1 - index) * 5)
+                        SoundMarkSymbol(mark: .range(SoundStep.allCases[index]))
                     }
-                    choices("Fine tune", labels: ["Lower", "Original", "Higher"],
+                    choices("Small pitch change", labels: ["Lower", "Original", "Higher"],
                             selected: note.settings.fine.rawValue + 1) { index in
                         change(note) { $0.fine = SoundStep.allCases[index] }
                     } symbol: { index in
-                        Image(systemName: ["arrow.down", "music.note", "arrow.up"][index])
+                        SoundMarkSymbol(mark: .fine(SoundStep.allCases[index]))
                     }
-                    choices("How long?", labels: ["Short", "Normal", "Long"],
+                    choices("Sound length", labels: ["Short", "Normal", "Long"],
                             selected: SoundLength.allCases.firstIndex(of: note.settings.length) ?? 1) { index in
                         change(note) { $0.length = SoundLength.allCases[index] }
                     } symbol: { index in
-                        Capsule().frame(width: CGFloat(12 + index * 14), height: 6)
+                        SoundMarkSymbol(mark: .length(SoundLength.allCases[index]))
                     }
                     Button { store.useForPlacement(note.settings, instrument: note.instrument) } label: {
                         Label("Use for next notes", systemImage: store.placementSounds[note.instrument] == note.settings ? "checkmark.circle.fill" : "square.on.square")
@@ -1292,7 +1301,10 @@ private struct StaffContent: View {
     let edit: (MusicNote) -> Void
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        let neighbors = Dictionary(grouping: store.song.notes, by: \.step).values.reduce(into: [UUID: IndicatorSpacing]()) {
+            $0.merge(IndicatorSpacing.column($1)) { first, _ in first }
+        }
+        return ZStack(alignment: .topLeading) {
             Rectangle().fill(.clear).contentShape(Rectangle())
                 .frame(width: metrics.width, height: metrics.height)
                 .onTapGesture { location in
@@ -1355,8 +1367,28 @@ private struct StaffContent: View {
                     }
                     .accessibilityLabel("\(note.instrument.label), pitch position \(note.row + 1), step \(note.step + 1)")
             }
+            // Draw marks after the complete chord so adjacent artwork cannot cover them.
+            ForEach(store.song.notes.filter { $0.settings != NoteSound() }) { note in
+                marks(for: note, spacing: neighbors[note.id] ?? IndicatorSpacing())
+                    .frame(width: min(metrics.sticker, metrics.cell - 2), height: metrics.sticker)
+                    .position(x: metrics.x(Double(note.step)), y: metrics.top + CGFloat(note.row) * metrics.row)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
         }
         .frame(width: metrics.width, height: metrics.height)
+    }
+
+    @ViewBuilder
+    private func marks(for note: MusicNote, spacing: IndicatorSpacing) -> some View {
+        if !reduceMotion, audio.isPlaying, let interval = audio.soundIntervals[note.id], audio.beatOverlaps(interval) {
+            TimelineView(.animation(minimumInterval: 1.0 / 30, paused: audio.isPaused)) { _ in
+                StickerMarks(sound: note.settings, row: metrics.row, spacing: spacing,
+                             progress: interval.progress(at: audio.compositionSeconds()))
+            }
+        } else {
+            StickerMarks(sound: note.settings, row: metrics.row, spacing: spacing)
+        }
     }
 }
 

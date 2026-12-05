@@ -31,18 +31,45 @@ final class InstrumentTrayTests: XCTestCase {
             menu.lifetime = .keepAlways
             add(menu)
             if orientation == .portrait {
-                for choice in ["How high?, Low", "Fine tune, Higher", "How long?, Long"] {
+                for choice in ["Big pitch change, Low", "Small pitch change, Higher", "Sound length, Long"] {
                     let button = app.buttons[choice]
                     button.tap()
                     XCTAssertTrue(button.isSelected)
                 }
+                capture("Panel-combined-settings")
                 app.buttons["Use for next notes"].tap()
                 app.buttons["Reset next notes"].tap()
                 app.buttons["Reset sound"].tap()
-                XCTAssertTrue(app.buttons["Fine tune, Original"].isSelected)
+                XCTAssertTrue(app.buttons["Small pitch change, Original"].isSelected)
             }
             app.buttons["Done"].tap()
             XCTAssertFalse(app.staticTexts["Make your sound"].exists)
+            app.terminate()
+        }
+    }
+
+    @MainActor private func capture(_ name: String) {
+        let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+
+    @MainActor func testIndicatorComposition() {
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        app.launchArguments = ["--indicator-check"]
+        for orientation in [UIDeviceOrientation.portrait, .landscapeRight] {
+            XCUIDevice.shared.orientation = orientation
+            app.launch()
+            XCTAssertTrue(app.descendants(matching: .any)["staff-note-0-4"].firstMatch.waitForExistence(timeout: 20))
+            let mode = orientation == .portrait ? "portrait" : "landscape"
+            capture("Indicators-" + mode)
+            app.buttons["Play"].tap()
+            capture("Playback-A-" + mode)
+            Thread.sleep(forTimeInterval: 0.28)
+            capture("Playback-B-" + mode)
+            app.buttons["Pause"].tap()
+            XCTAssertTrue(app.buttons["Resume"].exists)
             app.terminate()
         }
     }
