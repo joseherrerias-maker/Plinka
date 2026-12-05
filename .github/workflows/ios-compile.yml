@@ -120,3 +120,40 @@ jobs:
           name: Pluki-grid-check
           path: ${{ runner.temp }}/PlukiGridCheck
           retention-days: 7
+
+  instrument-tray:
+    if: contains(github.event.head_commit.message, '[tray-check]')
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ['iPhone 17 Pro', 'iPhone Duo', 'iPad Pro 11-inch (M4)']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise tray and capture native screenshots
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          xcrun simctl list devicetypes -j > evidence/device-types.json
+          type=$(python3 -c 'import os,json; print(next((d["identifier"] for d in json.load(open("evidence/device-types.json"))["devicetypes"] if d["name"]==os.environ["DEVICE"]), ""))')
+          if [[ -z "$type" ]]; then echo "$DEVICE simulator unavailable on runner" | tee evidence/availability.txt; exit 0; fi
+          id=$(xcrun simctl create "Pluki Tray Check" "$type")
+          xcrun simctl boot "$id"
+          bash ios/scripts/prepare-app-icon.sh
+          xcodebuild -quiet -project ios/Plinka.xcodeproj -scheme Plinka -configuration Debug -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/App" CODE_SIGNING_ALLOWED=NO build
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$RUNNER_TEMP/App/Build/Products/Debug-iphonesimulator/Plinka.app"
+          brew install xcodegen
+          xcodegen generate --spec ios/VisualDriver/project.yml
+          status=0
+          xcodebuild test -project ios/VisualDriver/VisualDriver.xcodeproj -scheme VisualDriver -destination "id=$id" -parallel-testing-enabled NO -only-testing:VisualDriver/InstrumentTrayTests -resultBundlePath "$RUNNER_TEMP/tray.xcresult" CODE_SIGNING_ALLOWED=NO || status=$?
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/tray.xcresult" --output-path evidence
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Tray screenshots - ${{ matrix.device }}
+          path: evidence

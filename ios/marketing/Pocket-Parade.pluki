@@ -1,0 +1,180 @@
+{
+  "format": "pluki-song",
+  "version": 1,
+  "song": {
+    "title": "Pocket Parade",
+    "tempo": 115,
+    "loop": false,
+    "sheetSteps": 32,
+    "notes": [
+      {
+        "id": "850b1593-015a-4df2-bdb6-a2536b4e4253",
+        "step": 0,
+        "row": 6,
+        "instrument": "kick"
+      },
+      {
+        "id": "3caba6a0-f754-4b61-8e09-7b3292fd144a",
+        "step": 0,
+        "row": 8,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "b3aeede2-640a-428d-8f73-195204737da3",
+        "step": 2,
+        "row": 4,
+        "instrument": "kick"
+      },
+      {
+        "id": "d359a1ac-615e-47cd-9df5-db48d3296750",
+        "step": 4,
+        "row": 3,
+        "instrument": "kick"
+      },
+      {
+        "id": "09dee319-2ce1-40b1-b689-a2861f8831a1",
+        "step": 4,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "b58bbfd7-7e75-43a0-8d9e-4502ee170682",
+        "step": 5,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "3f8a67a2-6a4d-42f9-a9b0-19813fbe8636",
+        "step": 6,
+        "row": 1,
+        "instrument": "kick"
+      },
+      {
+        "id": "f694a564-b335-4a46-8e93-ecfb8ab2b022",
+        "step": 8,
+        "row": 2,
+        "instrument": "kick"
+      },
+      {
+        "id": "8a35fabc-33b7-440f-ba67-912cabc3726b",
+        "step": 8,
+        "row": 4,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "429f8edd-429b-4058-aed3-3dbb774cbdd4",
+        "step": 10,
+        "row": 4,
+        "instrument": "kick"
+      },
+      {
+        "id": "a1dea818-a7de-42b1-85c8-6cbf5f06b595",
+        "step": 12,
+        "row": 5,
+        "instrument": "kick"
+      },
+      {
+        "id": "e8428b58-8fa5-4f3f-b1a8-94c17bead6b7",
+        "step": 12,
+        "row": 7,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "4a01c775-9136-4314-ba07-6c1d0894574a",
+        "step": 13,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "27a50e73-e4d2-45d8-959c-0d165e1bf5c1",
+        "step": 14,
+        "row": 3,
+        "instrument": "kick"
+      },
+      {
+        "id": "8623a79f-8d36-4b19-beb7-680fe7eb5fc3",
+        "step": 16,
+        "row": 6,
+        "instrument": "kick"
+      },
+      {
+        "id": "6a129c7e-84b9-41cb-90e9-b03fd1db86d1",
+        "step": 16,
+        "row": 8,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "aaf12383-34a0-4921-82db-178b484d956e",
+        "step": 18,
+        "row": 5,
+        "instrument": "kick"
+      },
+      {
+        "id": "b5bbe95c-d70d-42c5-b2c1-15c85baa219e",
+        "step": 20,
+        "row": 4,
+        "instrument": "kick"
+      },
+      {
+        "id": "ae99971b-9912-4c32-a1fa-0a3830a1be9a",
+        "step": 20,
+        "row": 6,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "d1e286eb-4c3c-4722-be25-edae0ae1d6c9",
+        "step": 21,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "a24eb074-7518-4a53-bb77-3693260d9298",
+        "step": 22,
+        "row": 2,
+        "instrument": "kick"
+      },
+      {
+        "id": "55ea00a6-5621-4552-9672-66d809a25639",
+        "step": 24,
+        "row": 3,
+        "instrument": "kick"
+      },
+      {
+        "id": "d3bd1b9c-6670-4ed1-8d12-26ed32a5dba9",
+        "step": 24,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "39109c91-1051-4838-a8bf-8eaf96348a68",
+        "step": 26,
+        "row": 4,
+        "instrument": "kick"
+      },
+      {
+        "id": "78ef1c45-77a1-4514-a375-bab11c674426",
+        "step": 28,
+        "row": 6,
+        "instrument": "kick"
+      },
+      {
+        "id": "35e78995-3a94-4868-9d4c-609012226cb5",
+        "step": 28,
+        "row": 8,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "3071fcc3-bf8d-4644-a366-70761de4268c",
+        "step": 29,
+        "row": 7,
+        "instrument": "snare"
+      },
+      {
+        "id": "418a7913-510c-49b1-bf75-9af89939c241",
+        "step": 30,
+        "row": 7,
+        "instrument": "kick"
+      }
+    ]
+  }
+}

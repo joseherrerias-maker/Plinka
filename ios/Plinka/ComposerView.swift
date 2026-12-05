@@ -39,8 +39,8 @@ struct ComposerView: View {
     @State private var showVideoExport = false
     @State private var saveTitle = ""
     @FocusState private var saveNameFocused: Bool
-    @State private var family: InstrumentFamily = .all
-    @State private var showFamilies = false
+    @State private var openTile: Instrument?
+    @State private var variants = UserDefaults.standard.dictionary(forKey: "instrumentTileChoices") as? [String: String] ?? [:]
     @State private var soundGroup: SoundGroup = .instruments
 
     #if DEBUG
@@ -548,7 +548,8 @@ struct ComposerView: View {
         guard store.newSong() else { return }
         audio.stop()
         soundGroup = .instruments
-        family = .all
+        openTile = nil
+        store.choose(activeVariant(.piano))
         showHome = false
     }
 
@@ -747,89 +748,98 @@ struct ComposerView: View {
     }
 
     private var visibleSounds: [Instrument] {
-        family.instruments + SoundGroup.animals.instruments + SoundGroup.fun.instruments
+        Instrument.trayRoots + SoundGroup.animals.instruments + SoundGroup.fun.instruments
     }
 
-    private func familyPicker(proxy: ScrollViewProxy) -> some View {
-        Button { showFamilies = true } label: {
-            HStack(spacing: 2) {
-                Image(systemName: family.symbol)
-                Image(systemName: "chevron.down").font(.caption2)
-            }
-            .frame(width: 48, height: 44)
-            .foregroundStyle(PlukiStyle.ink)
-            .background(PlukiStyle.selected, in: Capsule())
-        }
-        .buttonStyle(StudioPress())
-        .accessibilityLabel("Choose an instrument family")
-        .accessibilityValue(family.rawValue)
-        .disabled(audio.isPlaying)
-        .popover(isPresented: $showFamilies) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Choose an instrument family").font(.headline)
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
-                    ForEach(InstrumentFamily.allCases) { item in
-                        Button {
-                            family = item
-                            showFamilies = false
-                            proxy.scrollTo(item.instruments[0], anchor: .leading)
-                        } label: {
-                            Label(item.rawValue, systemImage: item.symbol)
-                                .font(.system(.caption, design: .rounded, weight: .bold))
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                                .background(item == family ? PlukiStyle.selected : PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 12))
-                        }
-                        .buttonStyle(StudioPress())
-                        .accessibilityAddTraits(item == family ? [.isSelected] : [])
+    private func activeVariant(_ root: Instrument) -> Instrument {
+        guard let raw = variants[root.rawValue], let value = Instrument(rawValue: raw),
+              root.variants.contains(value) else { return root }
+        return value
+    }
+
+    private func selectSound(_ sound: Instrument) {
+        openTile = nil
+        store.choose(sound)
+        audio.preview(sound, row: 5)
+    }
+
+    private func variantPanel(_ root: Instrument) -> some View {
+        let columns = min(3, root.variants.count)
+        return LazyVGrid(columns: Array(repeating: GridItem(.fixed(82)), count: columns), spacing: 6) {
+            ForEach(root.variants) { sound in
+                Button {
+                    variants[root.rawValue] = sound.rawValue
+                    UserDefaults.standard.set(variants, forKey: "instrumentTileChoices")
+                    selectSound(sound)
+                } label: {
+                    VStack(spacing: 1) {
+                        InstrumentSticker(instrument: sound).frame(height: 38)
+                        Text(sound.label).font(.system(size: 12, weight: .bold, design: .rounded))
+                            .lineLimit(1).minimumScaleFactor(0.8)
                     }
+                    .frame(width: 82, height: 58)
+                    .background(activeVariant(root) == sound ? PlukiStyle.selected : .clear,
+                                in: RoundedRectangle(cornerRadius: 14))
+                    .contentShape(Rectangle())
                 }
+                .accessibilityLabel(sound.label)
+                .accessibilityIdentifier("variant-" + sound.rawValue)
+                .accessibilityAddTraits(activeVariant(root) == sound ? [.isSelected] : [])
             }
-            .frame(width: 278).padding(12)
-            .presentationCompactAdaptation(.popover)
         }
+        .buttonStyle(StudioPress()).foregroundStyle(PlukiStyle.ink)
+        .frame(width: CGFloat(columns * 90 - 8)).padding(8)
+        .presentationBackground(PlukiStyle.paper)
+        .presentationCompactAdaptation(.popover)
     }
 
-    private func instrumentCard(_ instrument: Instrument, width: CGFloat, short: Bool) -> some View {
-        Button {
-            store.choose(instrument)
-            audio.preview(instrument, row: 5)
-        } label: {
-            VStack(spacing: 0) {
-                InstrumentSticker(instrument: instrument)
-                    .frame(height: short ? 31 : 66)
-                Text(instrument.label)
-                    .font(.system(size: short ? 10 : 12, weight: .bold, design: .rounded))
-                    .lineLimit(1)
+    private func instrumentCard(_ root: Instrument, width: CGFloat, short: Bool) -> some View {
+        let sound = activeVariant(root)
+        let expandable = root.variants.count > 1
+        let selected = store.chosen == sound && !store.erasing
+        return HStack(spacing: 0) {
+            Button { selectSound(sound) } label: {
+                VStack(spacing: 0) {
+                    InstrumentSticker(instrument: sound).frame(height: short ? 29 : 60)
+                    Text(sound.label).font(.system(size: short ? 10 : 12, weight: .bold, design: .rounded))
+                        .lineLimit(1).minimumScaleFactor(0.75)
+                }
+                .frame(width: width, height: short ? 44 : 86).contentShape(Rectangle())
             }
-            .frame(width: width, height: short ? 44 : 86)
-            .background(store.chosen == instrument && !store.erasing
-                ? PlukiStyle.selected : instrument.tint.opacity(0.085),
-                in: RoundedRectangle(cornerRadius: 15))
-            .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(
-                store.chosen == instrument && !store.erasing ? PlukiStyle.blue : .clear, lineWidth: 2))
+            .accessibilityLabel(sound.label)
+            .accessibilityIdentifier("tile-" + root.rawValue)
+            .accessibilityAddTraits(selected ? [.isSelected] : [])
+            if expandable {
+                Button { openTile = root } label: {
+                    Image(systemName: "chevron.up.circle.fill")
+                        .font(.system(size: 20, weight: .semibold)).foregroundStyle(PlukiStyle.blue)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel("More " + root.label + " sounds")
+                .accessibilityIdentifier("expand-" + root.rawValue)
+                .popover(isPresented: Binding(get: { openTile == root }, set: { shown in
+                    if !shown && openTile == root { openTile = nil }
+                }), attachmentAnchor: .rect(.bounds), arrowEdge: .bottom) { variantPanel(root) }
+            }
         }
         .buttonStyle(StudioPress()).disabled(audio.isPlaying)
-        .id(instrument)
+        .background(selected ? PlukiStyle.selected : sound.tint.opacity(0.085), in: RoundedRectangle(cornerRadius: 15))
+        .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(selected ? PlukiStyle.blue : .clear, lineWidth: 2).allowsHitTesting(false))
+        .id(root)
         .background(GeometryReader { card in
-            Color.clear.preference(key: SoundPositionKey.self, value: [
-                instrument: card.frame(in: .named("soundTray")).minX
-            ])
+            Color.clear.preference(key: SoundPositionKey.self, value: [root: card.frame(in: .named("soundTray")).minX])
         })
-        .accessibilityLabel(instrument.label)
-        .accessibilityAddTraits(store.chosen == instrument ? [.isSelected] : [])
     }
 
     private func instrumentTray(short: Bool) -> some View {
         ScrollViewReader { proxy in
             VStack(spacing: 2) {
                 HStack(spacing: 6) {
-                    if soundGroup == .instruments {
-                        familyPicker(proxy: proxy)
-                    }
                     ForEach(SoundGroup.allCases) { group in
                         Button {
+                            openTile = nil
                             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.22)) {
-                                proxy.scrollTo(group == .instruments ? family.instruments[0] : group.instruments[0], anchor: .leading)
+                                proxy.scrollTo(group.instruments[0], anchor: .leading)
                             }
                         } label: {
                             Label(group.rawValue, systemImage: group.icon)
@@ -856,7 +866,7 @@ struct ComposerView: View {
                         }.padding(.horizontal, 8).padding(.vertical, short ? 1 : 3)
                             .padding(.trailing, endPadding)
                     }
-                    .id(family)
+                    .accessibilityIdentifier("sound-tray")
                     .coordinateSpace(name: "soundTray")
                     .onPreferenceChange(SoundPositionKey.self) { positions in
                         // The category follows the card nearest the leading edge.
@@ -868,6 +878,9 @@ struct ComposerView: View {
                     .scrollIndicators(.visible)
                 }
             }
+            .onChange(of: audio.isPlaying) { _, playing in if playing { openTile = nil } }
+            .onChange(of: soundGroup) { _, _ in openTile = nil }
+            .onChange(of: showSongMenu) { _, _ in openTile = nil }
             .background(PlukiStyle.paper.opacity(0.96), in: RoundedRectangle(cornerRadius: 22))
         }
     }
@@ -1031,7 +1044,7 @@ private enum SoundGroup: String, CaseIterable, Identifiable {
     }
     var instruments: [Instrument] {
         switch self {
-        case .instruments: return InstrumentFamily.all.instruments
+        case .instruments: return Instrument.trayRoots
         case .animals: return [.puppy, .kitten, .chicken, .pig, .cow, .frog]
         case .fun: return [.sparkle, .boing, .bubbles, .whistle, .laser]
         }

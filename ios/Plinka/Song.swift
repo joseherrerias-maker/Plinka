@@ -133,28 +133,18 @@ enum Instrument: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-enum InstrumentFamily: String, CaseIterable, Identifiable {
-    case all = "All Instruments", keys = "Keys & Mallets", strings = "Strings"
-    case winds = "Winds", percussion = "Percussion", electronic = "Electronic"
-    var id: Self { self }
-    var symbol: String {
+extension Instrument {
+    static let trayRoots: [Instrument] = [.piano, .xylophone, .guitar, .trumpet, .flute, .bells, .synth, .drums]
+    static let musicalInstruments = trayRoots.flatMap { $0.variants }
+
+    var variants: [Instrument] {
         switch self {
-        case .all: return "music.note.list"
-        case .keys: return "pianokeys"
-        case .strings: return "guitars"
-        case .winds: return "wind"
-        case .percussion: return "drum"
-        case .electronic: return "waveform"
-        }
-    }
-    var instruments: [Instrument] {
-        switch self {
-        case .all: return Array(Instrument.allCases.prefix { $0 != .puppy })
-        case .keys: return [.piano, .xylophone, .bells, .electricPiano, .musicBox]
-        case .strings: return [.guitar, .electricGuitar, .bassGuitar, .violin, .cello, .ukulele, .harp]
-        case .winds: return [.trumpet, .flute, .saxophone]
-        case .percussion: return [.drums, .kick, .snare, .hiHat, .tambourine]
-        case .electronic: return [.synth, .synthPad]
+        case .piano: return [.piano, .electricPiano, .musicBox]
+        case .guitar: return [.guitar, .electricGuitar, .bassGuitar, .ukulele, .violin, .cello, .harp]
+        case .trumpet: return [.trumpet, .saxophone]
+        case .synth: return [.synth, .synthPad]
+        case .drums: return [.drums, .kick, .snare, .hiHat, .tambourine]
+        default: return [self]
         }
     }
 }

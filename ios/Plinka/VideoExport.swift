@@ -463,7 +463,10 @@ enum VideoExportSmokeCheck {
                          MusicNote(step: 6, row: 4, instrument: .cow),
                          MusicNote(step: 12, row: 4, instrument: .pig),
                          MusicNote(step: 34, row: 4, instrument: .puppy)]
-            let song = Song(title: "Export check", tempo: 160, loop: true, notes: notes, sheetSteps: 64)
+            let instruments = Instrument.musicalInstruments.enumerated().map { index, sound in
+                MusicNote(step: index + 1, row: index % 9, instrument: sound)
+            }
+            let song = Song(title: "Export check", tempo: 160, loop: true, notes: notes + instruments, sheetSteps: 64)
             for shape in VideoShape.allCases {
                 let url = try await SongVideoRenderer.export(song: song, size: shape.size) { _ in }
                 defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }

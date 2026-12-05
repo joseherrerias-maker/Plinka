@@ -598,7 +598,7 @@ private final class InstrumentSamples {
     }
 
     func voice(_ instrument: Instrument, pitch: Int, counters: inout [Instrument: Int]) throws -> [Float]? {
-        guard InstrumentFamily.all.instruments.contains(instrument) else { return nil }
+        guard Instrument.musicalInstruments.contains(instrument) else { return nil }
         let piece: Instrument = instrument == .drums ? (pitch < 69 ? .kick : .snare) : instrument
         if patches == nil {
             guard let url = Bundle.main.url(forResource: "Bank", withExtension: "json", subdirectory: "Sounds/Instruments")

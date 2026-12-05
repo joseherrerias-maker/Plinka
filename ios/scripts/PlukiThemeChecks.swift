@@ -3,10 +3,15 @@ import Foundation
 @main
 struct PlukiThemeChecks {
     static func main() {
-        let instruments = InstrumentFamily.all.instruments
-        precondition(instruments.count == 22 && Array(instruments.prefix(8)) == [.piano, .xylophone, .guitar, .trumpet, .flute, .bells, .synth, .drums])
-        let grouped = InstrumentFamily.allCases.filter { $0 != .all }.flatMap { $0.instruments }
-        precondition(grouped.count == instruments.count && Set(grouped) == Set(instruments))
+        let sounds = Instrument.musicalInstruments
+        precondition(sounds.count == 22 && Set(sounds).count == 22)
+        for sound in sounds {
+            let notes = [MusicNote(step: 0, row: 3, instrument: .bells),
+                         MusicNote(step: 2, row: 4, instrument: sound),
+                         MusicNote(step: 4, row: 5, instrument: sound)]
+            let saved = try! JSONEncoder().encode(Song(notes: notes))
+            precondition((try! JSONDecoder().decode(Song.self, from: saved)).representativeInstrument == sound)
+        }
         let sample = SampleSong.plukiTheme
         let song = sample.song
         precondition(sample.id == "pluki-theme" && song.title == "Pluki Theme")

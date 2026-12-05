@@ -1,0 +1,180 @@
+{
+  "format": "pluki-song",
+  "version": 1,
+  "song": {
+    "title": "Moonlit Strings",
+    "tempo": 115,
+    "loop": false,
+    "sheetSteps": 32,
+    "notes": [
+      {
+        "id": "04b83dde-e64f-44ee-9b62-e7b22a688bcf",
+        "step": 0,
+        "row": 6,
+        "instrument": "violin"
+      },
+      {
+        "id": "ead5fb45-672b-451f-9a07-6be561b60e80",
+        "step": 0,
+        "row": 8,
+        "instrument": "harp"
+      },
+      {
+        "id": "c637c9c9-9192-4852-8856-810f1e977b87",
+        "step": 2,
+        "row": 4,
+        "instrument": "violin"
+      },
+      {
+        "id": "7f4608c0-e3d2-435a-aa20-a94d8e945680",
+        "step": 4,
+        "row": 3,
+        "instrument": "violin"
+      },
+      {
+        "id": "98ad7948-e4f5-4cbb-a640-f0b19fe1f324",
+        "step": 4,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "524e7016-a911-4f04-a0cb-4d804274e058",
+        "step": 5,
+        "row": 7,
+        "instrument": "cello"
+      },
+      {
+        "id": "18eab1c0-2f0d-42e7-a5e7-d96019ec2484",
+        "step": 6,
+        "row": 1,
+        "instrument": "violin"
+      },
+      {
+        "id": "15bac1ee-2648-46b7-98e3-de5825980b35",
+        "step": 8,
+        "row": 2,
+        "instrument": "violin"
+      },
+      {
+        "id": "74caa91f-39ab-4015-9614-1b86229c5da3",
+        "step": 8,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "edb5dba5-0d3e-4102-8341-45126b4a1363",
+        "step": 10,
+        "row": 4,
+        "instrument": "violin"
+      },
+      {
+        "id": "9ec5b377-611d-415f-aede-c11c0562880c",
+        "step": 12,
+        "row": 5,
+        "instrument": "violin"
+      },
+      {
+        "id": "2bc224f5-3c9d-4821-bac7-4f455a2ed97c",
+        "step": 12,
+        "row": 7,
+        "instrument": "harp"
+      },
+      {
+        "id": "43ab5c0f-5de7-4b03-8628-bca4fc69620d",
+        "step": 13,
+        "row": 7,
+        "instrument": "cello"
+      },
+      {
+        "id": "0b36c0d1-f277-4502-b9ef-eb7cf9d4f7f4",
+        "step": 14,
+        "row": 3,
+        "instrument": "violin"
+      },
+      {
+        "id": "3092a04f-567d-4c42-81a0-d388008a4e2b",
+        "step": 16,
+        "row": 6,
+        "instrument": "violin"
+      },
+      {
+        "id": "438ee66c-6052-4a94-a670-5de99682f8a6",
+        "step": 16,
+        "row": 8,
+        "instrument": "harp"
+      },
+      {
+        "id": "a0a732fa-40b8-4ef9-9c34-dcca7e2c750c",
+        "step": 18,
+        "row": 5,
+        "instrument": "violin"
+      },
+      {
+        "id": "7f307700-14fb-4323-86e7-604f233ca165",
+        "step": 20,
+        "row": 4,
+        "instrument": "violin"
+      },
+      {
+        "id": "bcf44f22-006b-4ca8-a9ba-c19163781913",
+        "step": 20,
+        "row": 6,
+        "instrument": "harp"
+      },
+      {
+        "id": "ce7d2f2e-b011-493e-8d60-c1c3ed58156a",
+        "step": 21,
+        "row": 7,
+        "instrument": "cello"
+      },
+      {
+        "id": "5bfb123b-dff9-4d77-810e-5e1eb2118d9b",
+        "step": 22,
+        "row": 2,
+        "instrument": "violin"
+      },
+      {
+        "id": "711de998-c7da-4cce-b1f8-7ec6b1f0cfc3",
+        "step": 24,
+        "row": 3,
+        "instrument": "violin"
+      },
+      {
+        "id": "40c368ff-18fe-4698-a812-a32e88165874",
+        "step": 24,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "2efa7998-7283-41eb-94ca-9a0acf78f266",
+        "step": 26,
+        "row": 4,
+        "instrument": "violin"
+      },
+      {
+        "id": "82aeacd0-ca2f-4d5f-a82a-4df16adb60ca",
+        "step": 28,
+        "row": 6,
+        "instrument": "violin"
+      },
+      {
+        "id": "8d7caff0-d4ef-45a8-828b-14550ba141ed",
+        "step": 28,
+        "row": 8,
+        "instrument": "harp"
+      },
+      {
+        "id": "5d8f85bb-e31c-4024-8284-928524b647ec",
+        "step": 29,
+        "row": 7,
+        "instrument": "cello"
+      },
+      {
+        "id": "64251afd-947b-4d4b-b246-4a3f169c8905",
+        "step": 30,
+        "row": 7,
+        "instrument": "violin"
+      }
+    ]
+  }
+}
