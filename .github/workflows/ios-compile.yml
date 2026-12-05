@@ -139,6 +139,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          if [[ "$DEVICE" == "iPhone Duo" ]]; then
+            for xcode in /Applications/Xcode*.app; do
+              candidate="$xcode/Contents/Developer"
+              if DEVELOPER_DIR="$candidate" xcrun simctl list devicetypes | grep -F 'iPhone Duo (' >/dev/null; then
+                export DEVELOPER_DIR="$candidate"
+                break
+              fi
+            done
+          fi
           xcrun simctl list devicetypes -j > evidence/device-types.json
           type=$(python3 -c 'import os,json; print(next((d["identifier"] for d in json.load(open("evidence/device-types.json"))["devicetypes"] if d["name"]==os.environ["DEVICE"]), ""))')
           if [[ -z "$type" ]]; then echo "$DEVICE simulator unavailable on runner" | tee evidence/availability.txt; exit 0; fi
@@ -150,6 +159,15 @@ jobs:
           xcrun simctl install "$id" "$RUNNER_TEMP/App/Build/Products/Debug-iphonesimulator/Plinka.app"
           brew install xcodegen
           xcodegen generate --spec ios/VisualDriver/project.yml
+          if [[ "${{ contains(github.event.head_commit.message, '[tray-compare]') }}" == true ]]; then
+            git fetch --depth=1 origin 4d11c268702dafe76a1a4a64733105a1ace1d7ff
+            git worktree add --detach "$RUNNER_TEMP/baseline" FETCH_HEAD
+            (cd "$RUNNER_TEMP/baseline" && bash ios/scripts/prepare-app-icon.sh && xcodebuild -quiet -project ios/Plinka.xcodeproj -scheme Plinka -configuration Debug -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/OldApp" CODE_SIGNING_ALLOWED=NO build)
+            xcrun simctl install "$id" "$RUNNER_TEMP/OldApp/Build/Products/Debug-iphonesimulator/Plinka.app"
+            xcodebuild -quiet test -project ios/VisualDriver/VisualDriver.xcodeproj -scheme VisualDriver -destination "id=$id" -parallel-testing-enabled NO -only-testing:VisualDriver/InstrumentTrayTests/testTrayOverview -resultBundlePath "$RUNNER_TEMP/before.xcresult" CODE_SIGNING_ALLOWED=NO
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/before.xcresult" --output-path evidence/before
+            xcrun simctl install "$id" "$RUNNER_TEMP/App/Build/Products/Debug-iphonesimulator/Plinka.app"
+          fi
           status=0
           xcodebuild test -project ios/VisualDriver/VisualDriver.xcodeproj -scheme VisualDriver -destination "id=$id" -parallel-testing-enabled NO -only-testing:VisualDriver/InstrumentTrayTests -resultBundlePath "$RUNNER_TEMP/tray.xcresult" CODE_SIGNING_ALLOWED=NO || status=$?
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/tray.xcresult" --output-path evidence

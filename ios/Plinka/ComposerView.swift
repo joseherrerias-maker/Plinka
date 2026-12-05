@@ -353,7 +353,9 @@ struct ComposerView: View {
             let padding: CGFloat = short ? 8 : 16
             let gap: CGFloat = short ? 8 : 12
             let toolbar: CGFloat = compactLandscape ? 52 : (narrow ? 108 : (short ? 52 : 72))
-            let tray: CGFloat = short ? 104 : 154
+
+            let tray: CGFloat = short ? 130 : 198
+            let priorTray: CGFloat = short ? 104 : 154
             let staffHeight = max(100, geometry.size.height - 2 * padding - 2 * gap - toolbar - tray)
             VStack(spacing: gap) {
                 toolbarView(narrow: narrow, short: short,
@@ -362,7 +364,7 @@ struct ComposerView: View {
                             iconOnlyBrand: size.width < 540,
                             compactLandscape: compactLandscape)
                     .frame(height: toolbar)
-                StaffView(store: store, audio: audio, height: staffHeight, short: short,
+                StaffView(store: store, audio: audio, height: staffHeight, noteHeight: staffHeight + tray - priorTray, short: short,
                           compactPhone: size.width < 440 && !short)
                     .id(store.sessionID)
                     .frame(height: staffHeight)
@@ -774,9 +776,9 @@ struct ComposerView: View {
         audio.preview(sound, row: 5)
     }
 
-    private func variantPanel(_ root: Instrument) -> some View {
-        let columns = min(3, root.variants.count)
-        return LazyVGrid(columns: Array(repeating: GridItem(.fixed(82)), count: columns), spacing: 6) {
+    private func variantPanel(_ root: Instrument, short: Bool) -> some View {
+        let columns = min(short ? 4 : 3, root.variants.count)
+        return LazyVGrid(columns: Array(repeating: GridItem(.fixed(92)), count: columns), spacing: 6) {
             ForEach(root.variants) { sound in
                 Button {
                     variants[root.rawValue] = sound.rawValue
@@ -784,11 +786,11 @@ struct ComposerView: View {
                     selectSound(sound)
                 } label: {
                     VStack(spacing: 1) {
-                        InstrumentSticker(instrument: sound).frame(height: 38)
-                        Text(sound.label).font(.system(size: 12, weight: .bold, design: .rounded))
+                        InstrumentSticker(instrument: sound).frame(width: 72, height: 55)
+                        Text(sound.label).font(.system(size: 14, weight: .bold, design: .rounded))
                             .lineLimit(1).minimumScaleFactor(0.8)
                     }
-                    .frame(width: 82, height: 58)
+                    .frame(width: 92, height: 84)
                     .background(activeVariant(root) == sound ? PlukiStyle.selected : .clear,
                                 in: RoundedRectangle(cornerRadius: 14))
                     .contentShape(Rectangle())
@@ -799,7 +801,7 @@ struct ComposerView: View {
             }
         }
         .buttonStyle(StudioPress()).foregroundStyle(PlukiStyle.ink)
-        .frame(width: CGFloat(columns * 90 - 8)).padding(8)
+        .frame(width: CGFloat(columns * 100 - 8)).padding(8)
         .presentationBackground(PlukiStyle.paper)
         .presentationCompactAdaptation(.popover)
     }
@@ -808,14 +810,14 @@ struct ComposerView: View {
         let sound = activeVariant(root)
         let expandable = root.variants.count > 1
         let selected = store.chosen == sound && !store.erasing
-        return HStack(spacing: 0) {
+        return ZStack(alignment: .topTrailing) {
             Button { selectSound(sound) } label: {
                 VStack(spacing: short ? 2 : 3) {
-                    InstrumentSticker(instrument: sound).frame(height: short ? 36 : 70)
-                    Text(sound.label).font(.system(size: short ? 11 : 13, weight: .bold, design: .rounded))
+                    InstrumentSticker(instrument: sound).frame(width: short ? 76 : 116, height: short ? 53 : 102)
+                    Text(sound.label).font(.system(size: short ? 13 : 15, weight: .bold, design: .rounded))
                         .lineLimit(1).minimumScaleFactor(0.75)
                 }
-                .frame(width: width, height: short ? 54 : 98).contentShape(Rectangle())
+                .frame(width: width, height: short ? 79 : 142).contentShape(Rectangle())
             }
             .accessibilityLabel(sound.label)
             .accessibilityIdentifier("tile-" + root.rawValue)
@@ -830,7 +832,7 @@ struct ComposerView: View {
                 .accessibilityIdentifier("expand-" + root.rawValue)
                 .popover(isPresented: Binding(get: { openTile == root }, set: { shown in
                     if !shown && openTile == root { openTile = nil }
-                }), attachmentAnchor: .rect(.bounds), arrowEdge: .bottom) { variantPanel(root) }
+                }), attachmentAnchor: .rect(.bounds), arrowEdge: .bottom) { variantPanel(root, short: short) }
             }
         }
         .buttonStyle(StudioPress()).disabled(audio.isPlaying)
@@ -866,7 +868,7 @@ struct ComposerView: View {
                     }
                 }.padding(.horizontal, 8).padding(.top, short ? 1 : 2)
                 GeometryReader { geometry in
-                    let cardWidth: CGFloat = max(short ? 72 : 92, (geometry.size.width - 72) / 8)
+                    let cardWidth: CGFloat = short ? 122 : 158
                     let funWidth = CGFloat(SoundGroup.fun.instruments.count) * (cardWidth + 8) - 8
                     let endPadding = max(0, geometry.size.width - 16 - funWidth)
                     ScrollView(.horizontal) {
@@ -1123,12 +1125,13 @@ private struct StaffView: View {
     @ObservedObject var store: SongStore
     @ObservedObject var audio: PlinkaAudio
     let height: CGFloat
+    let noteHeight: CGFloat
     let short: Bool
     let compactPhone: Bool
 
     var body: some View {
         let metrics = StaffMetrics(height: height, short: short,
-                                   steps: store.song.stepCount, compactPhone: compactPhone)
+                                   steps: store.song.stepCount, compactPhone: compactPhone, noteHeight: noteHeight)
         FollowScrollView(audio: audio, metrics: metrics) {
             StaffContent(store: store, audio: audio, metrics: metrics)
         }
@@ -1151,13 +1154,17 @@ private struct StaffMetrics: Equatable {
     let short: Bool
     let steps: Int
     let compactPhone: Bool
+    var noteHeight: CGFloat? = nil
     var top: CGFloat { short ? 32 : 60 }
     var bottom: CGFloat { short ? 28 : 48 }
     var row: CGFloat { max(5, (height - top - bottom) / 8) }
     var cell: CGFloat { short ? 60 : 84 }
     var gutter: CGFloat { short ? 60 : (compactPhone ? 64 : 90) }
     var width: CGFloat { gutter + CGFloat(steps) * cell + 16 }
-    var sticker: CGFloat { min(short ? 57.6 : 93.6, row * (short ? 4.08 : 3.12)) }
+    var sticker: CGFloat {
+        let originalRow = max(5, ((noteHeight ?? height) - top - bottom) / 8)
+        return min(short ? 57.6 : 93.6, originalRow * (short ? 4.08 : 3.12))
+    }
     func x(_ step: Double) -> CGFloat { gutter + (CGFloat(step) + 0.5) * cell }
 }
 

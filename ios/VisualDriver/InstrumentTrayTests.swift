@@ -16,6 +16,24 @@ final class InstrumentTrayTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Stop preview,'")).firstMatch.exists)
     }
 
+    @MainActor func testTrayOverview() {
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        app.launchArguments = ["--editor-check"]
+        for orientation in [UIDeviceOrientation.portrait, .landscapeRight] {
+            XCUIDevice.shared.orientation = orientation
+            app.launch()
+            XCTAssertTrue(app.buttons["tile-piano"].waitForExistence(timeout: 20))
+            for category in ["Instruments", "Animals", "Fun"] {
+                app.buttons[category].tap()
+                let image = XCTAttachment(screenshot: app.screenshot())
+                image.name = (orientation == .portrait ? "portrait-" : "landscape-") + category
+                image.lifetime = .keepAlways
+                add(image)
+            }
+            app.terminate()
+        }
+    }
+
     @MainActor func testFiveExpandableTiles() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
