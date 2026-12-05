@@ -13,6 +13,10 @@ mkdir -p "$dir"
 for input in Originals Arrangements; do
     set --
     if [[ "$input" == Arrangements ]]; then set -- --movies; fi
+    # A replacement song can have a different filename from the original.
+    for previous in "$dir"/*.pluki; do
+        [[ ! -f "$previous" ]] || rm "$previous"
+    done
     unzip -oq "audition/$input.zip" '*.pluki' -d "$dir"
     xcrun simctl launch "$device" com.joseherrerias.plinka "$@"
     for ((i=0;i<600;i++)); do
