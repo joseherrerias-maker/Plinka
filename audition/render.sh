@@ -10,18 +10,18 @@ xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" "$RUNNER_TEMP/Review/Build/Products/Debug-iphonesimulator/Plinka.app"
 dir=$(xcrun simctl get_app_container "$device" com.joseherrerias.plinka data)/Documents
 mkdir -p "$dir"
-set --
-input=Originals
-if [[ -f audition/Arrangements.zip ]]; then input=Arrangements; set -- --movies; fi
-unzip -oq "audition/$input.zip" '*.pluki' -d "$dir"
-xcrun simctl launch "$device" com.joseherrerias.plinka "$@"
-for ((i=0;i<600;i++)); do
-    if [[ -f "$dir/Results/Failed.txt" ]]; then cat "$dir/Results/Failed.txt"; exit 1; fi
-    if [[ -f "$dir/Results/Verified.tsv" ]]; then
-        cat "$dir/Results/Verified.tsv"
-        cp -R "$dir/Results" "$RUNNER_TEMP/Showcase"
-        exit 0
-    fi
-    sleep 2
+for input in Originals Arrangements; do
+    set --
+    if [[ "$input" == Arrangements ]]; then set -- --movies; fi
+    unzip -oq "audition/$input.zip" '*.pluki' -d "$dir"
+    xcrun simctl launch "$device" com.joseherrerias.plinka "$@"
+    for ((i=0;i<600;i++)); do
+        if [[ -f "$dir/Results/Failed.txt" ]]; then cat "$dir/Results/Failed.txt"; exit 1; fi
+        if [[ -f "$dir/Results/Verified.tsv" ]]; then break; fi
+        sleep 2
+    done
+    cat "$dir/Results/Verified.tsv"
+    mkdir -p "$RUNNER_TEMP/Showcase"
+    mv "$dir/Results" "$RUNNER_TEMP/Showcase/$input"
+    xcrun simctl terminate "$device" com.joseherrerias.plinka
 done
-exit 1

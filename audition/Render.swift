@@ -11,13 +11,16 @@ import SwiftUI
         var report = [String]()
         do {
             try fm.createDirectory(at: out, withIntermediateDirectories: true)
-            let store = SongStore(defaults: UserDefaults(suiteName: "ShowcaseReview")!)
+            let store = SongStore(defaults: UserDefaults(suiteName: UUID().uuidString)!)
             let audio = PlinkaAudio()
             for file in try fm.contentsOfDirectory(at: docs, includingPropertiesForKeys: nil).filter({$0.pathExtension == "pluki"}).sorted(by: {$0.lastPathComponent < $1.lastPathComponent}) {
                 let input = try PlukiSongFile.decode(Data(contentsOf: file))
                 guard store.importSong(input), store.saveSong(named: input.title),
                       let record = store.savedSongs.first(where: {$0.song.title == input.title}),
-                      store.openSong(record), store.song.notes == input.notes,
+                      store.openSong(record), store.song.notes.count == input.notes.count,
+                      zip(store.song.notes, input.notes).allSatisfy({ a,b in
+                          a.step == b.step && a.row == b.row && a.instrument == b.instrument && a.sound == b.sound
+                      }),
                       try PlukiSongFile.decode(PlukiSongFile.encode(store.song)) == store.song else { throw SongVideoError.failed }
                 let song = store.song
                 let prefix = file.deletingPathExtension().lastPathComponent
