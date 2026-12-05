@@ -44,24 +44,47 @@ struct SongImportChecks {
         bad = valid; bad.notes[1].id = bad.notes[0].id; rejected(bad)
         bad = valid; bad.notes = []; rejected(bad)
         for bytes in [Data("{}".utf8), Data(repeating: 32, count: PlukiSongFile.maximumBytes + 1),
-                      Data(String(decoding: fixture, as: UTF8.self).replacingOccurrences(of: "\"version\": 1", with: "\"version\": 2").utf8),
+                      Data(String(decoding: fixture, as: UTF8.self).replacingOccurrences(of: "\"version\": 1", with: "\"version\": 3").utf8),
                       Data(String(decoding: fixture, as: UTF8.self).replacingOccurrences(of: "\"piano\"", with: "\"unknown\"").utf8)] {
             do { _ = try PlukiSongFile.decode(bytes); preconditionFailure("Bad file accepted") } catch {}
         }
         let store = SongStore(defaults: defaults)
-        store.song = valid
-        precondition(store.saveSong(named: valid.title))
-        let original = store.savedSongs[0]
-        store.song.tempo = 120
-        let unsaved = store.song
-        precondition(store.importSong(valid))
-        precondition(store.savedSongs.count == 3)
-        precondition(store.savedSongs.contains { $0.id == original.id && $0.song == original.song })
-        precondition(store.savedSongs.contains { $0.song == unsaved })
-        precondition(store.song.notes.map(\.id) != valid.notes.map(\.id))
-        precondition(!store.hasUnsavedChanges && !store.canUndo && !store.canRedo)
+        let shaped = NoteSound(octave: .down, fine: .up, length: .long)
+        precondition(shaped.semitones == -11 && SoundLength.short.gate(at: 120) == 0.25)
+        store.choose(.violin)
+        let first = store.tap(step: 0, row: 2)!
+        store.editSound(id: first.id, settings: shaped)
+        store.undo()
+        precondition(store.song.notes == [first])
+        store.redo()
+        store.useForPlacement(shaped, instrument: .violin)
+        precondition(store.tap(step: 2, row: 2)?.settings == shaped)
+        store.choose(.harp)
+        precondition(store.tap(step: 4, row: 2)?.sound == nil)
+        let expressive = try PlukiSongFile.decode(PlukiSongFile.encode(store.song))
+        precondition(expressive.notes == store.song.notes)
+        precondition(store.importSong(expressive))
+        precondition(store.song.notes[0].settings == shaped && store.placementSounds.isEmpty)
+        let restoredSound = SongStore(defaults: defaults)
+        precondition(restoredSound.song.notes == store.song.notes)
+        store.editSound(id: store.song.notes[0].id, settings: NoteSound())
+        precondition(store.song.notes[0].sound == nil)
+        // Isolate the legacy import and recovery fixtures from the expressive project.
+        defaults.removePersistentDomain(forName: suite)
+        let legacyStore = SongStore(defaults: defaults)
+        legacyStore.song = valid
+        precondition(legacyStore.saveSong(named: valid.title))
+        let original = legacyStore.savedSongs[0]
+        legacyStore.song.tempo = 120
+        let unsaved = legacyStore.song
+        precondition(legacyStore.importSong(valid))
+        precondition(legacyStore.savedSongs.count == 3)
+        precondition(legacyStore.savedSongs.contains { $0.id == original.id && $0.song == original.song })
+        precondition(legacyStore.savedSongs.contains { $0.song == unsaved })
+        precondition(legacyStore.song.notes.map(\.id) != valid.notes.map(\.id))
+        precondition(!legacyStore.hasUnsavedChanges && !legacyStore.canUndo && !legacyStore.canRedo)
         let restored = SongStore(defaults: defaults)
-        precondition(restored.savedSongs.count == 3 && restored.song == store.song)
+        precondition(restored.savedSongs.count == 3 && restored.song == legacyStore.song)
         precondition(restored.importSong(valid))
         precondition(restored.savedSongs.count == 4) // Clean current song needs no duplicate backup.
         let before = restored.song

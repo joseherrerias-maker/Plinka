@@ -120,6 +120,10 @@ struct ComposerView: View {
                 store.openSample(SampleSong.all[0])
                 showHome = false
             }
+            if ProcessInfo.processInfo.arguments.contains("--note-sound-check") {
+                store.song = Song(notes: [MusicNote(step: 0, row: 4, instrument: .violin)])
+                showHome = false
+            }
             if ProcessInfo.processInfo.arguments.contains("--thumbnail-check") {
                 for (title, sound) in [("Moonlit Strings", Instrument.violin), ("Pocket Parade", .kick)] {
                     guard store.newSong() else { continue }
@@ -773,7 +777,7 @@ struct ComposerView: View {
     private func selectSound(_ sound: Instrument) {
         openTile = nil
         store.choose(sound)
-        audio.preview(sound, row: 5)
+        audio.preview(MusicNote(step: 0, row: 5, instrument: sound, sound: store.placementSounds[sound]), tempo: store.song.tempo)
     }
 
     private func variantPanel(_ root: Instrument, short: Bool) -> some View {
@@ -1132,6 +1136,7 @@ private struct StaffView: View {
     @ObservedObject var store: SongStore
     @ObservedObject var audio: PlinkaAudio
     let height: CGFloat
+    @State private var editing: MusicNote?
     let noteHeight: CGFloat
     let short: Bool
     let compactPhone: Bool
@@ -1140,7 +1145,10 @@ private struct StaffView: View {
         let metrics = StaffMetrics(height: height, short: short,
                                    steps: store.song.stepCount, compactPhone: compactPhone, noteHeight: noteHeight)
         FollowScrollView(audio: audio, metrics: metrics) {
-            StaffContent(store: store, audio: audio, metrics: metrics)
+            StaffContent(store: store, audio: audio, metrics: metrics, edit: { editing = $0 })
+        }
+        .sheet(item: $editing) { note in
+            NoteSoundPanel(store: store, audio: audio, id: note.id)
         }
         .background(PlukiStyle.paper, in: RoundedRectangle(cornerRadius: 22))
         .clipShape(RoundedRectangle(cornerRadius: 22))
@@ -1151,6 +1159,107 @@ private struct StaffView: View {
                     .padding(8)
                     .background(PlukiStyle.paper, in: Capsule())
                     .padding(6)
+            }
+        }
+    }
+}
+
+private struct NoteSoundPanel: View {
+    @ObservedObject var store: SongStore
+    let audio: PlinkaAudio
+    let id: UUID
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ScrollView {
+            if let note = store.song.notes.first(where: { $0.id == id }) {
+                VStack(alignment: .leading, spacing: 13) {
+                    HStack {
+                        InstrumentSticker(instrument: note.instrument).frame(width: 56, height: 56)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(note.instrument.label).font(.title2.bold())
+                            Text("Make your sound").font(.subheadline)
+                        }
+                        Spacer()
+                        Button("Done") { dismiss() }.font(.headline).frame(minWidth: 44, minHeight: 44)
+                    }
+                    choices("How high?", labels: ["Low", "Normal", "High"],
+                            selected: note.settings.octave.rawValue + 1) { index in
+                        change(note) { $0.octave = SoundStep.allCases[index] }
+                    } symbol: { index in
+                        Image(systemName: "music.note").offset(y: CGFloat(1 - index) * 5)
+                    }
+                    choices("Fine tune", labels: ["Lower", "Original", "Higher"],
+                            selected: note.settings.fine.rawValue + 1) { index in
+                        change(note) { $0.fine = SoundStep.allCases[index] }
+                    } symbol: { index in
+                        Image(systemName: ["arrow.down", "music.note", "arrow.up"][index])
+                    }
+                    choices("How long?", labels: ["Short", "Normal", "Long"],
+                            selected: SoundLength.allCases.firstIndex(of: note.settings.length) ?? 1) { index in
+                        change(note) { $0.length = SoundLength.allCases[index] }
+                    } symbol: { index in
+                        Capsule().frame(width: CGFloat(12 + index * 14), height: 6)
+                    }
+                    Button { store.useForPlacement(note.settings, instrument: note.instrument) } label: {
+                        Label("Use for next notes", systemImage: store.placementSounds[note.instrument] == note.settings ? "checkmark.circle.fill" : "square.on.square")
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    HStack {
+                        Button("Reset sound") { change(note) { $0 = NoteSound() } }
+                            .frame(minHeight: 44)
+                        Spacer()
+                        if store.placementSounds[note.instrument] != nil {
+                            Button("Reset next notes") { store.useForPlacement(NoteSound(), instrument: note.instrument) }
+                                .frame(minHeight: 44)
+                        }
+                    }.font(.subheadline.bold())
+                }
+                .padding(.horizontal, 20).padding(.vertical, 12)
+                .frame(maxWidth: 480)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .fontDesign(.rounded).foregroundStyle(PlukiStyle.ink)
+        .presentationDetents([.height(506), .large])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(PlukiStyle.paper)
+    }
+
+    private func change(_ note: MusicNote, update: (inout NoteSound) -> Void) {
+        var settings = note.settings
+        update(&settings)
+        store.editSound(id: id, settings: settings)
+        var audition = note
+        audition.sound = settings
+        audio.preview(audition, tempo: store.song.tempo)
+    }
+
+    private func choices<Symbol: View>(_ title: String, labels: [String], selected: Int,
+                                       action: @escaping (Int) -> Void,
+                                       @ViewBuilder symbol: @escaping (Int) -> Symbol) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.headline)
+            HStack(spacing: 6) {
+                ForEach(labels.indices, id: \.self) { index in
+                    Button { action(index) } label: {
+                        VStack(spacing: 2) {
+                            symbol(index).frame(height: 24)
+                            Text(labels[index]).font(.subheadline.bold())
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 49)
+                        .background(selected == index ? PlukiStyle.green.opacity(0.22) : .white.opacity(0.8),
+                                    in: RoundedRectangle(cornerRadius: 13))
+                        .overlay(alignment: .topTrailing) {
+                            if selected == index {
+                                Image(systemName: "checkmark").font(.caption2.bold()).padding(5)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(title + ", " + labels[index])
+                    .accessibilityAddTraits(selected == index ? .isSelected : [])
+                }
             }
         }
     }
@@ -1180,6 +1289,7 @@ private struct StaffContent: View {
     @ObservedObject var audio: PlinkaAudio
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let metrics: StaffMetrics
+    let edit: (MusicNote) -> Void
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -1189,7 +1299,7 @@ private struct StaffContent: View {
                     guard !audio.isPlaying, location.x >= metrics.gutter else { return }
                     let row = Int(((location.y - metrics.top) / metrics.row).rounded())
                     let step = Int(floor((location.x - metrics.gutter) / metrics.cell))
-                    if let note = store.tap(step: step, row: row) { audio.preview(note.instrument, row: note.row) }
+                    if let note = store.tap(step: step, row: row) { audio.preview(note, tempo: store.song.tempo) }
                 }
             Image(uiImage: ClefArtwork.image).resizable().scaledToFit()
                 .frame(width: metrics.gutter - 24, height: metrics.row * 7)
@@ -1215,17 +1325,34 @@ private struct StaffContent: View {
                     .frame(width: max(44, metrics.cell - 4), height: max(44, metrics.sticker))
                     .contentShape(Rectangle())
                     .position(x: metrics.x(Double(note.step)), y: metrics.top + CGFloat(note.row) * metrics.row)
-                    .onTapGesture {
-                        guard !audio.isPlaying else { return }
-                        if store.erasing { store.remove(id: note.id) }
-                        else { store.selectedID = note.id; audio.preview(note.instrument, row: note.row) }
-                    }
+                    .gesture(LongPressGesture(minimumDuration: 0.48, maximumDistance: 10)
+                        .exclusively(before: TapGesture())
+                        .onEnded { value in
+                            guard !audio.isPlaying else { return }
+                            switch value {
+                            case .first:
+                                if note.instrument.canShapeSound && !store.erasing {
+                                    store.selectedID = note.id
+                                    edit(note)
+                                }
+                            case .second:
+                                if store.erasing { store.remove(id: note.id) }
+                                else { store.selectedID = note.id; audio.preview(note, tempo: store.song.tempo) }
+                            }
+                        })
                     .simultaneousGesture(DragGesture(minimumDistance: 12).onEnded { drag in
                         guard !audio.isPlaying else { return }
                         store.move(id: note.id,
                                    horizontal: Int((drag.translation.width / metrics.cell).rounded()),
                                    vertical: Int((drag.translation.height / metrics.row).rounded()))
                     })
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityIdentifier("staff-note-" + String(note.step) + "-" + String(note.row))
+                    .accessibilityActions {
+                        if note.instrument.canShapeSound && !audio.isPlaying && !store.erasing {
+                            Button("Make your sound") { edit(note) }
+                        }
+                    }
                     .accessibilityLabel("\(note.instrument.label), pitch position \(note.row + 1), step \(note.step + 1)")
             }
         }

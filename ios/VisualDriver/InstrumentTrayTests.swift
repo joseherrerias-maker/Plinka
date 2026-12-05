@@ -16,6 +16,37 @@ final class InstrumentTrayTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Stop preview,'")).firstMatch.exists)
     }
 
+    @MainActor func testMakeYourSound() {
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        app.launchArguments = ["--note-sound-check"]
+        for orientation in [UIDeviceOrientation.portrait, .landscapeRight] {
+            XCUIDevice.shared.orientation = orientation
+            app.launch()
+            let sticker = app.descendants(matching: .any)["staff-note-0-4"].firstMatch
+            XCTAssertTrue(sticker.waitForExistence(timeout: 20))
+            sticker.press(forDuration: 0.75)
+            XCTAssertTrue(app.staticTexts["Make your sound"].waitForExistence(timeout: 5))
+            let menu = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            menu.name = orientation == .portrait ? "Make-your-sound-portrait" : "Make-your-sound-landscape"
+            menu.lifetime = .keepAlways
+            add(menu)
+            if orientation == .portrait {
+                for choice in ["How high?, Low", "Fine tune, Higher", "How long?, Long"] {
+                    let button = app.buttons[choice]
+                    button.tap()
+                    XCTAssertTrue(button.isSelected)
+                }
+                app.buttons["Use for next notes"].tap()
+                app.buttons["Reset next notes"].tap()
+                app.buttons["Reset sound"].tap()
+                XCTAssertTrue(app.buttons["Fine tune, Original"].isSelected)
+            }
+            app.buttons["Done"].tap()
+            XCTAssertFalse(app.staticTexts["Make your sound"].exists)
+            app.terminate()
+        }
+    }
+
     @MainActor func testTrayOverview() {
         let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
         app.launchArguments = ["--editor-check"]

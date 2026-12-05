@@ -149,11 +149,46 @@ extension Instrument {
     }
 }
 
+enum SoundStep: Int, Codable, CaseIterable {
+    case down = -1, center = 0, up = 1
+}
+
+enum SoundLength: String, Codable, CaseIterable {
+    case short, normal, long
+    func gate(at tempo: Double) -> Double? {
+        switch self {
+        case .normal: return nil
+        case .short: return 30 / tempo
+        case .long: return 120 / tempo
+        }
+    }
+}
+
+struct NoteSound: Codable, Equatable {
+    var octave: SoundStep = .center
+    var fine: SoundStep = .center
+    var length: SoundLength = .normal
+
+    var semitones: Int { 12 * octave.rawValue + fine.rawValue }
+}
+
+extension Instrument {
+    var canShapeSound: Bool {
+        Instrument.musicalInstruments.contains(self) && !Instrument.drums.variants.contains(self)
+    }
+    var holdsTone: Bool {
+        [.violin, .cello, .flute, .trumpet, .saxophone, .synthPad, .synth].contains(self)
+    }
+}
+
 struct MusicNote: Codable, Identifiable, Equatable {
     var id: UUID = UUID()
     var step: Int
     var row: Int
     var instrument: Instrument
+    // Absent on legacy notes. Reset removes the extension from the saved note.
+    var sound: NoteSound? = nil
+    var settings: NoteSound { sound ?? NoteSound() }
 }
 
 struct Song: Codable, Equatable {
@@ -207,19 +242,22 @@ struct PlukiSongFile: Codable {
         let file: PlukiSongFile
         do { file = try JSONDecoder().decode(Self.self, from: data) }
         catch { throw ImportError.invalid("This is not a valid Pluki song file.") }
-        guard file.format == "pluki-song", file.version == 1 else {
+        guard file.format == "pluki-song", (1...2).contains(file.version) else {
             throw ImportError.invalid("This song file uses an unsupported format or version.")
+        }
+        guard file.version == 2 || !file.song.notes.contains(where: { $0.sound != nil }) else {
+            throw ImportError.invalid("Expressive notes need a version 2 project.")
         }
         return try validated(file.song)
     }
 
-    // Export the exact version-1 file that Import already understands.
+    // Keep simple projects readable by version-1 apps.
     // Older songs can use an automatic sheet length; normalize a copy only.
     static func encode(_ source: Song) throws -> Data {
         var song = source
         if song.sheetSteps == nil { song.sheetSteps = song.stepCount }
         let validatedSong = try validated(song)
-        let wrapper = Self(format: "pluki-song", version: 1, song: validatedSong)
+        let wrapper = Self(format: "pluki-song", version: song.notes.contains { $0.sound != nil } ? 2 : 1, song: validatedSong)
         let bytes = try JSONEncoder().encode(wrapper)
         guard bytes.count <= maximumBytes else {
             throw ImportError.invalid("This project is too large to export. The limit is 1 MB.")
@@ -244,6 +282,9 @@ struct PlukiSongFile: Codable {
         var cells = Set<String>()
         var ids = Set<UUID>()
         for note in song.notes {
+            guard note.sound == nil || note.instrument.canShapeSound else {
+                throw ImportError.invalid("This one-shot sound cannot use note settings.")
+            }
             guard (0..<length).contains(note.step), (0..<9).contains(note.row),
                   cells.insert("\(note.step):\(note.row)").inserted,
                   ids.insert(note.id).inserted else {
@@ -443,7 +484,22 @@ final class SongStore: ObservableObject {
     @Published var song: Song {
         didSet { persist() }
     }
-    @Published private(set) var sessionID = UUID()
+    @Published private(set) var sessionID = UUID() {
+        didSet { placementSounds.removeAll() }
+    }
+    @Published private(set) var placementSounds: [Instrument: NoteSound] = [:]
+
+    func useForPlacement(_ settings: NoteSound, instrument: Instrument) {
+        guard instrument.canShapeSound else { return }
+        placementSounds[instrument] = settings == NoteSound() ? nil : settings
+    }
+
+    func editSound(id: UUID, settings: NoteSound) {
+        guard let index = song.notes.firstIndex(where: { $0.id == id }),
+              song.notes[index].instrument.canShapeSound, song.notes[index].settings != settings else { return }
+        remember()
+        song.notes[index].sound = settings == NoteSound() ? nil : settings
+    }
     @Published private(set) var hasDraft = false
     @Published private(set) var savedSongs: [SavedSong] = []
     @Published var libraryError: String?
@@ -553,7 +609,7 @@ final class SongStore: ObservableObject {
         do {
             var imported = try PlukiSongFile.validated(incoming)
             imported.notes = imported.notes.map {
-                MusicNote(step: $0.step, row: $0.row, instrument: $0.instrument)
+                MusicNote(step: $0.step, row: $0.row, instrument: $0.instrument, sound: $0.sound)
             }
             var entries = savedSongs
             if needsRecovery && !entries.contains(where: { $0.isRecovery == true && $0.song == song }) {
@@ -733,7 +789,7 @@ final class SongStore: ObservableObject {
         }
         if erasing { return nil }
         remember()
-        let added = MusicNote(step: step, row: row, instrument: chosen)
+        let added = MusicNote(step: step, row: row, instrument: chosen, sound: placementSounds[chosen])
         var updated = song
         updated.notes.append(added)
         growSheetIfNeeded(&updated, through: step)

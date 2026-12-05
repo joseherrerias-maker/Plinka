@@ -1,0 +1,612 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Pluki\u2019s Musical Adventure",
+    "notes": [
+      {
+        "id": "2213a212-5ea4-4ede-9990-c330a78f35f3",
+        "step": 0,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "dce847d5-b376-4ca3-8b2a-31b33a701364",
+        "step": 0,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "0efe50bb-71ed-4ee1-80da-ec1b8a9e9b1c",
+        "step": 2,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b20bcdac-d877-45c0-942d-0c77de1b3ca6",
+        "step": 2,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "ae95cc0b-a59c-4bf5-8f66-0080f420325a",
+        "step": 3,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "4d1417fb-dab8-439f-9d96-5aa4573b4ad5",
+        "step": 4,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ac53fb46-380a-4125-92bb-76a7e2e6ee9a",
+        "step": 4,
+        "row": 7,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "8909c8d7-5204-4b72-b24d-8a2f8f70041a",
+        "step": 6,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8f73cf31-e88a-4daa-ae74-6bb384f56741",
+        "step": 6,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "ebeaf405-2a69-4ea1-96e7-fc419bddd799",
+        "step": 8,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "aa8d30be-3d33-48e7-b8ef-85d57cd4c3c3",
+        "step": 8,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "10025ff4-8f6d-4fa7-a921-4f20b9abeb10",
+        "step": 10,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "dc371604-3fd0-4f2b-ac2a-4efc8af0807e",
+        "step": 10,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "d625b8e0-1cad-4936-a3c3-2ccbe8d875ea",
+        "step": 12,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "bede059c-60c6-4b44-9525-9b3daff1cf95",
+        "step": 12,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "8c5d60f1-cb49-4a07-8d36-2e78a89da2e9",
+        "step": 16,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "38a22ede-b0db-4832-b657-cab8305ecbcf",
+        "step": 16,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "4667bf77-4260-4396-99d9-8d7ab74c3111",
+        "step": 18,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c9e67a83-a90a-4b8c-9968-3d9bb252c2c5",
+        "step": 18,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "27131937-7dd1-44af-905f-4620b0ea30df",
+        "step": 19,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "22c9ba80-0473-49b1-b962-c8a9a720b844",
+        "step": 20,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "839bff5d-c3b5-4c18-ad7b-f2ea104e24af",
+        "step": 20,
+        "row": 7,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "6ed37054-5bc3-4df5-835b-9551c0a0b8cb",
+        "step": 22,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "fd534b55-eabf-4988-bbab-2a995507201b",
+        "step": 22,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "c898ae25-59ce-4589-9a8a-42429d9c4948",
+        "step": 24,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "6d35dbc2-897a-48e6-8fc1-13d1d2ec073d",
+        "step": 24,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "6847e268-933a-47b2-ad8d-cbfc7b83a72e",
+        "step": 26,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d7561573-a2a5-4c81-8d65-87e8d7fa85e2",
+        "step": 26,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "5ba509ec-7636-48b3-9eca-9a230af09949",
+        "step": 28,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "09bbfc16-57a2-41ee-bb42-ee1610a5e678",
+        "step": 28,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "040b5fb9-7529-4d46-8e2f-d6f61afcde90",
+        "step": 32,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "91a5fca4-e2a1-4768-a8c7-8fc30bc31bd6",
+        "step": 32,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "5e51bb89-3e50-405c-951e-adcff62f4ab4",
+        "step": 34,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "669ca638-57f5-4f12-b34a-27d46b85667a",
+        "step": 34,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "fa8f6898-c246-4e79-9050-ac684eef82cc",
+        "step": 35,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "cba02bf8-b74f-45ca-ae79-4a2665b06c60",
+        "step": 36,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "49a54e84-bf3f-4a84-8c61-109f96546099",
+        "step": 36,
+        "row": 7,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "f3a0f32f-39f2-4246-ac9c-8bd60342fc69",
+        "step": 38,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e1e398f0-446b-4b03-b727-17b58a44d487",
+        "step": 38,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "dae1391d-0ca8-4379-9a9c-03707dd8ec03",
+        "step": 40,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c44df1c5-0217-47a8-9d21-de982a87396e",
+        "step": 40,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "c99a3557-fd7e-4e15-bdda-de594a700c34",
+        "step": 42,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a8a02fd7-fac1-40ef-b0e9-b722ecb3465d",
+        "step": 42,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "df26e9ff-290d-4014-b65d-a91c33ec0334",
+        "step": 44,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "fb34facd-5b24-4a81-a98f-378e2037ad65",
+        "step": 44,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "c20db6ae-df53-4d81-a103-8d003a3bb9d2",
+        "step": 48,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "652bfc87-69d0-4a79-b6d5-25a42e55b5b7",
+        "step": 48,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "18138860-4aef-4e9d-bb6b-135dfdc792c6",
+        "step": 50,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d5ea2f05-6917-4a86-b662-884a6c743aa5",
+        "step": 50,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "90775b9d-bf4a-489b-b78c-a65c71a9c27e",
+        "step": 51,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "7bfe06b8-1d10-4347-a70b-93d5bd5626c5",
+        "step": 52,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "903273de-9b8e-44b2-9886-54d18ece4bdc",
+        "step": 52,
+        "row": 7,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "d6b22285-3747-4a14-abf4-898a8f27ca02",
+        "step": 54,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9ed143fa-4b79-40f7-bf97-912cc365772e",
+        "step": 54,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "19dd9fd4-d735-46e7-9372-6c37eb25143c",
+        "step": 56,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "13aea98a-a140-4222-a88f-7facbda8ae56",
+        "step": 56,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "b7d1662c-ad56-4acc-bb1e-f3d505c4857d",
+        "step": 58,
+        "row": 1,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2606395a-e912-411b-b6ed-ce7864de5a47",
+        "step": 58,
+        "row": 8,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "dd5dcb3a-c948-4d48-8bd6-c327d9d3a383",
+        "step": 60,
+        "row": 3,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "953f90d6-28df-4f2b-a3d6-ebdea5983eda",
+        "step": 60,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      }
+    ],
+    "sheetSteps": 64,
+    "tempo": 124,
+    "loop": false
+  }
+}

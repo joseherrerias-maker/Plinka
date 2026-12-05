@@ -73,7 +73,19 @@
       }
     ],
     "release": 0.39,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "xylophone-extension-60.m4a",
+        "root": 60,
+        "derivedFrom": "xylophone-m067-G4.m4a"
+      },
+      {
+        "file": "xylophone-extension-53.m4a",
+        "root": 53,
+        "derivedFrom": "xylophone-m067-G4.m4a"
+      }
+    ]
   },
   "guitar": {
     "zones": [
@@ -127,75 +139,142 @@
       }
     ],
     "release": 0.32,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "guitar-extension-90.m4a",
+        "root": 90,
+        "derivedFrom": "acoustic-guitar-m083-B5.m4a"
+      }
+    ]
   },
   "trumpet": {
     "zones": [
       {
         "file": "trumpet-m063-Ds4.m4a",
-        "root": 63
+        "root": 63,
+        "loopStart": 21200,
+        "loopEnd": 32538
       },
       {
         "file": "trumpet-m070-As4.m4a",
-        "root": 70
+        "root": 70,
+        "loopStart": 22250,
+        "loopEnd": 28173
       },
       {
         "file": "trumpet-m074-D5.m4a",
-        "root": 74
+        "root": 74,
+        "loopStart": 23300,
+        "loopEnd": 27725
       },
       {
         "file": "trumpet-m077-F5.m4a",
-        "root": 77
+        "root": 77,
+        "loopStart": 23300,
+        "loopEnd": 32367
       },
       {
         "file": "trumpet-m081-A5.m4a",
-        "root": 81
+        "root": 81,
+        "loopStart": 19100,
+        "loopEnd": 32854
       },
       {
         "file": "trumpet-m084-C6.m4a",
-        "root": 84
+        "root": 84,
+        "loopStart": 15950,
+        "loopEnd": 20164
       }
     ],
     "release": 0.11,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "trumpet-extension-56.m4a",
+        "root": 56,
+        "derivedFrom": "trumpet-m063-Ds4.m4a",
+        "loopStart": 22250,
+        "loopEnd": 28407
+      },
+      {
+        "file": "trumpet-extension-49.m4a",
+        "root": 49,
+        "derivedFrom": "trumpet-m063-Ds4.m4a",
+        "loopStart": 23300,
+        "loopEnd": 29026
+      }
+    ]
   },
   "flute": {
     "zones": [
       {
         "file": "flute-m064-E4.m4a",
-        "root": 64
+        "root": 64,
+        "loopStart": 23300,
+        "loopEnd": 30122
       },
       {
         "file": "flute-m069-A4.m4a",
-        "root": 69
+        "root": 69,
+        "loopStart": 17000,
+        "loopEnd": 22308
       },
       {
         "file": "flute-m072-C5.m4a",
-        "root": 72
+        "root": 72,
+        "loopStart": 18050,
+        "loopEnd": 31282
       },
       {
         "file": "flute-m076-E5.m4a",
-        "root": 76
+        "root": 76,
+        "loopStart": 20150,
+        "loopEnd": 25568
       },
       {
         "file": "flute-m081-A5.m4a",
-        "root": 81
+        "root": 81,
+        "loopStart": 19100,
+        "loopEnd": 31127
       },
       {
         "file": "flute-m084-C6.m4a",
-        "root": 84
+        "root": 84,
+        "loopStart": 8600,
+        "loopEnd": 20315
       },
       {
         "file": "flute-m088-E6.m4a",
-        "root": 88
+        "root": 88,
+        "loopStart": 12800,
+        "loopEnd": 16813
       },
       {
         "file": "flute-m093-A6.m4a",
-        "root": 93
+        "root": 93,
+        "loopStart": 23300,
+        "loopEnd": 30541
       }
     ],
     "release": 0.1,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "flute-extension-57.m4a",
+        "root": 57,
+        "derivedFrom": "flute-m064-E4.m4a",
+        "loopStart": 23300,
+        "loopEnd": 27310
+      },
+      {
+        "file": "flute-extension-50.m4a",
+        "root": 50,
+        "derivedFrom": "flute-m064-E4.m4a",
+        "loopStart": 15950,
+        "loopEnd": 31221
+      }
+    ]
   },
   "bells": {
     "zones": [
@@ -241,45 +320,75 @@
       }
     ],
     "release": 0.75,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "bells-extension-55.m4a",
+        "root": 55,
+        "derivedFrom": "bells-m062-D4.m4a"
+      },
+      {
+        "file": "bells-extension-48.m4a",
+        "root": 48,
+        "derivedFrom": "bells-m062-D4.m4a"
+      }
+    ]
   },
   "synth": {
     "zones": [
       {
         "file": "synth-m048-C3.m4a",
-        "root": 48
+        "root": 48,
+        "loopStart": 23300,
+        "loopEnd": 27344
       },
       {
         "file": "synth-m055-G3.m4a",
-        "root": 55
+        "root": 55,
+        "loopStart": 23300,
+        "loopEnd": 27350
       },
       {
         "file": "synth-m060-C4.m4a",
-        "root": 60
+        "root": 60,
+        "loopStart": 23300,
+        "loopEnd": 27346
       },
       {
         "file": "synth-m064-E4.m4a",
-        "root": 64
+        "root": 64,
+        "loopStart": 23300,
+        "loopEnd": 27316
       },
       {
         "file": "synth-m069-A4.m4a",
-        "root": 69
+        "root": 69,
+        "loopStart": 22250,
+        "loopEnd": 26261
       },
       {
         "file": "synth-m072-C5.m4a",
-        "root": 72
+        "root": 72,
+        "loopStart": 18050,
+        "loopEnd": 22182
       },
       {
         "file": "synth-m076-E5.m4a",
-        "root": 76
+        "root": 76,
+        "loopStart": 23300,
+        "loopEnd": 27312
       },
       {
         "file": "synth-m081-A5.m4a",
-        "root": 81
+        "root": 81,
+        "loopStart": 18050,
+        "loopEnd": 22358
       },
       {
         "file": "synth-m088-E6.m4a",
-        "root": 88
+        "root": 88,
+        "loopStart": 23300,
+        "loopEnd": 38786
       }
     ],
     "release": 0.16,
@@ -325,7 +434,14 @@
       }
     ],
     "release": 0.48,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "electric-piano-extension-87.m4a",
+        "root": 87,
+        "derivedFrom": "electric-piano-m080-Gs5.m4a"
+      }
+    ]
   },
   "music-box": {
     "zones": [
@@ -363,7 +479,19 @@
       }
     ],
     "release": 0.65,
-    "transpose": 12
+    "transpose": 12,
+    "extensions": [
+      {
+        "file": "music-box-extension-67.m4a",
+        "root": 67,
+        "derivedFrom": "music-box-m074-D5.m4a"
+      },
+      {
+        "file": "music-box-extension-60.m4a",
+        "root": 60,
+        "derivedFrom": "music-box-m074-D5.m4a"
+      }
+    ]
   },
   "electric-guitar": {
     "zones": [
@@ -469,35 +597,51 @@
     "zones": [
       {
         "file": "violin-m055-G3.m4a",
-        "root": 55
+        "root": 55,
+        "loopStart": 17000,
+        "loopEnd": 21269
       },
       {
         "file": "violin-m060-C4.m4a",
-        "root": 60
+        "root": 60,
+        "loopStart": 6500,
+        "loopEnd": 16314
       },
       {
         "file": "violin-m064-E4.m4a",
-        "root": 64
+        "root": 64,
+        "loopStart": 21200,
+        "loopEnd": 30137
       },
       {
         "file": "violin-m067-G4.m4a",
-        "root": 67
+        "root": 67,
+        "loopStart": 17000,
+        "loopEnd": 26570
       },
       {
         "file": "violin-m072-C5.m4a",
-        "root": 72
+        "root": 72,
+        "loopStart": 11750,
+        "loopEnd": 18407
       },
       {
         "file": "violin-m076-E5.m4a",
-        "root": 76
+        "root": 76,
+        "loopStart": 15950,
+        "loopEnd": 23976
       },
       {
         "file": "violin-m079-G5.m4a",
-        "root": 79
+        "root": 79,
+        "loopStart": 13850,
+        "loopEnd": 18962
       },
       {
         "file": "violin-m084-C6.m4a",
-        "root": 84
+        "root": 84,
+        "loopStart": 12800,
+        "loopEnd": 21834
       }
     ],
     "release": 0.14,
@@ -507,47 +651,69 @@
     "zones": [
       {
         "file": "cello-m040-E2.m4a",
-        "root": 40
+        "root": 40,
+        "loopStart": 18050,
+        "loopEnd": 22317
       },
       {
         "file": "cello-m043-G2.m4a",
-        "root": 43
+        "root": 43,
+        "loopStart": 17000,
+        "loopEnd": 22417
       },
       {
         "file": "cello-m047-B2.m4a",
-        "root": 47
+        "root": 47,
+        "loopStart": 23300,
+        "loopEnd": 27584
       },
       {
         "file": "cello-m050-D3.m4a",
-        "root": 50
+        "root": 50,
+        "loopStart": 23300,
+        "loopEnd": 27517
       },
       {
         "file": "cello-m053-F3.m4a",
-        "root": 53
+        "root": 53,
+        "loopStart": 10700,
+        "loopEnd": 26067
       },
       {
         "file": "cello-m060-C4.m4a",
-        "root": 60
+        "root": 60,
+        "loopStart": 15950,
+        "loopEnd": 19992
       },
       {
         "file": "cello-m064-E4.m4a",
-        "root": 64
+        "root": 64,
+        "loopStart": 10700,
+        "loopEnd": 26181
       },
       {
         "file": "cello-m067-G4.m4a",
-        "root": 67
+        "root": 67,
+        "loopStart": 7550,
+        "loopEnd": 13835
       },
       {
         "file": "cello-m071-B4.m4a",
-        "root": 71
+        "root": 71,
+        "loopStart": 10700,
+        "loopEnd": 25184
       },
       {
         "file": "cello-m074-D5.m4a",
-        "root": 74
+        "root": 74,
+        "loopStart": 23300,
+        "loopEnd": 38309
       },
       {
         "file": "cello-m077-F5.m4a",
-        "root": 77
+        "root": 77,
+        "loopStart": 21200,
+        "loopEnd": 29219
       }
     ],
     "release": 0.16,
@@ -609,7 +775,14 @@
       }
     ],
     "release": 0.23,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "ukulele-extension-53.m4a",
+        "root": 53,
+        "derivedFrom": "ukulele-m060-C4.m4a"
+      }
+    ]
   },
   "harp": {
     "zones": [
@@ -659,49 +832,83 @@
       }
     ],
     "release": 0.65,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "harp-extension-90.m4a",
+        "root": 90,
+        "derivedFrom": "harp-m083-B5.m4a"
+      }
+    ]
   },
   "saxophone": {
     "zones": [
       {
         "file": "saxophone-m058-As3.m4a",
-        "root": 58
+        "root": 58,
+        "loopStart": 22250,
+        "loopEnd": 29818
       },
       {
         "file": "saxophone-m062-D4.m4a",
-        "root": 62
+        "root": 62,
+        "loopStart": 23300,
+        "loopEnd": 28106
       },
       {
         "file": "saxophone-m066-Fs4.m4a",
-        "root": 66
+        "root": 66,
+        "loopStart": 22250,
+        "loopEnd": 30118
       },
       {
         "file": "saxophone-m070-As4.m4a",
-        "root": 70
+        "root": 70,
+        "loopStart": 10700,
+        "loopEnd": 14958
       },
       {
         "file": "saxophone-m074-D5.m4a",
-        "root": 74
+        "root": 74,
+        "loopStart": 12800,
+        "loopEnd": 17380
       },
       {
         "file": "saxophone-m078-Fs5.m4a",
-        "root": 78
+        "root": 78,
+        "loopStart": 15950,
+        "loopEnd": 27690
       },
       {
         "file": "saxophone-m082-As5.m4a",
-        "root": 82
+        "root": 82,
+        "loopStart": 18050,
+        "loopEnd": 22167
       },
       {
         "file": "saxophone-m086-D6.m4a",
-        "root": 86
+        "root": 86,
+        "loopStart": 11750,
+        "loopEnd": 17835
       },
       {
         "file": "saxophone-m088-E6.m4a",
-        "root": 88
+        "root": 88,
+        "loopStart": 13850,
+        "loopEnd": 17868
       }
     ],
     "release": 0.12,
-    "transpose": 0
+    "transpose": 0,
+    "extensions": [
+      {
+        "file": "saxophone-extension-51.m4a",
+        "root": 51,
+        "derivedFrom": "saxophone-m058-As3.m4a",
+        "loopStart": 21200,
+        "loopEnd": 28854
+      }
+    ]
   },
   "kick": {
     "zones": [
@@ -763,39 +970,57 @@
     "zones": [
       {
         "file": "synth-pad-m048-C3.m4a",
-        "root": 48
+        "root": 48,
+        "loopStart": 13850,
+        "loopEnd": 17903
       },
       {
         "file": "synth-pad-m055-G3.m4a",
-        "root": 55
+        "root": 55,
+        "loopStart": 9650,
+        "loopEnd": 13707
       },
       {
         "file": "synth-pad-m060-C4.m4a",
-        "root": 60
+        "root": 60,
+        "loopStart": 6500,
+        "loopEnd": 10552
       },
       {
         "file": "synth-pad-m064-E4.m4a",
-        "root": 64
+        "root": 64,
+        "loopStart": 20150,
+        "loopEnd": 24164
       },
       {
         "file": "synth-pad-m069-A4.m4a",
-        "root": 69
+        "root": 69,
+        "loopStart": 13850,
+        "loopEnd": 17860
       },
       {
         "file": "synth-pad-m072-C5.m4a",
-        "root": 72
+        "root": 72,
+        "loopStart": 23300,
+        "loopEnd": 32238
       },
       {
         "file": "synth-pad-m076-E5.m4a",
-        "root": 76
+        "root": 76,
+        "loopStart": 20150,
+        "loopEnd": 24634
       },
       {
         "file": "synth-pad-m081-A5.m4a",
-        "root": 81
+        "root": 81,
+        "loopStart": 19100,
+        "loopEnd": 35891
       },
       {
         "file": "synth-pad-m088-E6.m4a",
-        "root": 88
+        "root": 88,
+        "loopStart": 20150,
+        "loopEnd": 32260
       }
     ],
     "release": 0.61,

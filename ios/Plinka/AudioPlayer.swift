@@ -188,11 +188,17 @@ final class PlinkaAudio: ObservableObject {
     }
 
     func preview(_ instrument: Instrument, row: Int) {
-        guard !isPlaying, SongStore.pitches.indices.contains(row) else { return }
+        preview(MusicNote(step: 0, row: row, instrument: instrument), tempo: 110)
+    }
+
+    func preview(_ note: MusicNote, tempo: Double) {
+        guard !isPlaying, !homeIsPlaying, previewID == nil, SongStore.pitches.indices.contains(note.row) else { return }
         do {
             stopHomeTheme(fade: false)
             try prepareAudio()
-            let preview = Song(notes: [MusicNote(step: 0, row: row, instrument: instrument)])
+            var audition = note
+            audition.step = 0
+            let preview = Song(tempo: tempo, notes: [audition])
             let rendered = try render(song: preview, minimumDuration: 0.48)
             player.stop()
             activeBuffer = rendered.buffer
@@ -298,7 +304,7 @@ final class PlinkaAudio: ObservableObject {
     // An interruption can discard scheduled buffers even when the node was paused.
     // Retain the rendered phrase and restore the actual sample offset on the next Play.
     func suspendPlayback() {
-        if previewID != nil { stop(); return }
+        if previewID != nil || !isPlaying { stop(); return }
         guard isPlaying, let buffer = activeBuffer, resumeFrame == nil else { return }
         let elapsed = max(lastElapsed, elapsedAudioTime ?? 0)
         let local = looping ? elapsed.truncatingRemainder(dividingBy: phraseDuration) : elapsed
@@ -382,37 +388,44 @@ final class PlinkaAudio: ObservableObject {
         // when looping, so a one-note melody doesn't stutter rapidly.
         var counters: [Instrument: Int] = [:]
         let ordered = song.notes.enumerated().sorted { ($0.element.step, $0.offset) < ($1.element.step, $1.offset) }
-        let events = try ordered.compactMap { entry -> (note: MusicNote, frequency: Double, voice: [Float]?, frames: Int)? in
+        // Mix each event as it is decoded. Long projects retain one mix and a bounded
+        // voice cache, rather than keeping every distinct pitch and gate alive.
+        let rate = format.sampleRate
+        var mix = [Float]()
+        mix.reserveCapacity(Int((Double(last) * stepSeconds + 3) * rate))
+        var normalEnd = 0.0
+        for entry in ordered {
             let note = entry.element
-            guard SongStore.pitches.indices.contains(note.row) else { return nil }
-            let pitch = SongStore.pitches[note.row]
+            guard SongStore.pitches.indices.contains(note.row) else { continue }
+            let settings = note.settings
+            let pitch = SongStore.pitches[note.row] + settings.semitones
             let ratio = pow(2.0, Double(pitch - 69) / 12)
-            let voice = try InstrumentSamples.shared.voice(note.instrument, pitch: pitch, counters: &counters)
-            let frames = voice?.count ?? recordings[note.instrument].map { Int(ceil(Double($0.count) / ratio)) }
-                ?? Int(0.60 * format.sampleRate)
-            return (note, 440 * ratio, voice, frames)
-        }
-        let normalEnd = events.map { Double($0.note.step) * stepSeconds + Double($0.frames) / format.sampleRate + 0.03 }.max() ?? 0.63
-        let duration = max(minimumDuration, max((song.loop ? 8 : 1.4) * stepSeconds, normalEnd))
-        let frameCount = AVAudioFrameCount(ceil(duration * format.sampleRate))
-        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount)!
-        buffer.frameLength = frameCount
-        let samples = buffer.floatChannelData![0]
-        for i in 0..<Int(frameCount) { samples[i] = 0 }
-
-        for event in events {
-            let offset = Int(Double(event.note.step) * stepSeconds * format.sampleRate)
-            let count = min(event.frames, Int(frameCount) - offset)
-            guard count > 0 else { continue }
-            if let voice = event.voice {
-                for i in 0..<count { samples[offset + i] += voice[i] }
+            let voice = try InstrumentSamples.shared.voice(note.instrument, pitch: pitch,
+                gate: settings.length.gate(at: bpm), counters: &counters)
+            let count = voice?.count ?? recordings[note.instrument].map { Int(ceil(Double($0.count) / ratio)) }
+                ?? Int(0.60 * rate)
+            let start = Double(note.step) * stepSeconds
+            let offset = Int(start * rate)
+            let needed = offset + count - mix.count
+            if needed > 0 { mix.append(contentsOf: repeatElement(0, count: needed)) }
+            normalEnd = max(normalEnd, start + Double(count) / rate + 0.03)
+            if let voice {
+                for i in voice.indices { mix[offset + i] += voice[i] }
             } else {
-                addNote(event.note.instrument, frequency: event.frequency, into: samples, offset: offset, count: count)
+                mix.withUnsafeMutableBufferPointer { output in
+                    if let base = output.baseAddress {
+                        addNote(note.instrument, frequency: 440 * ratio, into: base, offset: offset, count: count)
+                    }
+                }
             }
         }
+        let duration = max(minimumDuration, max((song.loop ? 8 : 1.4) * stepSeconds, normalEnd))
+        let frameCount = AVAudioFrameCount(ceil(duration * rate))
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frameCount),
+              let samples = buffer.floatChannelData?[0] else { throw CocoaError(.fileReadTooLarge) }
+        buffer.frameLength = frameCount
         for i in 0..<Int(frameCount) {
-            // Soft limit stacked notes without harsh clipping.
-            samples[i] = Float(tanh(Double(samples[i]) * 0.8))
+            samples[i] = i < mix.count ? Float(tanh(Double(mix[i]) * 0.8)) : 0
         }
         return RenderResult(buffer: buffer, duration: Double(frameCount) / format.sampleRate,
                             stepSeconds: stepSeconds, lastStep: last)
@@ -572,9 +585,12 @@ private final class InstrumentSamples {
     struct Zone: Decodable {
         let file: String
         let root: Int?
+        let loopStart: Int?
+        let loopEnd: Int?
     }
     struct Patch: Decodable {
         let zones: [Zone]
+        let extensions: [Zone]?
         let release: Double?
         let transpose: Int
     }
@@ -582,9 +598,11 @@ private final class InstrumentSamples {
         let instrument: Instrument
         let pitch: Int
         let take: Int
+        let gateFrames: Int?
     }
     private var patches: [String: Patch]?
     private var voices: [Key: [Float]] = [:]
+    private var cachedFrames = 0
     private let rate = 44_100.0
 
     static func buffer(at url: URL) throws -> AVAudioPCMBuffer {
@@ -597,7 +615,7 @@ private final class InstrumentSamples {
         return buffer
     }
 
-    func voice(_ instrument: Instrument, pitch: Int, counters: inout [Instrument: Int]) throws -> [Float]? {
+    func voice(_ instrument: Instrument, pitch: Int, gate explicitGate: Double? = nil, counters: inout [Instrument: Int]) throws -> [Float]? {
         guard Instrument.musicalInstruments.contains(instrument) else { return nil }
         let piece: Instrument = instrument == .drums ? (pitch < 69 ? .kick : .snare) : instrument
         if patches == nil {
@@ -610,9 +628,10 @@ private final class InstrumentSamples {
         let percussion = patch.zones[0].root == nil
         let take = percussion ? counters[piece, default: 0] % patch.zones.count : 0
         if percussion { counters[piece, default: 0] += 1 }
-        let key = Key(instrument: piece, pitch: percussion ? 0 : target, take: take)
+        let key = Key(instrument: piece, pitch: percussion ? 0 : target, take: take, gateFrames: explicitGate.map { Int($0 * rate) })
         if let cached = voices[key] { return cached }
-        let zone = percussion ? patch.zones[take] : patch.zones.min {
+        let zones = (64...77).contains(pitch) ? patch.zones : patch.zones + (patch.extensions ?? [])
+        let zone = percussion ? patch.zones[take] : zones.min {
             abs(($0.root ?? target) - target) < abs(($1.root ?? target) - target)
         }!
         guard let url = Bundle.main.url(forResource: zone.file, withExtension: nil, subdirectory: "Sounds/Instruments")
@@ -621,21 +640,44 @@ private final class InstrumentSamples {
         let input = buffer.floatChannelData![0]
         let length = Int(buffer.frameLength)
         let ratio = pow(2.0, Double(target - (zone.root ?? target)) / 12.0)
-        let gate = 0.60
+        let gate = explicitGate ?? 0.60
+        let release = explicitGate == nil ? patch.release : min(patch.release ?? 0.06, gate * 0.16)
+        let loopStart = zone.loopStart ?? 0
+        let loopEnd = zone.loopEnd ?? 0
+        let loops = explicitGate != nil && instrument.holdsTone && loopEnd > loopStart && loopEnd + 1102 < length
         var frames = Int(ceil(Double(length) / ratio))
-        if let release = patch.release { frames = min(frames, Int((gate + release) * rate)) }
+        if let release {
+            let requested = Int((gate + release) * rate)
+            frames = loops ? requested : min(frames, requested)
+        }
         var samples = [Float](repeating: 0, count: frames)
         for i in samples.indices {
-            let position = min(Double(length - 1), Double(i) * ratio)
+            let cursor = Double(i) * ratio
+            var position = cursor
+            if loops && cursor >= Double(loopEnd) {
+                position = Double(loopStart) + (cursor - Double(loopEnd)).truncatingRemainder(dividingBy: Double(loopEnd - loopStart))
+            }
+            position = min(Double(length - 1), position)
             let left = Int(position)
             let fraction = Float(position - Double(left))
             var value = input[left] + (input[min(left + 1, length - 1)] - input[left]) * fraction
-            if let release = patch.release, Double(i) > gate * rate {
+            if loops && cursor >= Double(loopEnd) && position < Double(loopStart + 1102) {
+                let tail = loopEnd + left - loopStart
+                let other = input[tail] + (input[tail + 1] - input[tail]) * fraction
+                let weight = Float((1 - cos(.pi * (position - Double(loopStart)) / 1102)) / 2)
+                value = other + (value - other) * weight
+            }
+            if let release, Double(i) > gate * rate {
                 let phase = min(1, (Double(i) / rate - gate) / release)
                 value *= Float(pow((1 + cos(.pi * phase)) / 2, 1.3))
             }
             samples[i] = value
         }
+        if cachedFrames + frames > 6_000_000 {
+            voices.removeAll(keepingCapacity: true)
+            cachedFrames = 0
+        }
+        cachedFrames += frames
         voices[key] = samples
         return samples
     }

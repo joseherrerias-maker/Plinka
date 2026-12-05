@@ -9,12 +9,20 @@ xcrun simctl bootstatus "$video_device" -b
 xcrun simctl install "$video_device" "$app_path"
 args=(--check-video-export)
 if [[ "${PLUKI_EXTENDED_CHECK:-0}" == 1 ]]; then args+=(--check-long-export); fi
-xcrun simctl launch "$video_device" com.joseherrerias.plinka "${args[@]}"
 video_data=$(xcrun simctl get_app_container "$video_device" com.joseherrerias.plinka data)
+if [[ "${PLUKI_DISCOVERY_CHECK:-0}" == 1 ]]; then
+    mkdir -p "$video_data/Documents"
+    cp ios/marketing/Discovery/*.pluki "$video_data/Documents/"
+    args+=(--discovery-media)
+fi
+xcrun simctl launch "$video_device" com.joseherrerias.plinka "${args[@]}"
 for attempt in {1..600}; do
     if [ -f "$video_data/Documents/video-check.txt" ]; then
         mkdir -p "$RUNNER_TEMP/PlukiVideoCheck"
         cp "$video_data/Documents/"*.mp4 "$video_data/Documents/"*.png "$video_data/Documents/video-check.txt" "$RUNNER_TEMP/PlukiVideoCheck/" 2>/dev/null || true
+        if [[ "${PLUKI_DISCOVERY_CHECK:-0}" == 1 ]]; then
+            cp "$video_data/Documents/"{*.caf,*.pluki,discovery-check.txt} "$RUNNER_TEMP/PlukiVideoCheck/"
+        fi
         cat "$video_data/Documents/video-check.txt"
         grep -q '^PASS:' "$video_data/Documents/video-check.txt"
         if [[ "${PLUKI_EXTENDED_CHECK:-0}" == 1 ]]; then

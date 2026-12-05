@@ -453,10 +453,55 @@ private struct VideoArtwork {
 /// Opt-in media smoke check; never runs in a distributed build or normal launch.
 @MainActor
 enum VideoExportSmokeCheck {
+    private static func exportDiscovery(in documents: URL) async throws {
+        let audio = PlinkaAudio()
+        for name in ["Musical-Adventure", "Little-Orchestra", "Pluki-Rocks"] {
+            let file = documents.appendingPathComponent(name + ".pluki")
+            let song = try PlukiSongFile.decode(Data(contentsOf: file))
+            let movie = try await SongVideoRenderer.export(song: song, size: VideoShape.vertical.size) { _ in }
+            defer { try? FileManager.default.removeItem(at: movie.deletingLastPathComponent()) }
+            try FileManager.default.copyItem(at: movie, to: documents.appendingPathComponent(name + ".mp4"))
+        }
+        for (name, settings) in [
+            ("Octave", SoundStep.allCases.map { NoteSound(octave: $0) }),
+            ("Fine-tune", SoundStep.allCases.map { NoteSound(fine: $0) }),
+            ("Duration", SoundLength.allCases.map { NoteSound(length: $0) })
+        ] {
+            let notes = settings.enumerated().map {
+                MusicNote(step: $0.offset * 8, row: 5, instrument: .violin, sound: $0.element)
+            }
+            _ = try audio.writeExportAudio(Song(tempo: 100, notes: notes),
+                to: documents.appendingPathComponent(name + ".caf"))
+        }
+        let start = Date()
+        let pitched = Instrument.musicalInstruments.filter { $0.canShapeSound }
+        for instrument in pitched {
+            var notes = [MusicNote]()
+            for octave in SoundStep.allCases {
+                for fine in SoundStep.allCases {
+                    for row in 0..<9 {
+                        let sound = NoteSound(octave: octave, fine: fine, length: SoundLength.allCases[row % 3])
+                        notes.append(MusicNote(step: notes.count, row: row, instrument: instrument, sound: sound))
+                    }
+                }
+            }
+            let seconds = try audio.writeExportAudio(Song(tempo: 160, notes: notes),
+                                                     to: documents.appendingPathComponent("stress.caf"))
+            guard seconds.isFinite && seconds >= 15 else { throw SongVideoError.failed }
+        }
+        try FileManager.default.removeItem(at: documents.appendingPathComponent("stress.caf"))
+        let report = "Rendered 81 row/octave/fine combinations per pitched instrument, across all three lengths. " +
+            "Total renderer wall time for \(pitched.count) phrases: \(Date().timeIntervalSince(start)) seconds."
+        try report.write(to: documents.appendingPathComponent("discovery-check.txt"), atomically: true, encoding: .utf8)
+    }
+
     static func runIfRequested() async {
         guard ProcessInfo.processInfo.arguments.contains("--check-video-export") else { return }
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         do {
+            if ProcessInfo.processInfo.arguments.contains("--discovery-media") {
+                try await exportDiscovery(in: documents)
+            }
             let notes = [MusicNote(step: 0, row: 4, instrument: .piano),
                          MusicNote(step: 2, row: 2, instrument: .chicken),
                          MusicNote(step: 4, row: 6, instrument: .frog),
