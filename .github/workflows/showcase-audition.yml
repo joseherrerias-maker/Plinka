@@ -1,0 +1,20 @@
+name: Native showcase audition
+on:
+  push:
+    branches: [audition/phase-4-musical-showcase]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import, reopen and render with the Build 42 engine
+        run: bash audition/render.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Native-showcase
+          path: ${{ runner.temp }}/Showcase
+          compression-level: 1
+          if-no-files-found: error
