@@ -26,33 +26,39 @@ uid=run('xcrun','simctl','create','Pluki Marketing Capture',dt,ok[0]['identifier
 run('xcrun','simctl','boot',uid);run('xcrun','simctl','bootstatus',uid,'-b')
 run('xcrun','simctl','status_bar',uid,'override','--time','9:41','--batteryState','charged','--batteryLevel','100')
 run('xcrun','simctl','install',uid,str(binary))
-if duo:
- devhub=Path(os.environ['DEVELOPER_DIR'])/'Applications/DeviceHub.app'
- subprocess.run(['open','-a',str(devhub) if devhub.exists() else 'DeviceHub'])
- time.sleep(4)
- (out/'pose-log.txt').write_text(subprocess.run(['osascript','marketing-capture/pose.scpt','Open' if key.endswith('inner') else 'Closed'],capture_output=True,text=True).stdout)
-device=Path.home()/'Library/Developer/CoreSimulator/Devices'/uid/'data/Containers/Data/Application'
+import signal
+doc=Path(run('xcrun','simctl','get_app_container',uid,pl['CFBundleIdentifier'],'data'))/'Documents'
 log=(out/'automation.log').open('w')
 job=subprocess.Popen(['xcodebuild','test','-project','marketing-capture/Campaign.xcodeproj','-scheme','Campaign','-destination','id='+uid,'-parallel-testing-enabled','NO','-derivedDataPath',os.environ['RUNNER_TEMP']+'/HarnessDerived','CODE_SIGNING_ALLOWED=NO'],stdout=log,stderr=subprocess.STDOUT)
-def watch():
- while job.poll() is None:
-  for req in device.glob('*/Documents/PlukiCapture/waiting.txt'):
-   try:
-    name=req.read_text().strip()
-    if name not in {'01','01b','02','03','04','05','05b','06','07','08'}:continue
-    cmd=['xcrun','simctl','io',uid,'screenshot']
-    if duo:cmd.append('--display='+('3' if key.endswith('inner') else '1'))
-    cmd.append(str(out/(name+'.png')))
-    subprocess.run(cmd,stdout=log,stderr=log,timeout=7)
-    req.unlink(missing_ok=True)
-   except FileNotFoundError:pass
-  time.sleep(.12)
-with ThreadPoolExecutor(max_workers=1) as pool:
- task=pool.submit(watch);job.wait(timeout=620)
+device=Path.home()/'Library/Developer/CoreSimulator/Devices'/uid/'data/Containers/Data/Application'
+rec=None;deadline=time.time()+660
+def finish():
+ global rec
+ if rec:
+  rec.send_signal(signal.SIGINT)
+  try:rec.wait(timeout=12)
+  except subprocess.TimeoutExpired:rec.kill()
+  rec=None
+while job.poll() is None and time.time()<deadline:
+ for req in device.glob('*/Documents/PlukiFilm/waiting.txt'):
+  msg=req.read_text().strip()
+  if msg.startswith('start-'):
+   finish()
+   rec=subprocess.Popen(['xcrun','simctl','io',uid,'recordVideo','--codec=h264',str(out/(msg[6:]+'.mp4'))],stdout=log,stderr=log)
+   time.sleep(1.5)
+  elif msg=='stop':finish()
+  req.unlink(missing_ok=True)
+ time.sleep(.10)
+finish()
+if job.poll() is None:job.terminate()
 log.close()
-if not duo:
- for p in device.glob('*/Documents/PlukiCapture/*.png'):
-  dest=out/p.name
-  if not dest.exists():shutil.copyfile(p,dest)
-if not all((out/f'{i:02}.png').exists() for i in range(1,9)):
- print((out/'automation.log').read_text()[-3800:]);sys.exit(1)
+run('xcrun','simctl','launch','--terminate-running-process',uid,pl['CFBundleIdentifier'],'--check-video-export')
+for _ in range(140):
+ tracks=list(doc.glob('Showcase/*.caf'))
+ if any('sidewalk' in f.name.lower() and f.stat().st_size>300000 for f in tracks):
+  time.sleep(2)
+  for f in tracks:
+   if 'sidewalk' in f.name.lower():shutil.copyfile(f,out/f.name)
+  break
+ time.sleep(1)
+print(sorted(p.name for p in out.iterdir()))

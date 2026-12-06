@@ -13,11 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {key: iPhone-medium, model: iPhone 17 Pro, runner: macos-26}
-          - {key: iPhone-large, model: iPhone 16 Pro Max, runner: macos-26}
-          - {key: iPad-13, model: iPad Pro 13-inch (M4), runner: macos-26}
-          - {key: Duo-outer, model: iPhone Duo, runner: xcode-27}
-          - {key: Duo-inner, model: iPhone Duo, runner: xcode-27}
+          - {key: footage-medium, model: iPhone 17 Pro, runner: macos-26}
+          - {key: footage-iPad, model: iPad Pro 13-inch (M4), runner: macos-26}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
