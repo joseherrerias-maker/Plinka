@@ -1,69 +1,46 @@
-# Build 31 focused Home and toolbar visual regression on iPhone SE and iPad 11-inch.
 name: Pluki Visual Review
 on:
   workflow_dispatch:
-    inputs:
-      focused:
-        description: 'Check the two focused devices only (SE and 11-inch iPad)'
-        type: boolean
-        default: false
   push:
-    branches: [main]
-    paths: ['.github/workflows/visual-review.yml']
+    branches: [marketing/capture-build48-6c]
+    paths: ['marketing-capture/**', '.github/workflows/visual-review.yml']
 permissions:
   contents: read
-concurrency:
-  group: pluki-visual-review
-  cancel-in-progress: false
+  actions: read
 jobs:
-  build:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[visual-check]')
-    runs-on: macos-26
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - run: bash ios/scripts/prepare-app-icon.sh
-      - name: Build simulator app once
-        shell: bash
-        run: |
-          set -o pipefail
-          xcodebuild -project ios/Plinka.xcodeproj -scheme Plinka -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/VisualBuild" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
-          ditto -c -k --keepParent "$RUNNER_TEMP/VisualBuild/Build/Products/Debug-iphonesimulator/Plinka.app" "$RUNNER_TEMP/Plinka.zip"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: visual-simulator-app
-          path: ${{ runner.temp }}/Plinka.zip
-          retention-days: 3
   capture:
-    needs: build
-    runs-on: macos-26
-    timeout-minutes: 20
     strategy:
       fail-fast: false
-      max-parallel: 6
       matrix:
-        include: >-
-          ${{ fromJSON((inputs.focused || contains(github.event.head_commit.message, '[visual-focused]')) && '[{"key": "iphone-small", "device": "iPhone SE (3rd generation)"}, {"key": "ipad-11", "device": "iPad Pro 11-inch (M4)"}]' || '[{"key": "iphone-small", "device": "iPhone SE (3rd generation)"}, {"key": "iphone-standard", "device": "iPhone 16"}, {"key": "iphone-max", "device": "iPhone 16 Pro Max"}, {"key": "ipad-mini", "device": "iPad mini (A17 Pro)"}, {"key": "ipad-11", "device": "iPad Pro 11-inch (M4)"}, {"key": "ipad-13", "device": "iPad Pro 13-inch (M4)"}]') }}
+        include:
+          - {key: iPhone-medium, model: iPhone 17 Pro, runner: macos-26}
+          - {key: iPhone-large, model: iPhone 16 Pro Max, runner: macos-26}
+          - {key: iPad-13, model: iPad Pro 13-inch (M4), runner: macos-26}
+          - {key: Duo-outer, model: iPhone Duo, runner: xcode-27}
+          - {key: Duo-inner, model: iPhone Duo, runner: xcode-27}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: visual-simulator-app
-          path: ${{ runner.temp }}/app
-      - run: ditto -x -k "$RUNNER_TEMP/app/Plinka.zip" "$RUNNER_TEMP/app"
-      - name: Prepare device rotation driver
+          run-id: 47704943161
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/App48
+      - name: Install external capture driver tools
         run: |
-          brew install xcodegen
-          xcodegen generate --spec ios/VisualDriver/project.yml
-      - name: Capture portrait and landscape screens
+          ditto -x -k "$RUNNER_TEMP/App48/Plinka.zip" "$RUNNER_TEMP/App48"
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate --spec marketing-capture/project.yml
+      - name: Capture native screens from the existing simulator binary
         env:
-          VISUAL_DEVICE: ${{ matrix.device }}
-          VISUAL_KEY: ${{ matrix.key }}
-          VISUAL_EXPECTED_DEVICES: ${{ (inputs.focused || contains(github.event.head_commit.message, '[visual-focused]')) && '["iphone-small","ipad-11"]' || '["iphone-small","iphone-standard","iphone-max","ipad-mini","ipad-11","ipad-13"]' }}
-        run: python3 ios/scripts/capture-visual-tour.py "$RUNNER_TEMP/app/Plinka.app" "$VISUAL_DEVICE" "$RUNNER_TEMP/screens/$VISUAL_KEY"
-      - uses: actions/upload-artifact@v4
-        if: always()
+          DEVICE_KEY: ${{ matrix.key }}
+          MODEL: ${{ matrix.model }}
+        run: python3 marketing-capture/run.py
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: screens-${{ matrix.key }}
-          path: ${{ runner.temp }}/screens
-          retention-days: 14
+          name: marketing-${{ matrix.key }}
+          path: evidence
+          retention-days: 7

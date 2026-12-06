@@ -1,0 +1,22 @@
+name: Campaign
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  Campaign:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Campaign.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pebblesoftapps.pluki.marketingdriver
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: '1,2'
+        SWIFT_VERSION: '5.0'
+schemes:
+  Campaign:
+    build:
+      targets:
+        Campaign: [test]
+    test:
+      targets: [Campaign]
