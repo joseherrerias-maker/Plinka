@@ -25,16 +25,12 @@ jobs:
           run-id: 47704943161
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/App48
-      - name: Install external capture driver tools
+      - name: Prepare external simulator controls
         run: |
           ditto -x -k "$RUNNER_TEMP/App48/Plinka.zip" "$RUNNER_TEMP/App48"
-          command -v xcodegen || brew install xcodegen
-          xcodegen generate --spec marketing-capture/project.yml
-      - name: Prepare the pinned Device Hub accessibility client
-        run: |
-          git clone --quiet https://github.com/hipporasy/devicehub-ax "$RUNNER_TEMP/devicehub-ax"
-          git -C "$RUNNER_TEMP/devicehub-ax" checkout --quiet b3a26b7aee7026c7fc3d714ddc8e305a8903efbb
-          swift build --package-path "$RUNNER_TEMP/devicehub-ax" -c release
+          git clone --quiet https://github.com/skarol/duoctl "$RUNNER_TEMP/duoctl"
+          git -C "$RUNNER_TEMP/duoctl" checkout --quiet c6ff3e961a9858fb061907448e702d7d1617dc4a
+          brew install cameroncooke/axe/axe || true
       - name: Capture native screens from the existing simulator binary
         env:
           DEVICE_KEY: ${{ matrix.key }}
@@ -43,6 +39,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: folding-${{ matrix.key }}
+          name: panel-${{ matrix.key }}
           path: evidence
           retention-days: 7
