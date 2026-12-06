@@ -1,0 +1,2175 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Sidewalk Stereo",
+    "tempo": 118,
+    "loop": false,
+    "notes": [
+      {
+        "id": "40bde4bc-a479-55b0-b137-86d9b70bf237",
+        "step": 0,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "49674750-1a6c-53c7-942e-2867fe4671e1",
+        "step": 0,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "8b2809e1-07c2-5300-b050-129f208a2a3b",
+        "step": 0,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "f9f69a23-3070-5426-ac00-c8f01bac7d27",
+        "step": 1,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "f6f37bce-0bd5-5270-b264-d764f10f17e4",
+        "step": 1,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "d8022f6f-23b3-5762-8e30-1fe73b9dee24",
+        "step": 2,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "30463f29-d1d0-57a3-904c-c8f826802f50",
+        "step": 3,
+        "row": 4,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "1e8e7270-137c-5345-aa27-c2bbe4cd1e31",
+        "step": 4,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d1f62ef5-c0ea-53b8-a7c3-5e63a1ba9efd",
+        "step": 4,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "fffc6570-4767-56ab-9ce4-8f378f4fc6f1",
+        "step": 5,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "6d2a97e8-7681-554a-a501-ee10a7a7b94d",
+        "step": 5,
+        "row": 5,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5212e80e-705c-5af9-a32f-60be8ce1de13",
+        "step": 5,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "4e708e75-513a-5609-bad4-4d32128d6f0d",
+        "step": 6,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8e65fcfd-ddeb-5d25-9e35-b284683ef842",
+        "step": 6,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "457792a4-83cf-547c-a7a1-9bb690b5f502",
+        "step": 8,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "fc4ddc09-b119-5c77-abd9-74cf4588b914",
+        "step": 8,
+        "row": 6,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "6f8268bc-e76e-54d7-8a31-5cc0cb712672",
+        "step": 8,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "dc5c94fc-3aaa-5c12-b47e-ec87c19f3f44",
+        "step": 9,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "3b778ee1-fbc2-5ffe-9b70-054ff4f5548f",
+        "step": 10,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d5bc379f-5537-57e2-9124-2bd2c72fa716",
+        "step": 10,
+        "row": 6,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "746360dc-f36c-5426-9d2f-6c47ad8bf10b",
+        "step": 10,
+        "row": 5,
+        "instrument": "snare"
+      },
+      {
+        "id": "d63abeed-2e8a-5559-99a9-d97fdd542dd3",
+        "step": 12,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "6cd0f6d1-4c70-51bb-aade-a85d3168e84a",
+        "step": 12,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b714045f-3433-5f17-a42b-974d6093e2eb",
+        "step": 12,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "814bea06-6bf7-5ee9-a756-a84ea35ec339",
+        "step": 13,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "fa4628ec-88b1-5db0-9c81-c7446210f348",
+        "step": 13,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "f6ee0597-8f57-56d6-b1c9-9106a6a3fb08",
+        "step": 13,
+        "row": 6,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "cf7cf01a-3820-5060-8352-e715f72ad282",
+        "step": 13,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "bdd84e74-20db-59e6-9432-b197156898ae",
+        "step": 14,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "ae2d0734-5099-59fe-b5b5-b77b0af55dac",
+        "step": 15,
+        "row": 7,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "6ee25386-f223-55ca-b487-47d6266eccbe",
+        "step": 15,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9223a976-5a5f-5dd7-9b88-a0f9f73e6665",
+        "step": 16,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d2b3250c-54d0-5aa6-ab20-c6c8c6300bf7",
+        "step": 16,
+        "row": 4,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "06727be3-809e-5d6e-9741-67fffd8222e5",
+        "step": 16,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "433aa99c-f534-54d2-845a-d6d3f784762e",
+        "step": 17,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ef205468-b0f8-5319-ab8c-feb3a9975160",
+        "step": 17,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "ddc7e972-d00d-5fb2-84cf-0ab0a7e13cfc",
+        "step": 18,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0797580b-3ade-5bf0-9df8-f1e565454d2b",
+        "step": 18,
+        "row": 7,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "959fb573-4c94-545e-813b-b19d285e6c1c",
+        "step": 18,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "1482dbda-abe8-5761-99ed-fac37e3520c5",
+        "step": 19,
+        "row": 2,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "3f50b5c7-9f25-54c7-9ff2-66878506752a",
+        "step": 19,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "a9170873-f383-5f7b-9a8e-57330d5a3471",
+        "step": 19,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "7413f287-cb2c-5358-923d-d9d7c3da3757",
+        "step": 20,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "15cc2bcb-3887-5ffb-b531-86a9fdec851f",
+        "step": 20,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "384de9c3-5123-5b9c-9c3c-def493e88c76",
+        "step": 21,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "4ed1520f-8f6b-5b71-bef1-3d02c1975284",
+        "step": 21,
+        "row": 6,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1017baef-516c-5c85-9f8a-03333087ac3a",
+        "step": 21,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "74e131fe-2ffb-5b14-bc18-cb6fb6dfb70e",
+        "step": 22,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a02f2bd8-3996-524b-b373-f2b21444c8e2",
+        "step": 22,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "bdb72904-c981-5331-9ba5-fc51b1627028",
+        "step": 23,
+        "row": 4,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "03e5e263-2060-5113-9537-1ae662e617a6",
+        "step": 23,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "de82088f-9ea4-50e4-be82-b891c4032119",
+        "step": 24,
+        "row": 4,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "9dccdbf8-0cc8-5e8e-88f9-ee7765f18046",
+        "step": 24,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "27873ee2-a184-5f79-9fb0-ac3b5b25ac76",
+        "step": 24,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "978137fc-3a95-5403-9666-29900e5e93cf",
+        "step": 25,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "fc87a824-f3a9-5080-ac72-42cf185559e6",
+        "step": 26,
+        "row": 8,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "78f89a0d-420b-58b2-8d4d-902189735c87",
+        "step": 26,
+        "row": 5,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "66c6f113-a6ad-575d-95ae-61995e0a948b",
+        "step": 26,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "4b21eb18-18d3-53ae-84f8-267e4a65e42e",
+        "step": 27,
+        "row": 5,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "1cf861af-07f3-547e-b771-fd2edacb2351",
+        "step": 28,
+        "row": 8,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "61605265-d809-5e17-8ebd-e4994bef7c12",
+        "step": 28,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "e67363c2-b09d-5de6-878e-d85747fbb8b1",
+        "step": 29,
+        "row": 8,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "af7c7b2f-e82b-5d75-b833-4eebeb9a59f8",
+        "step": 29,
+        "row": 5,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d757493c-b9ad-5ed8-adb1-1ff287f90c88",
+        "step": 29,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "3b64cfe9-8603-551a-9d6b-3b722cf37e12",
+        "step": 30,
+        "row": 8,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "25f903be-08f1-519e-a5b5-f299bc771615",
+        "step": 30,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "b873cf8a-c5b5-509c-b50e-9239072224f9",
+        "step": 31,
+        "row": 7,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "df586265-9d52-5541-b2c0-1f13bda5622f",
+        "step": 31,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a373476e-3739-5865-ac7d-4b1f2016b6c3",
+        "step": 32,
+        "row": 4,
+        "instrument": "electric-guitar"
+      },
+      {
+        "id": "87f5a4fc-85c6-5129-ab16-2f52f17b1237",
+        "step": 32,
+        "row": 8,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "581b444e-da9e-5361-8baf-ddda3c7e8fab",
+        "step": 32,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "c634fe91-5226-5fa0-95a5-903ac35eafb3",
+        "step": 33,
+        "row": 8,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8a08b3be-f9a2-522a-aa5c-25898761f4e5",
+        "step": 33,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d3201e9f-fb26-57e7-8d21-e8e0f33d50f7",
+        "step": 33,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "2eec89af-529e-5120-a5eb-97e218138b1f",
+        "step": 34,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "6b0cd82e-1445-51d9-8409-a3e281683f72",
+        "step": 35,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e5c36343-a269-5193-ae80-4f418cb9d415",
+        "step": 36,
+        "row": 1,
+        "instrument": "electric-guitar"
+      },
+      {
+        "id": "655406e9-eaf0-5459-8772-2425c7f1d1f8",
+        "step": 36,
+        "row": 4,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5ef1e322-e054-587b-aedc-a9cccb446354",
+        "step": 36,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "2778ec45-de4e-58d7-a3ad-a58407dd3bce",
+        "step": 37,
+        "row": 8,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c3f32370-cc69-5a97-b4ee-7270efd045de",
+        "step": 37,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "27cc181b-6d48-5af8-8a75-9d4b90aa38f8",
+        "step": 37,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "4a5a4cfa-718d-50f2-b502-c9b6fd06f120",
+        "step": 38,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "ab29a538-ead0-5e85-8987-d0b11f0e0f5a",
+        "step": 39,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "88914029-a342-5c07-bb8b-572f4a0b350f",
+        "step": 40,
+        "row": 4,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "d409d590-61ca-5f8f-b721-c154ffa76c35",
+        "step": 40,
+        "row": 6,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "2fe443a5-47ee-5c8b-8133-1c4a25c61615",
+        "step": 40,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "cf3b9541-2e35-5395-8e9b-70d25da61d9b",
+        "step": 41,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "01252ea4-318d-5e21-a338-184f9a4cfd44",
+        "step": 41,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "227370fa-84d3-5115-a6aa-d80ba9fe4270",
+        "step": 41,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "f08cc8fa-7aab-5610-8442-38b221dba0f4",
+        "step": 42,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "40592235-2c2f-5a67-b27a-639150f7fb0b",
+        "step": 44,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "780f143e-9938-589f-9132-d7c69b79a4d9",
+        "step": 44,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "8a1bf4c2-20bf-5055-8a43-ad2cd9889605",
+        "step": 45,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5a49e86b-5980-598b-9083-1280c4d9b95c",
+        "step": 45,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "46e149b6-6943-545e-8f18-2d2f7fee23ae",
+        "step": 45,
+        "row": 5,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a0890c9b-d239-5e20-a17b-12fd31e7d9f5",
+        "step": 45,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "cdb5150a-734c-5046-aa61-66035327e814",
+        "step": 46,
+        "row": 6,
+        "instrument": "electric-guitar"
+      },
+      {
+        "id": "9b21612a-c00b-50c4-b2ae-66947a493544",
+        "step": 46,
+        "row": 5,
+        "instrument": "snare"
+      },
+      {
+        "id": "681cd5a2-0075-58c5-a30f-adba11653993",
+        "step": 47,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "493335af-66c8-5f14-9e33-d5c0d8ba25fa",
+        "step": 48,
+        "row": 6,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c3c19d0e-055f-5efa-aa85-cd60432be91e",
+        "step": 48,
+        "row": 4,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "06faab72-f528-5ebb-8d16-6f3aed05cb8e",
+        "step": 48,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "e0aff7db-8162-5aba-b469-18c28acb35f0",
+        "step": 49,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d70b1512-6ed3-54bf-8365-f09b0ab64423",
+        "step": 49,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b707e336-b684-5008-ae9f-334d460ae045",
+        "step": 49,
+        "row": 5,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0a505bd5-8f2f-5e3e-90fd-537f4223bb4b",
+        "step": 49,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "97ceb339-b080-504f-a739-42f93b25c197",
+        "step": 50,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "b9ba6c97-d2ca-5b2d-bf07-0ed07af07d85",
+        "step": 51,
+        "row": 4,
+        "instrument": "electric-guitar"
+      },
+      {
+        "id": "f750702a-7d71-5695-b5b5-16433162b342",
+        "step": 51,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "a476e6bc-67f7-5d99-bfd0-00054e9ce955",
+        "step": 51,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "02b90bbf-2dad-5c20-8104-c98bf417e886",
+        "step": 52,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c215ac5e-495b-55eb-bc87-eed63f328daa",
+        "step": 52,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "c549f6d9-5628-52b1-9d2b-ccee5da6992d",
+        "step": 53,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "76e44f13-f95b-5ed4-89cd-104c4615157f",
+        "step": 53,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8564df36-e022-5743-956d-0cc2a048d6ec",
+        "step": 53,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "5228a461-872a-5be0-8356-170a30f01109",
+        "step": 54,
+        "row": 2,
+        "instrument": "electric-guitar"
+      },
+      {
+        "id": "c41fa40e-bd34-500c-8edb-f8fee288961a",
+        "step": 54,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "2eb5e7e6-b237-5198-ae6e-6ba962b2d1b1",
+        "step": 55,
+        "row": 4,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d63f4c80-0edc-5642-92f3-77aa9056f67e",
+        "step": 55,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "3d576e80-037e-50e2-b9ba-0d49ee5f5684",
+        "step": 56,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "long"
+        }
+      },
+      {
+        "id": "cb8c2546-aa64-50ab-a19a-d5e385af28c0",
+        "step": 56,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "adc02c7a-ab03-51ce-9839-76f68346cbf1",
+        "step": 56,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "ebde362c-08f1-56d1-81f1-7dd072aaa163",
+        "step": 57,
+        "row": 8,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "4e193462-3f31-5cd8-8ab3-021cf67b56ae",
+        "step": 57,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1caf2722-c23b-5056-8757-17d4037cf432",
+        "step": 57,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "109e3bf2-0f9a-51f8-836b-dff9314dadf8",
+        "step": 58,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "81dd7220-c6b5-5f3e-8330-6d5ccb14c593",
+        "step": 59,
+        "row": 8,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "587853d6-39f4-5cbd-a212-ac48d4cbe1c8",
+        "step": 59,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "66f7dfa4-166a-5792-b892-f8f25a25f68c",
+        "step": 60,
+        "row": 4,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "49b44d56-c875-5047-ad55-2d5d80f9d6d2",
+        "step": 60,
+        "row": 8,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ebcabde1-0085-59ea-9521-166a6dec76f0",
+        "step": 60,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "c15b0e84-b006-5d4b-8792-f5af5c285a81",
+        "step": 61,
+        "row": 5,
+        "instrument": "electric-guitar"
+      },
+      {
+        "id": "46b34311-192b-53d9-aedc-7425ec412e90",
+        "step": 61,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "7d465246-a941-5b09-b262-f4172adf7376",
+        "step": 62,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "32bc6337-698e-5bcb-aa02-76c623e30abd",
+        "step": 64,
+        "row": 0,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a16b1e79-3a1e-51ab-be8b-d3481fc4a7d4",
+        "step": 64,
+        "row": 5,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "98e7f97b-d491-5fcb-a6fd-b0ee62202218",
+        "step": 64,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "b715a95a-deef-512d-bd5b-628d5df92af3",
+        "step": 64,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "fc2cf403-8d4f-5212-b827-95a167c3226d",
+        "step": 65,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "f562d475-dca2-5971-8b63-25399d794f76",
+        "step": 65,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "a0417e5d-6010-58cf-906e-efb0019bd365",
+        "step": 66,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "2da5520d-5f6a-5156-9fa0-78bc33b7e335",
+        "step": 67,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "e3246600-99f8-5214-b43c-766a3b891f52",
+        "step": 67,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9340f33d-1f88-5561-952b-c605903f8253",
+        "step": 68,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "9e79dea0-6c08-5414-9e53-bae7f0908156",
+        "step": 68,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "2ef4b526-2450-54c6-a019-a346c055c430",
+        "step": 69,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a0bcf031-0886-5913-ad03-94c0094a305b",
+        "step": 69,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "ee7357ca-c434-5fde-bd53-3c46790b2637",
+        "step": 70,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "49db5dcd-9ed9-5021-8044-fac1a6802db0",
+        "step": 70,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "5350a483-86f2-5d74-acc9-ab42f7a32709",
+        "step": 70,
+        "row": 4,
+        "instrument": "clap"
+      },
+      {
+        "id": "afae0619-1919-550a-8c31-3e0d573308c9",
+        "step": 71,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c46a940b-a39d-575a-8e35-18452b7cf1f7",
+        "step": 72,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "8720c681-9944-527e-b3fd-f4e705b4aef5",
+        "step": 72,
+        "row": 4,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "fc186903-8141-551f-92b6-33c1cdeca391",
+        "step": 72,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "3941c30f-98b3-57b7-aad2-9f105b29f592",
+        "step": 73,
+        "row": 6,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "aa0da0e1-7226-52f5-b5ac-5d5cc170c9ec",
+        "step": 73,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "8a00d298-a6aa-55c7-bc8e-7fe890264a3a",
+        "step": 74,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "dee9930a-4fb4-5b6c-a6b8-4f873fda4330",
+        "step": 75,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "9e679d04-23a1-5da4-839f-f400b3fcaa6a",
+        "step": 76,
+        "row": 0,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "7660e994-5a63-5802-9b8d-c4a73446e98f",
+        "step": 76,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ca2a91f8-9ee8-5397-a532-eb72c2e86f28",
+        "step": 76,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "1de5bcbb-e303-5ba2-aa12-d1d1494fc244",
+        "step": 77,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "cf57c35d-7baa-5ad4-8955-2b5d66f25a26",
+        "step": 77,
+        "row": 6,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "f2dfacef-5888-5541-a4cd-f91849678e45",
+        "step": 77,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "bb5f2770-3e12-588d-ad38-03fb0eab9fb8",
+        "step": 78,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "f206e01d-8450-59c8-8db0-4a2651063ab4",
+        "step": 79,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2dc61d58-a77e-5f37-882c-c48f358beed4",
+        "step": 79,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e6930d4d-2f95-56b2-8309-ddcd24ec2388",
+        "step": 79,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "be9fa67a-0095-55d5-ba22-2b21baf6976a",
+        "step": 80,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e51b7a1c-c16b-543c-87bf-43614bb0dfb1",
+        "step": 80,
+        "row": 6,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "long"
+        }
+      },
+      {
+        "id": "972f5a5b-6045-583e-9099-e5df3a47170c",
+        "step": 80,
+        "row": 4,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "4dbc848b-a957-5b61-ade8-6cde130ddae3",
+        "step": 80,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "872b35a9-7f1b-5cac-990b-311edd528ca5",
+        "step": 81,
+        "row": 0,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3d75661f-ee68-5d69-9e87-fb21b0cf9013",
+        "step": 81,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "d670f1c7-f909-5eb0-a0f5-a9b90a2a9aec",
+        "step": 82,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "565c5bcf-52ac-55ab-89c9-ae5cbdd53fde",
+        "step": 83,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "ab6335a7-350c-5c19-91c0-5ff854b6c878",
+        "step": 83,
+        "row": 4,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "927c77fe-ccc3-50e0-af99-8eb766cb0520",
+        "step": 83,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "df2e93f0-37f2-5902-b312-753c50a669ff",
+        "step": 83,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "d883da40-3bfe-5e04-a9a4-5bbeedf605f6",
+        "step": 84,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "81b270ed-c605-5d9b-bec1-1f90fd41ca91",
+        "step": 84,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "5ab26764-b7ad-59f0-ae2f-b54531807ac6",
+        "step": 85,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0c5be4ff-37bc-5444-a1c7-f729c0e34b16",
+        "step": 85,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "172d64a3-bf04-5996-9e51-c42308129632",
+        "step": 86,
+        "row": 0,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c670dd13-4595-5ed8-8410-51cdcf9e976f",
+        "step": 86,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "18be6b87-1f24-53ed-8b5a-fb7bb7fdf5fa",
+        "step": 86,
+        "row": 4,
+        "instrument": "clap"
+      },
+      {
+        "id": "6325b2f6-c3b7-5bfa-b936-6a7a54cf8884",
+        "step": 87,
+        "row": 4,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e53153f7-9e6b-579a-9362-4287e60153f8",
+        "step": 87,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "49af7a31-fb69-5948-8f62-62d168273e50",
+        "step": 88,
+        "row": 1,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "480f1a7e-da5c-5277-963b-9995700a2351",
+        "step": 88,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "long"
+        }
+      },
+      {
+        "id": "a41829c6-3729-5d01-8176-1e80ec43ff03",
+        "step": 88,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "8b7246c0-a340-5cbd-b36a-6b19077743ba",
+        "step": 88,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "d24b8e08-fbf7-5b70-b7a8-e1364271d53e",
+        "step": 89,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "15f9b98c-e1ea-5fd8-a41f-cbe9a8082aff",
+        "step": 90,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "b39518e4-f518-581b-9b34-a9896dc0a952",
+        "step": 91,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "2da91eb0-ac40-5608-bf58-2b9d1e5ce11d",
+        "step": 92,
+        "row": 8,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ce5918b1-b153-5624-8588-cd2e4dc91aa3",
+        "step": 92,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "833c0924-e8fc-5615-ac03-3cf62541d59a",
+        "step": 93,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3f33aa9f-2fa5-5313-93fa-2417e72cd28e",
+        "step": 93,
+        "row": 1,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8ac438c3-c21e-5d69-90fa-300fa628b446",
+        "step": 93,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "1b8a7cd8-502a-5ace-ae61-8845bd9aad87",
+        "step": 94,
+        "row": 5,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "8c1d9b79-ce7e-5d18-898e-cf0f4536dde2",
+        "step": 94,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "1c96ffd8-2140-5f08-8b0b-3c8782853bc9",
+        "step": 95,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9c5cbbc0-4ffe-5e76-b622-6695c20e0387",
+        "step": 96,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8fb0e825-be10-59a4-9ccd-254800b035a8",
+        "step": 96,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d3cfed7e-0670-586f-842a-362e9f28b24b",
+        "step": 98,
+        "row": 4,
+        "instrument": "clap"
+      },
+      {
+        "id": "ef1099db-f9b4-5f9b-9fea-1ae4dd9e8785",
+        "step": 99,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e94a8ab2-3115-52c3-bf82-ad04daa46588",
+        "step": 99,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b162302e-32b1-5070-b0ee-15bf378c982e",
+        "step": 102,
+        "row": 6,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "6032b6f3-fcc7-5bbb-a625-b45781a22525",
+        "step": 102,
+        "row": 4,
+        "instrument": "clap"
+      },
+      {
+        "id": "3f3c7c08-6856-5ffd-9e92-e35239333547",
+        "step": 104,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "6cb634c9-6e26-5d52-bfac-22837093894a",
+        "step": 104,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d503e76c-a503-5535-8ef7-c045ef370263",
+        "step": 106,
+        "row": 4,
+        "instrument": "clap"
+      },
+      {
+        "id": "f5b76931-90db-5ca3-8535-6a1d4dbdcbb1",
+        "step": 107,
+        "row": 8,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "7ae313c4-c425-51f8-9eab-75262f4b68a3",
+        "step": 109,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "76155211-c7ec-5c33-a64b-a46f1cf34cca",
+        "step": 110,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "75d7798c-bee2-556c-ae47-16cd6321d9d9",
+        "step": 110,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "002ad987-912c-5bab-b9fd-9a8a22462158",
+        "step": 111,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "12fd208c-7a11-5f27-a5ea-e4dafcd1b0ef",
+        "step": 111,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "3e52ab7f-bbc2-521b-b6ef-9aaa37131ba7",
+        "step": 112,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5d2a5b31-e070-55dc-926a-ac1089097391",
+        "step": 112,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "b9c45e68-fe34-51f2-8b58-daef99cef567",
+        "step": 112,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "e2cad44f-52b7-50c2-93d5-4abd603c4c84",
+        "step": 113,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "590c5222-22c7-5648-9e9f-113922dab0bc",
+        "step": 113,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "b5b9fea4-b0a9-52bf-a83f-9a3fd1c04ecc",
+        "step": 114,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3da11cdb-9a4e-54f6-bdcb-11c637f36dae",
+        "step": 114,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "f25ce940-990e-5bb5-9285-d63829beeb7f",
+        "step": 115,
+        "row": 4,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "edb61537-7b45-5adb-9afe-6513b90cedb0",
+        "step": 115,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c31e52ee-21ca-5e77-a0e6-d6172b303c26",
+        "step": 115,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "67ee0638-70ce-552d-a2fc-65ef497820d5",
+        "step": 115,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "0bd39fd7-673c-542a-b866-62ecd78c7368",
+        "step": 116,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "c91871c2-442b-5db2-ab48-3e139f763fed",
+        "step": 116,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "425a3436-5377-536e-8899-dd5b5a417b78",
+        "step": 117,
+        "row": 0,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "24aded29-a628-5852-a5f7-9cc6de4bb3e2",
+        "step": 117,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "f516f268-dfd1-5b6e-b541-0ea5337d8dee",
+        "step": 118,
+        "row": 5,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c9f810a9-e6f1-59a1-8365-ffb3cd749a74",
+        "step": 118,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "54e6bf9a-6a40-58b6-909a-0b7aa63966e7",
+        "step": 119,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "16f2449a-8851-5d28-9302-f0416d48f54e",
+        "step": 119,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "0f0143ea-47c7-5464-8baf-56a286803491",
+        "step": 120,
+        "row": 1,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "51303a3d-7f81-5d84-869f-81f1d661560f",
+        "step": 120,
+        "row": 5,
+        "instrument": "bass-guitar"
+      },
+      {
+        "id": "17c4216b-ccc0-5352-b7ef-258c0ddc49cb",
+        "step": 120,
+        "row": 8,
+        "instrument": "kick"
+      },
+      {
+        "id": "a4781017-5807-5770-b196-a5d6f7fd98b4",
+        "step": 121,
+        "row": 1,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3334ddc7-31a5-5d2f-8d58-abdd57b53973",
+        "step": 121,
+        "row": 7,
+        "instrument": "hi-hat"
+      },
+      {
+        "id": "4d6597d9-5162-57b2-8a2e-cbeb085818e0",
+        "step": 122,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "7764a01e-4333-5a5e-bf6b-cf09786e03c1",
+        "step": 123,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8bc024b5-6441-5456-902c-60dde21c9146",
+        "step": 124,
+        "row": 4,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "35c4f616-cea8-594c-ad89-502afdebf290",
+        "step": 124,
+        "row": 8,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e4aea0f8-355f-5f28-8a4a-d11bdd55acce",
+        "step": 124,
+        "row": 7,
+        "instrument": "kick"
+      },
+      {
+        "id": "e3e14266-0c43-53a7-bf3a-8890c4c7b891",
+        "step": 125,
+        "row": 2,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1e6dbf21-7144-5ecc-8872-50f95853e606",
+        "step": 125,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "d90347a8-6cbf-5a6c-8f00-002f24f8b3e0",
+        "step": 126,
+        "row": 5,
+        "instrument": "electric-piano"
+      },
+      {
+        "id": "57d893f5-b3a6-5841-b794-9f85053f00e5",
+        "step": 126,
+        "row": 6,
+        "instrument": "snare"
+      },
+      {
+        "id": "f04f34fe-1db5-59bc-9c9d-2ed101c09a6d",
+        "step": 127,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "b960c273-169e-549d-acd8-e7dd3d58dc06",
+        "step": 128,
+        "row": 6,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "long"
+        }
+      },
+      {
+        "id": "5109f917-6fab-5359-8cb2-541275dfc00b",
+        "step": 128,
+        "row": 2,
+        "instrument": "electric-piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "e176d0b1-02fc-5582-82de-589554ca3566",
+        "step": 128,
+        "row": 5,
+        "instrument": "electric-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "d69ab071-9f1b-5e1b-8bd0-80e3d6feed68",
+        "step": 128,
+        "row": 8,
+        "instrument": "kick"
+      }
+    ],
+    "sheetSteps": 136
+  }
+}

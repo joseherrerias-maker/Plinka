@@ -479,6 +479,24 @@ struct SampleSong: Identifiable {
         return Song(title: "Animal Parade", tempo: 104, notes: notes, sheetSteps: 144)
     }
 
+    private static let showcase: [SampleSong] = {
+        let entries = [
+            ("plukis-little-orchestra", "Original · Strings and harp"),
+            ("pluki-rocks", "Original · Electric guitar band"),
+            ("rainbow-dance", "Original · Synth and claps"),
+            ("chicken-groove", "Original · Farmyard rhythms"),
+            ("robot-party", "Original · Robot melody"),
+            ("fur-elise", "Beethoven · Piano opening theme"),
+            ("sidewalk-stereo", "Original · Electric piano and guitar")
+        ]
+        return entries.compactMap { id, detail in
+            guard let url = Bundle.main.url(forResource: id, withExtension: "pluki", subdirectory: "Showcase"),
+                  let data = try? Data(contentsOf: url),
+                  let song = try? PlukiSongFile.decode(data) else { return nil }
+            return SampleSong(id: id, detail: detail, song: song)
+        }
+    }()
+
     static let all: [SampleSong] = [
         plukiTheme,
         SampleSong(id: "frere-jacques", detail: "Traditional · flute and xylophone verses", song: frereJacques),
@@ -487,7 +505,7 @@ struct SampleSong: Identifiable {
         SampleSong(id: "twinkle", detail: "Traditional · complete melody with piano and bells", song: twinkle),
         SampleSong(id: "old-macdonald", detail: "Traditional theme · cow and chicken replies", song: oldMacDonald),
         SampleSong(id: "pluki-pop", detail: "Original · synth melody, contrast and return", song: plukiPop)
-    ]
+    ] + showcase
 }
 
 struct SavedSong: Codable, Identifiable {

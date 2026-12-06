@@ -48,6 +48,9 @@ assert pcm(41) == pcm(42), "A previously approved instrument or Fun sound change
 print("PASS: Build 41 and 42 produce identical 16-bit PCM for the 22 instruments and five existing Fun sounds.")
 PYCOMPARE
         fi
+        if [[ -d "$video_data/Documents/Showcase" ]]; then
+            cp -R "$video_data/Documents/Showcase" "$RUNNER_TEMP/PlukiVideoCheck/"
+        fi
         cat "$video_data/Documents/video-check.txt"
         grep -q '^PASS:' "$video_data/Documents/video-check.txt"
         if [[ "${PLUKI_EXTENDED_CHECK:-0}" == 1 ]]; then

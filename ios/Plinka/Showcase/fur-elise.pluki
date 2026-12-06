@@ -1,0 +1,1046 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Für Elise",
+    "tempo": 132,
+    "loop": false,
+    "notes": [
+      {
+        "id": "415876c8-e7be-5a2e-88ae-ee887cc3b262",
+        "step": 0,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "efe66765-2119-55b7-b756-865df1618c28",
+        "step": 1,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "415e8be9-a516-5221-a3fc-4efc224a2a9c",
+        "step": 2,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2c9bba26-57f7-5a15-bbf3-399ce3aa5e34",
+        "step": 3,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2ad63030-85da-5f45-ba59-cf26daf544e8",
+        "step": 4,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "895c853d-bbdf-5565-8b58-513bc606de7f",
+        "step": 5,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "342125ac-2cf8-5158-ab14-d23407110886",
+        "step": 6,
+        "row": 2,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "4c523bb5-9a40-522f-ae97-123fa8a490fc",
+        "step": 7,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "fe5f083e-c6b1-574a-8b52-f492424e2760",
+        "step": 8,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "0abd228f-9137-5466-8b40-fcf97861253d",
+        "step": 9,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5e7b994d-e791-5cf6-a3c9-472753bc921a",
+        "step": 10,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "f273a0bd-d60a-5ff2-bea6-7e6f424fec51",
+        "step": 11,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "61c50b1b-a14f-5772-8286-e95086fbcfb9",
+        "step": 12,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3fd060ee-2cd5-50b5-9b40-5652e58197dd",
+        "step": 13,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "697a8112-a86f-50b6-b13d-83772302c675",
+        "step": 14,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "9eb10f55-c2e3-547c-b5f1-668205f55156",
+        "step": 14,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "17b3660a-439e-5efb-b011-83230c6fa376",
+        "step": 15,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9ebea82f-4370-56c6-b12c-d0ed4c3c6bcd",
+        "step": 16,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2bf09991-92f6-5025-bd98-516c3f524fbf",
+        "step": 17,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "20b63bd5-0d09-5958-b1f8-cc897a755cf0",
+        "step": 18,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d14a17aa-c638-52d1-bc7a-1fd1b9e46e4f",
+        "step": 19,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "7480d8a9-c211-5810-873b-6704969a610c",
+        "step": 20,
+        "row": 3,
+        "instrument": "piano"
+      },
+      {
+        "id": "56cde548-d5d1-5ae5-b345-4f150d674087",
+        "step": 20,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "63b24a13-8ed6-5f05-9ce1-39e6d14d7cf6",
+        "step": 21,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3cc2cb36-36ce-5c9e-ab0a-6b30b2e72f88",
+        "step": 22,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1ec80014-b3e7-5f73-9fa2-f24180618767",
+        "step": 23,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c209d0c9-1100-5b9d-9324-9c9edff342bf",
+        "step": 24,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5ee15dbf-71fa-59f7-bd38-a22d475bdcbf",
+        "step": 25,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a239c6b9-18b6-5adc-b588-d2a7c63626ca",
+        "step": 26,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9a42aa29-7d71-5ec3-b8ea-eb506be563d1",
+        "step": 27,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "29ebfd0b-271d-5ec8-b2a3-1fecdcfa24a1",
+        "step": 28,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1acbc9e7-3b12-563f-94a4-6132f83cc5ec",
+        "step": 29,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "aa33f312-4bb7-5c38-99be-d769441f3046",
+        "step": 30,
+        "row": 2,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "f2e511ef-038c-5da9-8d44-bba9013ce868",
+        "step": 31,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5daca6bf-b9c6-5fcc-870d-b82a0c00dc1b",
+        "step": 32,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "fde73ab2-bc99-5b87-8728-9c38ee9b6db5",
+        "step": 33,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "aaf586b5-5860-541c-8d04-a4c6d612b002",
+        "step": 34,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9d122f75-4dc5-5c38-b3f4-236e6b0fb32f",
+        "step": 35,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "60215e6c-23d5-5349-b31e-b92e4873f0c5",
+        "step": 36,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "94766b45-69b0-5340-a6d0-43b6a77e3aca",
+        "step": 37,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c46779fc-2629-56b2-9802-1a048271754c",
+        "step": 38,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "64949525-8396-5e96-9c6f-81289fb5adb3",
+        "step": 38,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "85ac16a9-c524-5fbc-b20d-fc20dc6f29f3",
+        "step": 39,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "01eda38b-f1e0-5572-909c-8bd93e2820ee",
+        "step": 40,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5f9ed210-6d44-5c5b-9a11-97ce776cc088",
+        "step": 41,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2573a856-0539-52f7-b0c9-b07749af96f3",
+        "step": 42,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "86bcfb5f-b8f7-5533-aa1e-b252d13954e4",
+        "step": 43,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d1af2b57-6ba1-551e-a2e6-d75c98da9096",
+        "step": 44,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "25bde98a-b860-5cf6-b9c1-de1f7344b21f",
+        "step": 45,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "e25c16fc-65a0-55a2-8b10-dd266dc03c6d",
+        "step": 46,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ae32188d-3f46-5dd6-b98c-36dac34343ac",
+        "step": 48,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3e1526ae-5a1d-5cdd-8063-39f3246fdc07",
+        "step": 49,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c5893636-b8d9-52e1-a8c0-886636e45f0f",
+        "step": 50,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "05c6aaa5-ed3a-5780-b712-26b458dfd410",
+        "step": 51,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "04d80682-d39f-515a-8ed2-f86ef42e99c3",
+        "step": 52,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "98d4ffbd-33a1-5d62-8ef4-57445a7946a8",
+        "step": 53,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1d22b0c6-606c-55e7-ad57-33f75fee47cd",
+        "step": 54,
+        "row": 2,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "113c80f4-8015-5612-828f-5eece831395e",
+        "step": 55,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ed948cbc-e073-5a42-a0cd-91f169dcbd28",
+        "step": 56,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "b1df8f85-a45e-5b0c-a0f1-f6e35e31b75f",
+        "step": 57,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "5ce81ca6-731f-5fb5-9021-e2f41b848c32",
+        "step": 58,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c1085deb-1f7b-5952-af43-3acea97532e8",
+        "step": 59,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ab529d8a-255c-5711-9282-a12e2f20d8cf",
+        "step": 60,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "24bb841d-d630-5347-b985-60d7d7be6814",
+        "step": 61,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "eb2553de-e62c-5a31-aaa5-932309a64373",
+        "step": 62,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "ccc79425-decb-5b74-93a5-4ad67e104a5a",
+        "step": 62,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "b078f10a-a951-5942-a360-4c5f6043fac2",
+        "step": 63,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0de7edd7-ba9e-58aa-9839-6ab1f795e55b",
+        "step": 64,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2bffa517-b9e8-542b-beb8-5f6a2f978088",
+        "step": 65,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "100e09bc-792e-5fe0-a8ba-f2279a3a3ff0",
+        "step": 66,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "11675585-0c3f-5c74-a4f4-8df7a220f75e",
+        "step": 67,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2d43afa2-77c4-5298-b850-11b2d326b303",
+        "step": 68,
+        "row": 3,
+        "instrument": "piano"
+      },
+      {
+        "id": "f452f203-cf72-59c9-9f6a-ac6e160e0f9d",
+        "step": 68,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "864b3dfb-9a2d-53e8-964a-a6d9d917035e",
+        "step": 69,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b7f699d3-5e40-5262-9e19-8bc40f9ef6c5",
+        "step": 70,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b8785f94-ee1f-563d-afa5-fcd43987a203",
+        "step": 71,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "dfd3419e-8f4e-52b0-8e9f-74e55fb8fd14",
+        "step": 72,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "cd4bb1a4-0cd4-5143-a0a4-ff538da6477f",
+        "step": 73,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "98fe6e26-1a8e-5f9c-a388-74fa6eea6fab",
+        "step": 74,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "71f5d17f-2c4a-5cee-ba0a-4d96872f7229",
+        "step": 75,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "4a5600ab-992d-5ee8-8772-6929ca661272",
+        "step": 76,
+        "row": 1,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a2380fd3-04ae-5ae2-b5df-1573d66eaed0",
+        "step": 77,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8ab322d8-144d-56e6-8e6c-4057ce0760ff",
+        "step": 78,
+        "row": 2,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2cbd90e4-a414-5424-884c-1d22f2346205",
+        "step": 79,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "42e57e8f-f41a-5a70-a8fb-9f088cc32a42",
+        "step": 80,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "f6271fef-a727-544b-afaf-14c402152aad",
+        "step": 81,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c115e50b-42d4-5c16-aee5-8e151a680333",
+        "step": 82,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0f8236be-9438-5735-bf84-a6d226e82035",
+        "step": 83,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "a0a106cf-1c95-5e3f-acca-a18271dec9c4",
+        "step": 84,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8ed4a99f-79bc-5607-ac34-4e5204aad82f",
+        "step": 85,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b05d45ef-b23c-57b9-95be-17c11d8a8060",
+        "step": 86,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "d0c048bb-d258-52df-86d2-0025bfa0b1a2",
+        "step": 86,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "04ef4174-6fa9-5594-98c0-ec0c9ad09014",
+        "step": 87,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b294a9af-33b1-55f1-a059-3775bd3a5e0a",
+        "step": 88,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": -1,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0ab75e5e-95d5-5b21-8b78-422508a5a339",
+        "step": 89,
+        "row": 8,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "79448835-5153-5151-a554-cf8c8f20c82e",
+        "step": 90,
+        "row": 3,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "360c9e9a-0329-5d3f-a609-0d1a6b8147e7",
+        "step": 91,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "870a1647-eca0-58fe-a574-f11ae6595ad8",
+        "step": 92,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "a9720238-2caf-5c0c-ae93-d73b28b89bd3",
+        "step": 93,
+        "row": 5,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      }
+    ],
+    "sheetSteps": 96
+  }
+}

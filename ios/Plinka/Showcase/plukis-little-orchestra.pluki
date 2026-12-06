@@ -1,0 +1,722 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Pluki’s Little Orchestra",
+    "tempo": 92,
+    "loop": false,
+    "notes": [
+      {
+        "id": "64F108D9-5EFE-5DF1-B871-0B226D28BB92",
+        "step": 0,
+        "row": 3,
+        "instrument": "violin",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "EA5CF6EA-2A79-5B18-9505-26E1110A8D8C",
+        "step": 0,
+        "row": 4,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 1,
+          "length": "long"
+        }
+      },
+      {
+        "id": "1CB713E6-A3BA-5C78-ADAF-6F622A7373EE",
+        "step": 1,
+        "row": 1,
+        "instrument": "harp"
+      },
+      {
+        "id": "6B122F31-B9ED-59E8-9A76-64A42798D4DA",
+        "step": 4,
+        "row": 1,
+        "instrument": "violin"
+      },
+      {
+        "id": "009A9058-2AC6-5CB5-A630-27C8AECF764A",
+        "step": 5,
+        "row": 1,
+        "instrument": "harp"
+      },
+      {
+        "id": "7B81428F-2A6F-53CE-9949-8F3B41D59599",
+        "step": 6,
+        "row": 2,
+        "instrument": "violin"
+      },
+      {
+        "id": "2142EE39-4E9D-5353-8F18-1CCBEEAE3D0B",
+        "step": 8,
+        "row": 4,
+        "instrument": "flute",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "872FC2EC-CBF1-51FD-8784-FFCFAA7E63C7",
+        "step": 8,
+        "row": 6,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "BF919F63-9E59-5B91-95E7-BBA897C4392F",
+        "step": 9,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "B1D105EF-7904-5889-B9C2-926AC63A6AF8",
+        "step": 12,
+        "row": 2,
+        "instrument": "flute"
+      },
+      {
+        "id": "EE5A037B-9EF8-52DC-9F00-D1C0B6497813",
+        "step": 13,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "64C7300D-D376-5EC2-BC97-F7C8E3A1D603",
+        "step": 14,
+        "row": 6,
+        "instrument": "flute",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "C4A232CC-2410-5EF1-81A6-97F349BF800F",
+        "step": 16,
+        "row": 1,
+        "instrument": "violin",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "453FD83C-AA6C-5BB3-BD17-706F2138428C",
+        "step": 16,
+        "row": 5,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "B55BA881-0772-562B-AFCC-0402EEC88E5A",
+        "step": 17,
+        "row": 3,
+        "instrument": "harp"
+      },
+      {
+        "id": "b7e408bf-1e57-5e8f-a8ff-8da837c96ca8",
+        "step": 18,
+        "row": 6,
+        "instrument": "piano"
+      },
+      {
+        "id": "302E35C9-49D5-59B3-8A1F-3233A08BAAEF",
+        "step": 20,
+        "row": 3,
+        "instrument": "violin"
+      },
+      {
+        "id": "770B00B0-A694-523D-9611-70C715AEA499",
+        "step": 20,
+        "row": 5,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "1895C7C1-68F9-594C-B11F-179755B14BA9",
+        "step": 21,
+        "row": 3,
+        "instrument": "harp"
+      },
+      {
+        "id": "2A45CED6-BCF7-5731-BC21-772A41CBCF25",
+        "step": 22,
+        "row": 5,
+        "instrument": "violin"
+      },
+      {
+        "id": "E066E94A-7E00-5256-9A8E-426D3720A4C2",
+        "step": 24,
+        "row": 3,
+        "instrument": "violin",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "88E917E5-7483-522C-967F-EEE1062A5DFF",
+        "step": 24,
+        "row": 7,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "C6DEF394-F961-5E42-A87B-EE22936D036D",
+        "step": 25,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "A6516132-9D7C-5797-97D5-CB947151CE0A",
+        "step": 26,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "F89FEA0A-2D73-57C5-ACF9-4DFD4D740D10",
+        "step": 28,
+        "row": 5,
+        "instrument": "violin",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "88E8D72C-D354-55B5-B25B-F77353AEC9E6",
+        "step": 28,
+        "row": 7,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "9680EC53-CF0E-5C97-ADA3-933CC31299CA",
+        "step": 29,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "F8D5BDCC-2624-51CD-8F1F-6C5FD8DEB9D0",
+        "step": 32,
+        "row": 1,
+        "instrument": "violin"
+      },
+      {
+        "id": "55628AC1-3266-54D3-8097-6628CDA291ED",
+        "step": 32,
+        "row": 3,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "421686E2-BF14-50AD-8075-DBB5C779E1A9",
+        "step": 33,
+        "row": 1,
+        "instrument": "harp"
+      },
+      {
+        "id": "F65C8DB0-A5EE-5510-A617-11EB85ADAECE",
+        "step": 34,
+        "row": 6,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "39BC57A2-6764-5BB5-A270-9EBEA9B28914",
+        "step": 36,
+        "row": 3,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "38B1D723-BABA-5308-B6B8-E469F1FBA96B",
+        "step": 36,
+        "row": 4,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 1,
+          "length": "long"
+        }
+      },
+      {
+        "id": "BE6DDDD2-F87C-517E-88FE-6BFA1AB88D8D",
+        "step": 37,
+        "row": 1,
+        "instrument": "harp"
+      },
+      {
+        "id": "6D6C31B3-E75F-50D3-BEED-58874AD517C1",
+        "step": 40,
+        "row": 4,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "E80D6B36-5881-52DF-80CC-2876C8200886",
+        "step": 40,
+        "row": 6,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "A21E93B6-A5B3-5402-88E0-82419F39B93F",
+        "step": 41,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "565a684c-23f5-5e78-9cf5-ea402a8f1528",
+        "step": 42,
+        "row": 6,
+        "instrument": "piano"
+      },
+      {
+        "id": "44914C74-8E50-587D-8357-12DC75BF1E05",
+        "step": 44,
+        "row": 6,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "FAA7037C-12B2-53FF-AA7C-140430DB24A7",
+        "step": 45,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "4C5B50D4-2D16-50BA-B17E-20E12BA3B64E",
+        "step": 46,
+        "row": 2,
+        "instrument": "violin"
+      },
+      {
+        "id": "0DB5B9EF-CE3C-5D5D-BF76-C184ADFFE131",
+        "step": 48,
+        "row": 0,
+        "instrument": "violin"
+      },
+      {
+        "id": "F930D0D7-843A-5679-9F9A-394B9FEF09E7",
+        "step": 48,
+        "row": 7,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "BF10D044-7386-500B-A058-447288548497",
+        "step": 49,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "4A86F35A-DD31-596F-88E9-72626B8C2E7A",
+        "step": 50,
+        "row": 5,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "3949578A-41B9-53B7-B12B-FE094FEDCB1F",
+        "step": 52,
+        "row": 3,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "62B79A9C-F620-5709-9C68-A82A31249F24",
+        "step": 52,
+        "row": 7,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "FEF63682-F56F-557D-9E83-DC33FC484CF8",
+        "step": 53,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "8876DC97-1CB9-57B3-A2A2-23627E76B7DD",
+        "step": 56,
+        "row": 4,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "11ADFE8B-0928-50E1-8461-099D4812E7E8",
+        "step": 56,
+        "row": 6,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "5EE2BDC3-E992-508B-BE2F-A795657AE649",
+        "step": 57,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "C4A4EB18-CFEB-560B-84CE-00641840246F",
+        "step": 58,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "62978090-2691-558D-917B-95C5C7526E01",
+        "step": 58,
+        "row": 6,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "5E066111-07E9-5623-A300-835738AA4282",
+        "step": 60,
+        "row": 2,
+        "instrument": "violin",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "D390B69A-D39D-5C31-ACBB-CB384B851D71",
+        "step": 60,
+        "row": 6,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "2BFD153E-3164-5E11-9140-6A5C6B0007EC",
+        "step": 61,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "5C228BC3-660A-5F4B-86FE-8D33D6E53E9C",
+        "step": 64,
+        "row": 5,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "51D63C77-1C86-51E9-BBA1-57B5650C0E60",
+        "step": 65,
+        "row": 3,
+        "instrument": "harp"
+      },
+      {
+        "id": "0DD4D880-DBC7-51A9-9B45-A86B5C1D1219",
+        "step": 65,
+        "row": 5,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "cfb9f0b3-180a-556f-a195-9caf5d2e319c",
+        "step": 66,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "A5C9F1A0-FC36-55F0-A20E-56D17611EAEF",
+        "step": 68,
+        "row": 1,
+        "instrument": "violin"
+      },
+      {
+        "id": "2D7D7F09-BEF9-586E-9E9D-4F49EC36AF5F",
+        "step": 68,
+        "row": 5,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "D13BA781-A3D1-5F2D-955B-0BD7E7AD9053",
+        "step": 69,
+        "row": 3,
+        "instrument": "harp"
+      },
+      {
+        "id": "9FC3BDE9-A1EC-5F52-83FB-E1A3ABB9521A",
+        "step": 70,
+        "row": 3,
+        "instrument": "violin"
+      },
+      {
+        "id": "E45A0767-702B-5B88-B4C2-8CE85551BAB1",
+        "step": 72,
+        "row": 0,
+        "instrument": "violin",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "0D837A18-1C18-587D-9EFE-79123814705F",
+        "step": 72,
+        "row": 7,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "CA2FD628-8672-5F3C-A4F0-D6B0EC4E5C9D",
+        "step": 73,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "59DCBECB-D594-5752-AC7E-CAAA7FA2C9B8",
+        "step": 76,
+        "row": 5,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "1BF08D28-6637-5F30-9DE2-22D80D0F08C7",
+        "step": 76,
+        "row": 7,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "30A4D38C-DCC5-5259-9B77-6E7ACB8E1AB2",
+        "step": 77,
+        "row": 5,
+        "instrument": "harp"
+      },
+      {
+        "id": "FA768136-5C71-5285-B1A5-232FCFEA20FA",
+        "step": 78,
+        "row": 0,
+        "instrument": "violin"
+      },
+      {
+        "id": "FE57E2B1-8CB0-5942-A668-37C5244FD39E",
+        "step": 80,
+        "row": 2,
+        "instrument": "violin"
+      },
+      {
+        "id": "F9ABA13A-F106-5D7C-A2A1-7DB10E69E078",
+        "step": 80,
+        "row": 6,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "DEB202EE-3B3B-52AB-8205-A53E48C11906",
+        "step": 81,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "C93805E5-6B8C-5C2B-ACB1-B9C9CA5D7706",
+        "step": 82,
+        "row": 0,
+        "instrument": "violin"
+      },
+      {
+        "id": "59F4DE0A-7823-5556-A85C-E1CEBCC3AA19",
+        "step": 84,
+        "row": 6,
+        "instrument": "violin",
+        "sound": {
+          "octave": 1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "F7A968CD-952A-51F1-A87B-B45D56B8768B",
+        "step": 85,
+        "row": 4,
+        "instrument": "harp"
+      },
+      {
+        "id": "5c134b07-b846-50f4-a1ff-c1ba904763a1",
+        "step": 86,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "4D4D565B-EC2A-53FE-ACC9-44AE45A67256",
+        "step": 88,
+        "row": 1,
+        "instrument": "violin"
+      },
+      {
+        "id": "D2CBB4C3-0C05-5977-A316-36750505E23A",
+        "step": 89,
+        "row": 1,
+        "instrument": "harp"
+      },
+      {
+        "id": "6D1056FA-1EBC-5BAD-AF8F-3CF1A7AE96CA",
+        "step": 90,
+        "row": 2,
+        "instrument": "violin"
+      },
+      {
+        "id": "F1AA2051-6175-5340-A027-B2082E3810A0",
+        "step": 92,
+        "row": 3,
+        "instrument": "violin",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "998d7a8f-bc40-50ee-a428-ee9d8c955404",
+        "step": 92,
+        "row": 4,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 1,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "ede80f63-e6d3-5a92-be23-28bc2415a173",
+        "step": 92,
+        "row": 6,
+        "instrument": "cello",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "70c0b8a4-3570-5278-ae18-7c2837270276",
+        "step": 94,
+        "row": 6,
+        "instrument": "harp"
+      }
+    ],
+    "sheetSteps": 96
+  }
+}

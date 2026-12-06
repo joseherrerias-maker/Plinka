@@ -14,3 +14,9 @@ These built-in projects are editable arrangements using Pluki's own playback eng
 One measure is eight half-beat steps. Samples play once by default; listeners may enable Loop. Sheet length is editing space; audio ends naturally after the final note's sound decays. Existing sounds do not implement arbitrary sustained-note lengths: timing here describes note onsets and spacing.
 
 Checks cover pitch/time bounds, distinct note IDs, no overlapping editable cells, JSON round trips including length, and saved-copy independence. Listening on a physical device is still required before release. Baby Shark and modern pop-song compositions are not included.
+
+## Musical Showcase (Build 43)
+
+The catalog appends Pluki’s Little Orchestra, Pluki Rocks!, Rainbow Dance, Chicken Groove, Robot Party, Für Elise and Sidewalk Stereo to the seven existing entries, including Pluki Theme. The files in `Plinka/Showcase` are the owner-approved editable projects. Sample Songs uses the regular project decoder, preview player and editor. Each new cover comes from the most-used instrument.
+
+Für Elise uses the opening section of Beethoven’s WoO 59. The score is the public-domain Breitkopf & Härtel edition typeset by Stelios Samelis. [Mutopia score](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931)

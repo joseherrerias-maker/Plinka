@@ -1,0 +1,960 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Chicken Groove",
+    "tempo": 116,
+    "loop": false,
+    "notes": [
+      {
+        "id": "B41A664F-F522-53EA-8ED4-57B8478DED11",
+        "step": 0,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "BE062743-9071-559D-92A7-A613A3B8C208",
+        "step": 1,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "541AE440-75FA-5858-B60F-EFBF4732807E",
+        "step": 3,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "32CE94F4-483D-5194-8136-AA24894D6046",
+        "step": 4,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3BBBDDC8-4F0C-5FE8-AED6-F6F4DAE6FBA5",
+        "step": 5,
+        "row": 4,
+        "instrument": "puppy"
+      },
+      {
+        "id": "588FAB2C-6F00-5F38-B297-3E532B41575A",
+        "step": 6,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "CE242D5E-0EC1-54CE-98B8-1DCFDB305C4D",
+        "step": 7,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "D316FC3A-EA49-55A9-A91C-DB50A0447F93",
+        "step": 8,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "EC031B73-BF13-5A52-9540-444C386CE98A",
+        "step": 8,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9C2E889F-F06B-5A41-BD77-E39684F991D5",
+        "step": 9,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "BE28D999-6E27-5A8E-80DF-5308D23D2C89",
+        "step": 10,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "D8E66A50-062D-5E67-AAAE-E3EDBB99E862",
+        "step": 10,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "CEC9401F-8BF5-5D4F-9E92-0254E6EADE04",
+        "step": 11,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ED2DBF08-6599-5A42-A768-626200AFD87C",
+        "step": 12,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "CC1953AA-574C-582D-8B50-164AA0163885",
+        "step": 13,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "D86C1618-B915-5A7B-B545-D96EEE881C46",
+        "step": 13,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "6D82C5FD-DDC4-5079-9A2B-7BCCBF09C351",
+        "step": 14,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "7B460E4E-68A8-50B3-81CE-37CF2EEDF330",
+        "step": 15,
+        "row": 4,
+        "instrument": "puppy"
+      },
+      {
+        "id": "40A117E1-72B2-5F85-A8D4-AAEB2035A8DD",
+        "step": 16,
+        "row": 4,
+        "instrument": "cow"
+      },
+      {
+        "id": "F6F129AB-5219-531B-9439-9A5C85C1F891",
+        "step": 16,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "57963BBE-EA17-5093-B1ED-FB5502104F77",
+        "step": 17,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "6205B1BB-64A0-5640-BD82-85D203A27467",
+        "step": 18,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "097D3AF7-9993-5A53-B77C-828F06A23492",
+        "step": 19,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "07A63289-D9E6-5CBC-ABA0-87210A6AF43F",
+        "step": 20,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "3A6F3F9E-EF4D-5858-93E8-8A71BE9AA109",
+        "step": 20,
+        "row": 8,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "F6DA96D8-B73B-51A1-AF5A-4DAB47309BC1",
+        "step": 21,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "B2D808F6-994F-58F2-A349-BE9854D88737",
+        "step": 22,
+        "row": 4,
+        "instrument": "kitten"
+      },
+      {
+        "id": "9CD78868-0FAD-5D81-9C70-581AA3293AE6",
+        "step": 22,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "54D0B68F-156E-54D6-9391-5CD94461B92D",
+        "step": 24,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "68AEC157-DA90-54F7-8A76-2CD867E7D7A8",
+        "step": 24,
+        "row": 7,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1BDD4F09-BA07-5003-9CF7-2E283C0BEF1E",
+        "step": 25,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "CADCE9E1-694E-573D-94B5-9CE7DB935254",
+        "step": 26,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "F6E10870-7959-569A-8A54-1CCC41316426",
+        "step": 26,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "0FD7D247-5992-58C9-9163-F429F9B8293D",
+        "step": 28,
+        "row": 3,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "02937EED-5B89-56EF-8C58-762E440CDD88",
+        "step": 28,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "43EA52F6-22D7-564A-99E8-A0F24915096E",
+        "step": 29,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "73555995-B017-5A99-9E0C-55ADFB0A6C7E",
+        "step": 29,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "4C138FCA-665B-5549-B416-CA2E8B83859E",
+        "step": 30,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "C6EA7B55-9FC8-5A95-8121-F7A37CBDDEED",
+        "step": 31,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "C6E24AA8-4911-5A86-B4BB-203F885984EB",
+        "step": 32,
+        "row": 3,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "639AE435-9F3B-5FC6-ABAA-2A9000F7A962",
+        "step": 32,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "2F49103D-ACFE-58AA-999F-DED6AD6B82F1",
+        "step": 33,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "091195CB-35FB-5127-83E4-35FF69A88933",
+        "step": 34,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "AD8B7B9C-1F88-5142-8714-6758ECC2584E",
+        "step": 35,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "29D05F18-8FE3-5A3E-8FE2-708D2E5393CD",
+        "step": 36,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "C153772D-9442-5990-9BA1-633A08323A89",
+        "step": 37,
+        "row": 4,
+        "instrument": "puppy"
+      },
+      {
+        "id": "78250E56-46A8-5AB3-8F01-36F9CCFEC3F9",
+        "step": 38,
+        "row": 1,
+        "instrument": "ukulele"
+      },
+      {
+        "id": "647EEED8-84CA-5F31-BDF8-4D7FDEFF5A18",
+        "step": 38,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "157ACFDD-A13E-50F6-8474-78D37B958F15",
+        "step": 39,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "D461EF41-131D-5F85-9A37-B09E44DED15E",
+        "step": 40,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "DBE96F1A-40EF-58CB-A365-2E1C9E16F608",
+        "step": 40,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "12E0715E-E4B7-541B-9212-C7FDEBC07C0A",
+        "step": 42,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9989FF24-352C-5F9B-AAA7-F59EA5557373",
+        "step": 42,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "4B3C9DDF-36D7-5534-916F-68E2A98D1315",
+        "step": 43,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1E2A62A5-F346-5280-BFE7-5542F8414E56",
+        "step": 44,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "049AEB2A-7EA2-5808-A122-DA2BDEE67E9A",
+        "step": 45,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "778A49D4-14E1-5BE6-8062-E635C4BB9F39",
+        "step": 46,
+        "row": 1,
+        "instrument": "ukulele"
+      },
+      {
+        "id": "33C3B7B8-03FC-5851-A655-D13927FDDBA6",
+        "step": 46,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "85D355AF-B882-5E80-A673-50F984DDBCAA",
+        "step": 47,
+        "row": 4,
+        "instrument": "puppy"
+      },
+      {
+        "id": "2D2A84D1-3B36-5C4C-B3F9-976563AAE494",
+        "step": 48,
+        "row": 4,
+        "instrument": "cow",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "2A07FD2F-944A-5C38-8D38-F444C2BFA31B",
+        "step": 51,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "2B1FB33E-7C75-58D9-B72D-BCF3B038BD4D",
+        "step": 52,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "7CE65F53-8019-5650-8395-8C07EC89337B",
+        "step": 54,
+        "row": 1,
+        "instrument": "ukulele"
+      },
+      {
+        "id": "5B12C046-8528-5B24-B8EB-6DFE533BA95A",
+        "step": 54,
+        "row": 4,
+        "instrument": "kitten"
+      },
+      {
+        "id": "E2E06288-7DFC-530D-922F-566DEF557C91",
+        "step": 56,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0AA825C2-5E12-508D-AA9F-6D4E7D44BB99",
+        "step": 58,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "4F841D44-C2E0-589F-A272-8B0385FBC590",
+        "step": 60,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "046BCC4E-37D6-5715-AA65-41BFABAE2C89",
+        "step": 61,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0CE4B7CF-F625-5A14-B49A-E94480150AD7",
+        "step": 62,
+        "row": 1,
+        "instrument": "ukulele"
+      },
+      {
+        "id": "E30439FF-9B90-573C-BDA5-6AFCDFC15D7A",
+        "step": 63,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "400F881F-0A72-570A-BDDF-233A13C556CB",
+        "step": 64,
+        "row": 3,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "17F9586A-A63A-53B8-AE49-84A6F7E9F46F",
+        "step": 64,
+        "row": 5,
+        "instrument": "chicken"
+      },
+      {
+        "id": "F5A876C8-3CDF-5029-A05C-93D208164BCD",
+        "step": 65,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "D09B43DF-C25A-5957-BF09-D19D1940B95F",
+        "step": 65,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "58A4CA9F-32D6-5FE3-AE04-BDD5F2045C52",
+        "step": 66,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "DD022B49-9661-552F-8AB7-03135B4E30E6",
+        "step": 67,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8049CBF9-C1B2-546F-A6C1-AE843EE41372",
+        "step": 68,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "949ADC20-219B-5821-9458-B93EF51681B3",
+        "step": 69,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "38BFCF63-6B14-506F-80D4-0FCE82FB1A63",
+        "step": 69,
+        "row": 4,
+        "instrument": "puppy"
+      },
+      {
+        "id": "674C13D0-5D5D-506A-9ED4-48F619371BA1",
+        "step": 70,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "07E9888F-7EE2-5CCF-8902-688A4039AB09",
+        "step": 71,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "58E19A8C-72D3-5EAD-8293-557B9BF77453",
+        "step": 72,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "760E4864-6D79-5E09-A95B-08E9492BC815",
+        "step": 72,
+        "row": 6,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "74038F6F-DB20-5081-BFBF-B453435D7587",
+        "step": 73,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "AF255E11-F2F6-5210-876C-EC1AA40C0E92",
+        "step": 74,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "52935ED1-6AD0-5CCF-B24E-02843E22594A",
+        "step": 74,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "B49452D4-59AE-5C1A-BA35-5BDAA3BA5703",
+        "step": 75,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "98ED4B86-4674-59B3-B0A6-39C86F1A2D52",
+        "step": 76,
+        "row": 2,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ED56D3BC-9AE2-5723-9B7B-847CC76D11D3",
+        "step": 77,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "054E69C8-05FD-5244-A050-0E43C6664C53",
+        "step": 77,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "89586607-04D6-5658-BD80-8C20125F529F",
+        "step": 78,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "682C0421-A4E5-565B-B1B9-D75AB229E1F9",
+        "step": 79,
+        "row": 4,
+        "instrument": "puppy"
+      },
+      {
+        "id": "4CD312C9-CDC9-532F-90ED-EDBECFE603F0",
+        "step": 80,
+        "row": 4,
+        "instrument": "cow"
+      },
+      {
+        "id": "FC96CFC5-54C2-5F92-A628-4DDB524E2B22",
+        "step": 80,
+        "row": 5,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "01A59A72-EF06-5D06-9F53-06018D196584",
+        "step": 81,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "5921E75D-2F41-5E4E-A330-B9A300A9171F",
+        "step": 82,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "7C7789EA-45F2-516C-B00C-B97D908B5058",
+        "step": 83,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "A1CEFC6C-342A-5DDD-9986-934778476D4D",
+        "step": 84,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8402C180-1B66-5792-A169-C8156EBD21B3",
+        "step": 84,
+        "row": 8,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "89E6FED9-9787-5C13-8763-A93919BE3AD9",
+        "step": 85,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "6E7D0BC4-F9B1-5219-9732-65F133081EAB",
+        "step": 86,
+        "row": 4,
+        "instrument": "kitten"
+      },
+      {
+        "id": "9B166882-6423-5E98-A4E5-A4264B09462A",
+        "step": 86,
+        "row": 8,
+        "instrument": "snare"
+      },
+      {
+        "id": "918D5A04-67C5-5426-B175-60DA68109DE3",
+        "step": 88,
+        "row": 4,
+        "instrument": "frog",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "FFC9ED02-CC3F-5FC2-9624-75C54E5F8AAF",
+        "step": 88,
+        "row": 7,
+        "instrument": "bass-guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "A079C90D-61AD-56C9-9997-65095BD17B9F",
+        "step": 90,
+        "row": 4,
+        "instrument": "pig",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "518018BF-5555-5AF6-AE7A-B570246156B4",
+        "step": 92,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "EE95991B-74F0-520B-B80C-BA0E4977223E",
+        "step": 93,
+        "row": 5,
+        "instrument": "chicken",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "6581A10B-02F3-5F0C-B02B-718A3683EEE8",
+        "step": 95,
+        "row": 2,
+        "instrument": "chicken"
+      }
+    ],
+    "sheetSteps": 96
+  }
+}

@@ -70,6 +70,7 @@ jobs:
           set -o pipefail
           xcodebuild -project ios/Plinka.xcodeproj -scheme Plinka -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/PlinkaRelease" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/pluki-release.log" 2>&1 || { tail -100 "$RUNNER_TEMP/pluki-release.log"; exit 1; }
           release_app="$RUNNER_TEMP/PlinkaRelease/Build/Products/Release-iphonesimulator/Plinka.app"
+          diff -rq ios/Plinka/Showcase "$release_app/Showcase"
           python3 ios/scripts/verify-orientations.py "$release_app/Info.plist"
           python3 ios/scripts/verify-sound-resources.py "$release_app"
           python3 ios/scripts/verify-privacy.py "$release_app"

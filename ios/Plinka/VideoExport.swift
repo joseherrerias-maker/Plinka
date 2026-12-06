@@ -560,10 +560,32 @@ enum VideoExportSmokeCheck {
         }
     }
 
+    private static func verifyShowcase(in documents: URL) throws {
+        let covers: [Instrument] = [.violin, .electricGuitar, .synth, .chicken, .robot, .piano, .electricPiano]
+        let library = SampleSong.all
+        guard library.count == 14 else { throw SongVideoError.failed }
+        let folder = documents.appendingPathComponent("Showcase")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let suite = "ShowcaseCheck-" + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = SongStore(defaults: defaults)
+        let audio = PlinkaAudio()
+        for (sample, cover) in zip(library.suffix(covers.count), covers) {
+            guard sample.coverInstrument == cover, store.openSample(sample),
+                  store.song == sample.song, !store.hasUnsavedChanges,
+                  try PlukiSongFile.decode(PlukiSongFile.encode(store.song)) == sample.song else {
+                throw SongVideoError.failed
+            }
+            _ = try audio.writeExportAudio(store.song, to: folder.appendingPathComponent(sample.id + ".caf"))
+        }
+    }
+
     static func runIfRequested() async {
         guard ProcessInfo.processInfo.arguments.contains("--check-video-export") else { return }
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         do {
+            try verifyShowcase(in: documents)
             if ProcessInfo.processInfo.arguments.contains("--orchestra-media") {
                 try await exportOrchestra(in: documents)
             }
