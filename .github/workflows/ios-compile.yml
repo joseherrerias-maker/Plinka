@@ -91,7 +91,7 @@ jobs:
           PLUKI_ORCHESTRA_CHECK: ${{ contains(github.event.head_commit.message, '[orchestra]') && '1' || '0' }}
           PLUKI_INDICATOR_CHECK: ${{ contains(github.event.head_commit.message, '[indicator-check]') && '1' || '0' }}
           PLUKI_DISCOVERY_CHECK: ${{ contains(github.event.head_commit.message, '[discovery]') && '1' || '0' }}
-          PLUKI_EXTENDED_CHECK: ${{ contains(github.event.head_commit.message, '[tray-check]') && '1' || '0' }}
+          PLUKI_EXTENDED_CHECK: ${{ (contains(github.event.head_commit.message, '[tray-check]') || contains(github.event.head_commit.message, '[long-check]')) && '1' || '0' }}
         run: bash ios/scripts/check-video-export.sh "$RUNNER_TEMP/PlinkaDerivedData/Build/Products/Debug-iphonesimulator/Plinka.app"
       - name: Keep export check videos and frames
         if: always() && contains(github.event.head_commit.message, '[video-check]')

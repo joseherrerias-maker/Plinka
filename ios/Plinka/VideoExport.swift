@@ -424,7 +424,7 @@ private struct VideoArtwork {
                 let x = firstX + CGFloat(note.step) * cell - offset
                 guard x > left - cell, x < right + cell, let image = stickers[note.instrument] else { continue }
                 let age = step - Double(note.step)
-                let pulse: CGFloat = age >= 0 && age < 1 ? 1 + 0.12 * CGFloat(sin(age * .pi)) : 1
+                let pulse: CGFloat = !reducedMotion && age >= 0 && age < 1 ? 1 + 0.12 * CGFloat(sin(age * .pi)) : 1
                 let length = min(cell * 0.80, rowHeight * 1.60) * pulse
                 let rect = CGRect(x: x - length / 2, y: top + CGFloat(note.row) * rowHeight - length / 2, width: length, height: length)
                 if age >= 0 && age < 1 {
@@ -714,11 +714,18 @@ enum VideoExportSmokeCheck {
                 try "PASS: 1,000 notes / 500 beats, \(seconds)s, native PCM \(reference)s, audio/video tracks and start/middle/end frames."
                     .write(to: documents.appendingPathComponent("long-export.txt"), atomically: true, encoding: .utf8)
             }
-            // Cancel after the first frame and ensure the renderer never returns a partial movie.
-            let cancelled = Task { try await SongVideoRenderer.export(song: song, size: VideoShape.vertical.size) { _ in } }
-            cancelled.cancel()
+            // Cancel only after the real writer has appended a frame.
+            let temp = FileManager.default.temporaryDirectory
+            let before = try Set(FileManager.default.contentsOfDirectory(atPath: temp.path))
+            let cancelled = Task {
+                try await SongVideoRenderer.export(song: song, size: VideoShape.vertical.size) { progress in
+                    if progress > 0 { withUnsafeCurrentTask { $0?.cancel() } }
+                }
+            }
             do { _ = try await cancelled.value; throw SongVideoError.failed }
             catch is CancellationError { }
+            let after = try Set(FileManager.default.contentsOfDirectory(atPath: temp.path))
+            guard !after.subtracting(before).contains(where: { $0.hasPrefix("Pluki-video-") }) else { throw SongVideoError.failed }
             try "PASS: portrait and landscape movies, audio/video tracks, duration, late note, cancellation".write(to: documents.appendingPathComponent("video-check.txt"), atomically: true, encoding: .utf8)
         } catch {
             try? "FAIL: \(error)".write(to: documents.appendingPathComponent("video-check.txt"), atomically: true, encoding: .utf8)
