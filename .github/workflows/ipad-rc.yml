@@ -1,0 +1,36 @@
+name: Release iPad audio verification
+on:
+  push:
+    branches: [qa/phase5-ipad]
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rehearse the first editor session on a clean iPad
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          id=$(xcrun simctl create 'Pluki standalone iPad' 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-8GB')
+          xcrun simctl boot "$id"
+          xcodebuild -quiet -project ios/Plinka.xcodeproj -scheme Plinka -configuration Debug -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/App" CODE_SIGNING_ALLOWED=NO build
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$RUNNER_TEMP/App/Build/Products/Debug-iphonesimulator/Plinka.app"
+          xcrun simctl launch "$id" com.joseherrerias.plinka
+          sleep 12
+          xcrun simctl io "$id" screenshot evidence/iPad-cold-launch.png
+          xcrun simctl terminate "$id" com.joseherrerias.plinka
+          brew install xcodegen
+          xcodegen generate --spec ios/VisualDriver/project.yml
+          rc=0
+          xcodebuild test -project ios/VisualDriver/VisualDriver.xcodeproj -scheme VisualDriver -destination "id=$id" -parallel-testing-enabled NO -only-testing:VisualDriver/InstrumentTrayTests/testFiveExpandableTiles -only-testing:VisualDriver/InstrumentTrayTests/testMakeYourSound -only-testing:VisualDriver/InstrumentTrayTests/testOrchestra -resultBundlePath "$RUNNER_TEMP/ipad.xcresult" CODE_SIGNING_ALLOWED=NO >evidence/ipad.log 2>&1 || rc=$?
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/ipad.xcresult" --output-path evidence/screens
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/ipad.xcresult" > evidence/results.json
+          grep -E 'Test Case|error:|Executed' evidence/ipad.log | tail -30
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iPad-focused
+          path: evidence
