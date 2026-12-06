@@ -1,3 +1,7 @@
+import CoreGraphics
+import Foundation
+
+#if canImport(UIKit)
 import SwiftUI
 import UIKit
 
@@ -49,6 +53,8 @@ struct StudioBackdrop: View {
         }.ignoresSafeArea().accessibilityHidden(true)
     }
 }
+
+#endif
 
 /// Paths follow the flat character in IMG_0528(1).jpeg, in its own local coordinates.
 /// The audio renderer and the live view use the same joints, silhouette and beat pose.
@@ -127,6 +133,7 @@ enum PlukiCharacter {
     }
 }
 
+#if canImport(UIKit)
 struct PlukiMascot: View {
     var dancing = false
     var beat: () -> Double? = { nil }
@@ -216,3 +223,4 @@ struct StudioSection<Content: View>: View {
         }
     }
 }
+#endif

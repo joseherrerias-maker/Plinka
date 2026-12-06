@@ -1,0 +1,17 @@
+name: Render approved Soft Mint master
+on:
+  push:
+    branches: [qa/soft-mint-master]
+jobs:
+  render:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcrun swiftc -parse-as-library ios/Plinka/StudioStyle.swift ios/icon-source/RenderSoftMint.swift -o "$RUNNER_TEMP/render"
+          "$RUNNER_TEMP/render" AppIcon-1024.png
+          sips -g pixelWidth -g pixelHeight -g hasAlpha AppIcon-1024.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Soft-Mint-Master
+          path: AppIcon-1024.png
