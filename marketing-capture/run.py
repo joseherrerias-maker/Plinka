@@ -26,85 +26,36 @@ uid=run('xcrun','simctl','create','Pluki Marketing Capture',dt,ok[0]['identifier
 run('xcrun','simctl','boot',uid);run('xcrun','simctl','bootstatus',uid,'-b')
 run('xcrun','simctl','status_bar',uid,'override','--time','9:41','--batteryState','charged','--batteryLevel','100')
 run('xcrun','simctl','install',uid,str(binary))
-# Manipulate the actual hinge on the disposable simulated device. The program under test is unchanged.
-ctl=str(Path(os.environ['RUNNER_TEMP'])/'duoctl/bin/duoctl');os.environ['DUOCTL_UDID']=uid
-log=(out/'panel.log').open('w',buffering=1)
-def tool(*args,timeout=22):
- try:
-  proc=subprocess.run([str(a) for a in args],capture_output=True,text=True,timeout=timeout)
-  if proc.returncode:log.write(str(args[:4])+' '+proc.stderr[-700:]+'\n')
-  return proc.stdout.strip()
- except (OSError,subprocess.TimeoutExpired) as exc:log.write(str(exc)+'\n');return ''
-panel='inner' if key.endswith('inner') else 'outer'
-tool(ctl,'open' if panel=='inner' else 'close',timeout=70)
-tool(ctl,'rotate','portrait')
-time.sleep(2)
-(out/'state.json').write_text(tool(ctl,'state'))
-info=json.loads(run('xcrun','devicectl','device','info','displays','--device',uid,'--quiet','--json-output','-'))['result']
-(out/'displays.json').write_text(json.dumps(info,indent=2))
-display=next((d for d in info['displays'] if d.get('primary',False)==(panel=='outer') and d.get('active',True) and d.get('backlightState')!='off'),None)
-if display is None:raise ValueError('Requested panel not lit; camera withheld')
-folder=out/panel;folder.mkdir(exist_ok=True)
-def launch(*args):
- tool('xcrun','simctl','launch','--terminate-running-process',uid,pl['CFBundleIdentifier'],*args)
- time.sleep(3.3)
-def snap(n):
- tool('xcrun','simctl','io',uid,'screenshot','--display='+str(display['displayId']),folder/(n+'.png'))
-def tree():
- outp=tool(ctl,'elements')
- try:return json.loads(outp)
- except:return []
-bounds=display['bounds'][1];scale=display.get('pointScale',3);w,h=[s/scale for s in bounds]
-def element(label,field='label',prefix=False):
- for e in tree():
-  t=e.get(field) or ''
-  if (prefix and t.startswith(label) or t==label):
-   f=e['frame'];x=f['x']+f['width']*.45;y=f['y']+f['height']*.5
-   if 0<x<w and 0<y<h:return x,y
-def act(label,field='label',prefix=False,hold=False):
- p=element(label,field,prefix)
- if not p:return False
- tool(ctl,'long-press' if hold else 'tap',*map(lambda x:str(round(x,2)),p));time.sleep(.6);return True
-launch();snap('08')
-launch('--thumbnail-check');snap('07')
-launch('--editor-check');snap('03')
-for _ in range(6):
- if act('expand-guitar','identifier'):
-  time.sleep(.7)
-  if element('variant-violin','identifier'):snap('02')
-  break
- tool(ctl,'swipe',str(round(w*.76)),str(round(h*.88)),str(round(w*.31)),str(round(h*.88)))
-launch('--note-sound-check')
-if act('staff-note-0-4','identifier',hold=True):
- act('Big pitch change, Low');act('Sound length, Long')
- if element('Make your sound') or element('Sound length, Long'):snap('04')
-launch();doc=Path(run('xcrun','simctl','get_app_container',uid,pl['CFBundleIdentifier'],'data'))/'Documents'
-def song(name):
- for _ in range(11):
-  if act(name,prefix=True):return True
-  tool(ctl,'swipe',str(round(w*.54)),str(round(h*.76)),str(round(w*.54)),str(round(h*.35)));time.sleep(.4)
- return False
-if act('Sample Songs'):
- snap('06')
- if song('Sidewalk Stereo') and act('Play'):
-  time.sleep(.55);snap('01');time.sleep(1.2);snap('01b')
-launch()
-if act('Sample Songs') and song('Chicken Groove'):
- if act('Animals'):snap('05')
- if act('Fun'):snap('05b')
-# Fallbacks use actual app-owned fixture launch paths when UI accessibility is unavailable.
-if not (folder/'05.png').exists():
- launch('--orchestra-check');snap('05')
-if not (folder/'06.png').exists():
- launch('--visual-tour');req=doc/'visual-ready.txt';ack=doc/'visual-ack.txt';done=set();end=time.time()+65
- while time.time()<end:
-  if req.exists():
-   nm=req.read_text()
-   if nm not in done:
-    done.add(nm)
-    if nm=='portrait-06-samples':snap('06')
-    ack.write_text(nm)
-    if nm=='portrait-06-samples':break
-  time.sleep(.15)
+import signal
+doc=Path(run('xcrun','simctl','get_app_container',uid,pl['CFBundleIdentifier'],'data'))/'Documents'
+log=(out/'automation.log').open('w')
+job=subprocess.Popen(['xcodebuild','test','-project','marketing-capture/Campaign.xcodeproj','-scheme','Campaign','-destination','id='+uid,'-parallel-testing-enabled','NO','-derivedDataPath',os.environ['RUNNER_TEMP']+'/HarnessDerived','CODE_SIGNING_ALLOWED=NO'],stdout=log,stderr=subprocess.STDOUT)
+device=Path.home()/'Library/Developer/CoreSimulator/Devices'/uid/'data/Containers/Data/Application'
+rec=None;deadline=time.time()+660
+def finish():
+ global rec
+ if rec:
+  rec.send_signal(signal.SIGINT)
+  try:rec.wait(timeout=12)
+  except subprocess.TimeoutExpired:rec.kill()
+  rec=None
+while job.poll() is None and time.time()<deadline:
+ for req in device.glob('*/Documents/PlukiFilm/waiting.txt'):
+  msg=req.read_text().strip()
+  if msg.startswith('start-'):
+   finish()
+   rec=subprocess.Popen(['xcrun','simctl','io',uid,'recordVideo','--codec=h264',str(out/(msg[6:]+'.mp4'))],stdout=log,stderr=log)
+   time.sleep(1.5)
+  elif msg=='stop':finish()
+  req.unlink(missing_ok=True)
+ time.sleep(.10)
+finish()
+if job.poll() is None:job.terminate()
 log.close()
-print(sorted(p.name for p in folder.glob('*.png')))
+for name,args in [('home',[]),('saved',['--thumbnail-check'])]:
+ if (out/(name+'.mp4')).exists() and (out/(name+'.mp4')).stat().st_size>8192:continue
+ run('xcrun','simctl','launch','--terminate-running-process',uid,pl['CFBundleIdentifier'],*args);time.sleep(4)
+ dest=out/(name+'.mp4');dest.unlink(missing_ok=True)
+ rec=subprocess.Popen(['xcrun','simctl','io',uid,'recordVideo','--codec=h264',str(dest)])
+ time.sleep(8);finish()
+print(sorted(p.name for p in out.iterdir()))

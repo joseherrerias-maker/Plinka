@@ -1,21 +1,18 @@
 import XCTest
 final class Campaign: XCTestCase {
     private let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
-    @MainActor private func shot(_ name: String) throws {
-        Thread.sleep(forTimeInterval: 0.38)
-        let out = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("PlukiCapture")
-        try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-        let attachment=XCTAttachment(screenshot:XCUIScreen.main.screenshot());attachment.name="Pluki-"+name;attachment.lifetime = .keepAlways;add(attachment)
-        try XCUIScreen.main.screenshot().pngRepresentation.write(to: out.appendingPathComponent(name+".png"), options: .atomic)
-        let request = out.appendingPathComponent("waiting.txt")
-        try name.write(to: request, atomically: true, encoding: .utf8)
-        for _ in 0..<40 {
-            if !FileManager.default.fileExists(atPath: request.path) {break}
-            Thread.sleep(forTimeInterval: 0.16)
+    @MainActor private func marker(_ name: String) {
+        let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("PlukiFilm")
+        try! FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try! name.write(to: folder.appendingPathComponent("waiting.txt"), atomically:true, encoding:.utf8)
+        for _ in 0..<100 {
+            if !FileManager.default.fileExists(atPath:folder.appendingPathComponent("waiting.txt").path) {return}
+            Thread.sleep(forTimeInterval:0.1)
         }
     }
+    @MainActor private func settle(_ t: Double) {Thread.sleep(forTimeInterval:t)}
     @MainActor private func boot(_ args: [String] = []) {
-        if app.state == .runningForeground { XCUIDevice.shared.press(.home) }
+        app.terminate()
         app.launchArguments = args
         app.launch()
         Thread.sleep(forTimeInterval: 2.5)
@@ -28,72 +25,58 @@ final class Campaign: XCTestCase {
         }
         return false
     }
-    @MainActor func testAPlayback() throws {
-        continueAfterFailure = false
-        let tablet = UIDevice.current.userInterfaceIdiom == .pad
-        XCUIDevice.shared.orientation = tablet ? .landscapeRight : .portrait
-        boot()
-        XCTAssertTrue(app.buttons["Make Music"].waitForExistence(timeout:15))
-        try shot("08")
-        app.buttons["Sample Songs"].tap()
-        XCTAssertTrue(app.buttons["Preview Frère Jacques"].waitForExistence(timeout:10))
-        try shot("06")
-        if song("Sidewalk Stereo") {
-            let play = app.buttons["Play"]
-            if play.waitForExistence(timeout:8) {
-                play.tap()
-                try shot("01")
-                Thread.sleep(forTimeInterval:0.4)
-                try shot("01b")
-                if app.buttons["Stop"].isHittable { app.buttons["Stop"].tap() }
+    @MainActor private func landscape() {
+        XCUIDevice.shared.orientation = .landscapeRight
+        Thread.sleep(forTimeInterval:1.1)
+    }
+    @MainActor func testAGuitar() throws {
+        landscape();boot(["--editor-check"])
+        let more=app.buttons["expand-guitar"];let tr=app.scrollViews["sound-tray"]
+        for _ in 0..<8 {
+            if more.exists && more.isHittable && tr.frame.contains(more.frame) {break}
+            tr.coordinate(withNormalizedOffset:CGVector(dx:0.73,dy:0.5)).press(forDuration:0.1,thenDragTo:tr.coordinate(withNormalizedOffset:CGVector(dx:0.42,dy:0.5)))
+        }
+        marker("start-guitar")
+        if more.isHittable {more.tap()}
+        settle(2.0)
+        if app.buttons["variant-violin"].isHittable {app.buttons["variant-violin"].tap()}
+        settle(2.0);marker("stop")
+    }
+    @MainActor func testBCompose() throws {
+        landscape();boot(["--orchestra-check"])
+        marker("start-compose")
+        let animals=app.buttons["Animals"]
+        if animals.waitForExistence(timeout:6) {animals.tap()}
+        if app.buttons["tile-frog"].isHittable {app.buttons["tile-frog"].tap()}
+        let first=app.descendants(matching:.any)["staff-note-0-4"].firstMatch
+        if first.exists {
+            let size=app.frame.size;let center=first.frame.midX,cy=first.frame.midY
+            for (dx,dy) in [(0.14,0.04),(0.25,-0.05)] {
+                app.coordinate(withNormalizedOffset:CGVector(dx:min(0.84,center/size.width+dx),dy:min(0.74,cy/size.height+dy))).tap();settle(0.7)
             }
         }
-    }
-    @MainActor func testBEditor() throws {
-        boot(["--editor-check"])
-        XCTAssertTrue(app.buttons["tile-piano"].waitForExistence(timeout:12))
-        app.buttons["tile-piano"].tap()
-        
-        try shot("03")
-        let tray = app.scrollViews["sound-tray"]
-        let more = app.buttons["expand-guitar"]
-        for _ in 0..<10 {
-            if more.exists && more.isHittable && tray.frame.contains(more.frame) {break}
-            let start=tray.coordinate(withNormalizedOffset:CGVector(dx:0.73,dy:0.5))
-            start.press(forDuration:0.10, thenDragTo:tray.coordinate(withNormalizedOffset:CGVector(dx:0.42,dy:0.5)))
-        }
-        if more.isHittable {
-            more.tap()
-            if app.buttons["variant-violin"].waitForExistence(timeout:4) { try shot("02") }
-        }
+        if app.buttons["Fun"].isHittable {app.buttons["Fun"].tap()}
+        settle(2);marker("stop")
     }
     @MainActor func testCExpression() throws {
-        boot(["--note-sound-check"])
+        landscape();boot(["--note-sound-check"])
         let note=app.descendants(matching:.any)["staff-note-0-4"].firstMatch
-        if note.waitForExistence(timeout:10) {
-            note.press(forDuration:0.75)
-            for name in ["Big pitch change, Low","Small pitch change, Higher","Sound length, Long"] {
-                let b=app.buttons[name];if b.isHittable {b.tap()}
+        if note.waitForExistence(timeout:7) {
+            marker("start-expression")
+            for _ in 0..<3 {
+                if app.buttons["Sound length, Long"].isHittable {break}
+                note.press(forDuration:0.88);settle(0.55)
             }
-            if app.staticTexts["Make your sound"].exists {try shot("04")}
+            for name in ["Big pitch change, Low","Sound length, Long"] {
+                if app.buttons[name].isHittable {app.buttons[name].tap();settle(0.6)}
+            }
+            settle(2);marker("stop")
         }
     }
-    @MainActor func testDAnimals() throws {
-        boot()
-        app.buttons["Sample Songs"].tap()
-        if song("Chicken Groove") {
-            let animals=app.buttons["Animals"]
-            if animals.waitForExistence(timeout:8) {
-                animals.tap()
-                try shot("05")
-                app.buttons["Fun"].tap()
-                try shot("05b")
-            }
-        }
-    }
-    @MainActor func testESaved() throws {
+    @MainActor func testDLibraries() {
+        landscape();boot()
+        marker("start-home");settle(7);marker("stop")
         boot(["--thumbnail-check"])
-        let saved=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Preview ' AND label CONTAINS 'Moonlit Strings'")).firstMatch
-        if saved.waitForExistence(timeout:12) {try shot("07")}
+        marker("start-saved");settle(6);marker("stop")
     }
 }

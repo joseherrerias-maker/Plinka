@@ -13,8 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {key: Duo-outer, model: iPhone Duo, runner: xcode-27}
-          - {key: Duo-inner, model: iPhone Duo, runner: xcode-27}
+          - {key: footage-iPad, model: iPad Pro 13-inch (M4), runner: macos-26}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
@@ -25,12 +24,11 @@ jobs:
           run-id: 47704943161
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/App48
-      - name: Prepare external simulator controls
+      - name: Install external capture driver tools
         run: |
           ditto -x -k "$RUNNER_TEMP/App48/Plinka.zip" "$RUNNER_TEMP/App48"
-          git clone --quiet https://github.com/skarol/duoctl "$RUNNER_TEMP/duoctl"
-          git -C "$RUNNER_TEMP/duoctl" checkout --quiet c6ff3e961a9858fb061907448e702d7d1617dc4a
-          brew install cameroncooke/axe/axe || true
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate --spec marketing-capture/project.yml
       - name: Capture native screens from the existing simulator binary
         env:
           DEVICE_KEY: ${{ matrix.key }}
@@ -39,6 +37,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: panel-${{ matrix.key }}
+          name: extra-${{ matrix.key }}
           path: evidence
           retention-days: 7
