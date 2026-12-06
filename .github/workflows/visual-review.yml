@@ -13,6 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {key: iPad-guitar, model: iPad Pro 13-inch (M4), runner: macos-26}
           - {key: Duo-inner, model: iPhone Duo, runner: xcode-27}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
@@ -27,16 +28,30 @@ jobs:
       - name: Prepare external simulator controls
         run: |
           ditto -x -k "$RUNNER_TEMP/App48/Plinka.zip" "$RUNNER_TEMP/App48"
-          git clone --quiet --depth 1 https://github.com/appium/WebDriverAgent "$RUNNER_TEMP/WDA"
-          git -C "$RUNNER_TEMP/WDA" checkout --quiet 30aac069ecf7891fe1673482d3e962b181e714b5
+          if [[ "${{ matrix.key }}" == "iPad-guitar" ]]; then
+            command -v xcodegen || brew install xcodegen
+            xcodegen generate --spec marketing-capture/project.yml
+            exit 0
+          fi
+          git clone --quiet https://github.com/skarol/duoctl "$RUNNER_TEMP/duoctl"
+          git -C "$RUNNER_TEMP/duoctl" checkout --quiet c6ff3e961a9858fb061907448e702d7d1617dc4a
+          git clone --quiet https://github.com/hipporasy/devicehub-ax "$RUNNER_TEMP/devicehub-ax"
+          git -C "$RUNNER_TEMP/devicehub-ax" checkout --quiet b3a26b7aee7026c7fc3d714ddc8e305a8903efbb
+          swift build --package-path "$RUNNER_TEMP/devicehub-ax" -c release
+          brew install cameroncooke/axe/axe || true
       - name: Capture native screens from the existing simulator binary
         env:
           DEVICE_KEY: ${{ matrix.key }}
           MODEL: ${{ matrix.model }}
-        run: python3 marketing-capture/run.py
+        run: |
+          if [[ "$DEVICE_KEY" == "iPad-guitar" ]]; then
+            python3 marketing-capture/tablet.py
+          else
+            python3 marketing-capture/run.py
+          fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stable-${{ matrix.key }}
+          name: combined-${{ matrix.key }}
           path: evidence
           retention-days: 7
