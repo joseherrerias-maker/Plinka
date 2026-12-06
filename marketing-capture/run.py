@@ -17,6 +17,7 @@ for x in sorted(glob.glob('/Applications/Xcode*.app'),key=xc_version,reverse=Tru
   dt=next((t['identifier'] for t in types if t['name']==model),None)
   rt=json.loads(run('xcrun','simctl','list','runtimes','-j'))['runtimes']
   ok=sorted((r for r in rt if r['isAvailable'] and r['name'].startswith('iOS') and any(d['identifier']==dt for d in r.get('supportedDeviceTypes',[]))),key=lambda r:tuple(map(int,r['version'].split('.'))),reverse=True)
+  ok=[r for r in ok if r['version'].startswith('27.1')]
   if dt and ok:break
  except (OSError,subprocess.CalledProcessError):continue
 else:
@@ -26,89 +27,79 @@ uid=run('xcrun','simctl','create','Pluki Marketing Capture',dt,ok[0]['identifier
 run('xcrun','simctl','boot',uid);run('xcrun','simctl','bootstatus',uid,'-b')
 run('xcrun','simctl','status_bar',uid,'override','--time','9:41','--batteryState','charged','--batteryLevel','100')
 run('xcrun','simctl','install',uid,str(binary))
-# Manipulate the actual hinge on the disposable simulated device. The program under test is unchanged.
-ctl=str(Path(os.environ['RUNNER_TEMP'])/'duoctl/bin/duoctl');os.environ['DUOCTL_UDID']=uid
-log=(out/'panel.log').open('w',buffering=1)
-def tool(*args,timeout=22):
- try:
-  proc=subprocess.run([str(a) for a in args],capture_output=True,text=True,timeout=timeout)
-  if proc.returncode:log.write(str(args[:4])+' '+proc.stderr[-700:]+'\n')
-  return proc.stdout.strip()
- except (OSError,subprocess.TimeoutExpired) as exc:log.write(str(exc)+'\n');return ''
-panel='inner' if key.endswith('inner') else 'outer'
-ax=Path(os.environ['RUNNER_TEMP'])/'devicehub-ax/.build/release/ax'
-hub=Path(os.environ['DEVELOPER_DIR'])/'Applications/DeviceHub.app'
-tool('open','-a',str(hub) if hub.exists() else 'DeviceHub','--args','-CurrentDeviceUDID',uid);time.sleep(5)
-def axcmd(*args,timeout=20):return tool(ax,'--device',uid,*args,timeout=timeout)
-axcmd('select',uid,timeout=35);axcmd('pose','open',timeout=45)
-time.sleep(2)
-(out/'state.json').write_text(axcmd('state'))
-info=json.loads(run('xcrun','devicectl','device','info','displays','--device',uid,'--quiet','--json-output','-'))['result']
-(out/'displays.json').write_text(json.dumps(info,indent=2))
-display=next((d for d in info['displays'] if d.get('primary',False)==(panel=='outer') and d.get('active',True) and d.get('backlightState')!='off'),None)
-if display is None:raise ValueError('Requested panel not lit; camera withheld')
-folder=out/panel;folder.mkdir(exist_ok=True)
-def launch(*args):
- tool('xcrun','simctl','launch','--terminate-running-process',uid,pl['CFBundleIdentifier'],*args)
- time.sleep(4.0)
-def snap(n):
- tool('xcrun','simctl','io',uid,'screenshot','--display='+str(display['displayId']),folder/(n+'.png'),timeout=35)
-def tree():
- outp=tool(ctl,'elements')
- try:return json.loads(outp)
- except:return []
-bounds=display['bounds'][1];scale=display.get('pointScale',3);w,h=[s/scale for s in bounds]
-def element(label,field='label',prefix=False):
- for e in tree():
-  t=e.get(field) or ''
-  if (prefix and t.startswith(label) or t==label):
-   f=e['frame'];x=f['x']+f['width']*.45;y=f['y']+f['height']*.5
-   if 0<x<w and 0<y<h:return x,y
-def act(label,field='label',prefix=False,hold=False):
- p=element(label,field,prefix)
- if not p:return False
- tool(ctl,'long-press' if hold else 'tap',*map(lambda x:str(round(x,2)),p));time.sleep(.6);return True
-def accessible(q,field='label'):
- key=q
- if act(q,field):return True
- return bool(axcmd('tap',key))
-launch();snap('08')
-launch('--thumbnail-check');snap('07')
-launch('--editor-check');snap('03')
-axcmd('tap','Play',timeout=12);time.sleep(.9)
-if element('Stop') or element('Pause') or 'Pause' in axcmd('screen'):
- snap('01');time.sleep(.7);snap('01b')
-else:
- if accessible('Play'):time.sleep(1);snap('01');time.sleep(.6);snap('01b')
-launch('--note-sound-check')
-r=axcmd('action','staff-note-0-4','Make your sound',timeout=14)
-if not element('Sound length, Long'):act('staff-note-0-4','identifier',hold=True)
-if element('Sound length, Long') or 'Sound length' in axcmd('screen'):
- accessible('Big pitch change, Low');accessible('Sound length, Long');snap('04')
-launch('--editor-check')
-axcmd('scroll','right','--to','More Guitar sounds','--pages','4',timeout=20)
-for i in range(4):
- if accessible('More Guitar sounds') or act('expand-guitar','identifier'):
-  if element('variant-violin','identifier') or 'Violin' in axcmd('screen'):snap('02');break
- tool(ctl,'swipe',str(round(w*.73)),str(round(h*.85)),str(round(w*.30)),str(round(h*.85)),timeout=10)
-launch('--orchestra-check')
-accessible('Animals');snap('05')
-if accessible('Fun'):snap('05b')
-launch();doc=Path(run('xcrun','simctl','get_app_container',uid,pl['CFBundleIdentifier'],'data'))/'Documents'
-if accessible('Sample Songs'):snap('06')
-# Fallbacks use actual app-owned fixture launch paths when UI accessibility is unavailable.
-if not (folder/'05.png').exists():
- launch('--orchestra-check');snap('05')
-if not (folder/'06.png').exists():
- launch('--visual-tour');req=doc/'visual-ready.txt';ack=doc/'visual-ack.txt';done=set();end=time.time()+65
- while time.time()<end:
-  if req.exists():
-   nm=req.read_text()
-   if nm not in done:
-    done.add(nm)
-    if nm=='portrait-06-samples':snap('06')
-    ack.write_text(nm)
-    if nm=='portrait-06-samples':break
-  time.sleep(.15)
-log.close()
-print(sorted(p.name for p in folder.glob('*.png')))
+import urllib.request,urllib.error,base64
+from urllib.parse import quote
+wdalog=(out/'driver.log').open('w');log=(out/'actions.txt').open('w',buffering=1)
+subprocess.run(['open','-a','DeviceHub','--args','-CurrentDeviceUDID',uid]);time.sleep(4)
+wda=subprocess.Popen(['xcodebuild','test-without-building','-project',os.environ['RUNNER_TEMP']+'/WDA/WebDriverAgent.xcodeproj','-scheme','WebDriverAgentRunner','-destination','id='+uid,'-parallel-testing-enabled','NO','-derivedDataPath',os.environ['RUNNER_TEMP']+'/FoldDriver','CODE_SIGNING_ALLOWED=NO'],stdout=wdalog,stderr=subprocess.STDOUT)
+def http(path,data=None,timeout=14):
+ req=urllib.request.Request('http://127.0.0.1:8100'+path,data=json.dumps(data).encode() if data is not None else None,headers={'Content-Type':'application/json'})
+ try:return json.load(urllib.request.urlopen(req,timeout=timeout)).get('value')
+ except Exception as e:
+  log.write(path+' '+str(e)+'\n')
+  return None
+for j in range(150):
+ if wda.poll() is not None:raise RuntimeError('Driver exited; see driver.log')
+ if http('/status',timeout=2):break
+ time.sleep(2)
+try:
+ log.write('hinge response '+str(http('/wda/device/hingeAngle',{'angle':180},35))+'\n')
+ read=run('xcrun','devicectl','device','info','displays','--device',uid,'--quiet','--json-output','-')
+ for _ in range(15):
+  ds=json.loads(read)['result']['displays'];panel=next(d for d in ds if not d.get('primary',False))
+  if panel.get('backlightState')=='activeOn':break
+  time.sleep(1.2);read=run('xcrun','devicectl','device','info','displays','--device',uid,'--quiet','--json-output','-')
+ (out/'displays.json').write_text(read)
+ if panel.get('backlightState')!='activeOn':raise RuntimeError('Hinge command completed without an active inner panel')
+ session=http('/session',{'capabilities':{'alwaysMatch':{'bundleId':pl['CFBundleIdentifier'],'shouldWaitForQuiescence':False}}},50) or {}
+ sid=session.get('sessionId');assert sid,session
+ prefix='/session/'+sid
+ http(prefix+'/appium/settings',{'settings':{'currentDisplayId':int(panel['displayId']),'waitForIdleTimeout':0,'animationCoolOffTimeout':.1}})
+ dest=out/'inner';dest.mkdir()
+ def screenshot(n):
+  time.sleep(.7);subprocess.run(['xcrun','simctl','io',uid,'screenshot','--display='+str(panel['displayId']),str(dest/(n+'.png'))],timeout=12,check=True)
+ def el(q,style='accessibility id'):
+  obj=http(prefix+'/element',{'using':style,'value':q})
+  return next(iter(obj.values())) if isinstance(obj,dict) and obj else None
+ def act(q,style='accessibility id',hold=False):
+  e=el(q,style)
+  if not e:return False
+  ref={'element-6066-11e4-a52e-4f735466cecf':e}
+  actions=[{'type':'pointerMove','duration':0,'origin':ref,'x':0,'y':0},{'type':'pointerDown','button':0},{'type':'pause','duration':850 if hold else 80},{'type':'pointerUp','button':0}]
+  http(prefix+'/actions',{'actions':[{'type':'pointer','id':'finger','parameters':{'pointerType':'touch'},'actions':actions}]},18);time.sleep(.5);return True
+ def launch(*args):
+  bid=pl['CFBundleIdentifier'];http(prefix+'/wda/apps/terminate',{'bundleId':bid});http(prefix+'/wda/apps/launch',{'bundleId':bid,'arguments':list(args),'shouldWaitForQuiescence':False},24);time.sleep(2.8)
+ def swipe(axis):
+  w,h=panel['bounds'][1];scale=panel.get('pointScale',3);w/=scale;h/=scale
+  x0,y0,x1,y1=(.73,.84,.26,.84) if axis=='h' else (.52,.74,.52,.36)
+  http(prefix+'/wda/dragfromtoforduration',dict(fromX=w*x0,fromY=h*y0,toX=w*x1,toY=h*y1,duration=.28));time.sleep(.4)
+ def song(name):
+  for _ in range(8):
+   if act('type == "XCUIElementTypeButton" AND label BEGINSWITH "'+name+'" AND visible == 1','predicate string'):return True
+   swipe('v')
+  return False
+ def waitfor(label,seconds=10):
+  end=time.time()+seconds
+  while time.time()<end:
+   if el(label):return True
+   time.sleep(.35)
+  return False
+ launch('--editor-check')
+ if waitfor('Play') and act('Play'):
+  time.sleep(1.25);screenshot('01');time.sleep(.5);screenshot('01b')
+ launch('--note-sound-check')
+ if waitfor('staff-note-0-4') and act('staff-note-0-4',hold=True) and waitfor('Sound length, Long'):
+  act('Big pitch change, Low');act('Sound length, Long');screenshot('04')
+ launch('--editor-check')
+ for _ in range(6):
+  if act('expand-guitar') and waitfor('variant-violin',3):
+   screenshot('02');break
+  # Name the scroll view as the gesture origin so the touch is assigned to the real inner display.
+  tr=el('sound-tray')
+  if tr:
+   ref={'element-6066-11e4-a52e-4f735466cecf':tr}
+   ac=[{'type':'pointerMove','duration':0,'origin':ref,'x':85,'y':0},{'type':'pointerDown','button':0},{'type':'pointerMove','duration':350,'origin':ref,'x':-78,'y':0},{'type':'pointerUp','button':0}]
+   http(prefix+'/actions',{'actions':[{'type':'pointer','id':'finger','parameters':{'pointerType':'touch'},'actions':ac}]},15);time.sleep(.5)
+ finally_marker=True
+finally:
+ wda.terminate();wdalog.close();log.close()
