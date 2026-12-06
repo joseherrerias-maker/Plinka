@@ -1,4 +1,4 @@
-Build 45 is the Pluki 2.0 abstract app icon revision. Its owner-approved Build 44 baseline is e04471820aad7c86e1c441efa3fed0c163b8a2f3 on baseline/pluki-2-build-44.
+Build 46 is the Pluki 2.0 release candidate. It carries the abstract app icon from Build 45 (d11a87bc3836cd8917d09ff16bbc39eec52c9741). The owner-approved Build 44 baseline is e04471820aad7c86e1c441efa3fed0c163b8a2f3 on baseline/pluki-2-build-44.
 
 Pluki 2.0 Phase 5 uses Build 44. The approved Musical Showcase baseline is Build 43 at de3c6dc9bd67ac272b5a8812d26e11a67254b984, preserved on baseline/pluki-2-build-43. The distributed 1.1 source is preserved on baseline/pluki-1.1-build-33.
 
