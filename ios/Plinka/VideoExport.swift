@@ -686,11 +686,24 @@ enum VideoExportSmokeCheck {
                 longSong.notes = (0..<Song.maximumSteps).map { step in
                     MusicNote(step: step, row: step % 9, instrument: Instrument.musicalInstruments[step % Instrument.musicalInstruments.count])
                 }
-                let url = try await SongVideoRenderer.export(song: longSong, size: VideoShape.landscape.size) { _ in }
+                let audit = documents.appendingPathComponent("long-export.txt")
+                let pcm = documents.appendingPathComponent("long-reference.caf")
+                defer { try? FileManager.default.removeItem(at: pcm) }
+                let reference = try PlinkaAudio().writeExportAudio(longSong, to: pcm)
+                var stage = -1
+                let url = try await SongVideoRenderer.export(song: longSong, size: VideoShape.landscape.size) { progress in
+                    let percent = Int(progress * 10)
+                    if percent != stage {
+                        stage = percent
+                        try? "Rendering \(percent * 10)% of \(reference)s".write(to: audit, atomically: true, encoding: .utf8)
+                    }
+                }
                 defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
                 let asset = AVURLAsset(url: url)
                 let seconds = try await asset.load(.duration).seconds
-                guard seconds > 187, seconds < 192 else { throw SongVideoError.failed }
+                try "Movie \(seconds)s, PCM \(reference)s".write(to: audit, atomically: true, encoding: .utf8)
+                let lastOnset = Double(Song.maximumSteps - 1) * 30 / longSong.tempo
+                guard reference > lastOnset, abs(seconds - reference) < 0.1 else { throw SongVideoError.failed }
                 let generator = AVAssetImageGenerator(asset: asset)
                 generator.requestedTimeToleranceBefore = .zero
                 generator.requestedTimeToleranceAfter = .zero
@@ -698,7 +711,7 @@ enum VideoExportSmokeCheck {
                     let (frame, _) = try await generator.image(at: CMTime(seconds: t, preferredTimescale: 30))
                     try UIImage(cgImage: frame).pngData()?.write(to: documents.appendingPathComponent("long-\(index).png"))
                 }
-                try "PASS: 1,000 notes / 500 beats, \(seconds)s, audio/video tracks and start/middle/end frames."
+                try "PASS: 1,000 notes / 500 beats, \(seconds)s, native PCM \(reference)s, audio/video tracks and start/middle/end frames."
                     .write(to: documents.appendingPathComponent("long-export.txt"), atomically: true, encoding: .utf8)
             }
             // Cancel after the first frame and ensure the renderer never returns a partial movie.

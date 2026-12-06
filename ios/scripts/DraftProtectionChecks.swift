@@ -79,8 +79,12 @@ struct DraftProtectionChecks {
         let broken = UserDefaults(suiteName: brokenSuite)!
         defer { broken.removePersistentDomain(forName: brokenSuite) }
         broken.set(Data("not JSON".utf8), forKey: "pluki-saved-songs-v1")
-        broken.set(try JSONEncoder().encode(first), forKey: "plinka-native-song-v1")
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        let originalDraft = try encoder.encode(first)
+        broken.set(originalDraft, forKey: "plinka-native-song-v1")
         let damaged = SongStore(defaults: broken)
+        precondition(broken.data(forKey: "plinka-native-song-v1") == originalDraft)
         let initialSession = damaged.sessionID
         precondition(!damaged.newSong())
         precondition(!damaged.openSample(SampleSong.all[0]))

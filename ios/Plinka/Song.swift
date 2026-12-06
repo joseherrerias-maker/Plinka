@@ -773,7 +773,7 @@ final class SongStore: ObservableObject {
                 guard let data = raw as? Data else { throw CocoaError(.fileReadCorruptFile) }
                 let draft = try JSONDecoder().decode(Song.self, from: data)
                 try PlukiSongFile.validateStructure(draft)
-                self.song = draft
+                self._song = Published(initialValue: draft)
                 self.hasDraft = true
             } catch {
                 unreadableDraft = raw

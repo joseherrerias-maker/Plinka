@@ -59,13 +59,20 @@ final class PlinkaAudio: ObservableObject {
         return result
     }()
 
-    init() {
-        engine.attach(player)
-        engine.connect(player, to: engine.mainMixerNode, format: format)
-        engine.attach(homePlayer)
-        engine.connect(homePlayer, to: engine.mainMixerNode, format: format)
-        engine.mainMixerNode.outputVolume = 0.72
+    // Render-only clients and view construction must not initialize RemoteIO.
+    // Connect the live graph only after activating the requested audio session.
+    private var graphConnected = false
 
+    private func startLiveEngine() throws {
+        if !graphConnected {
+            engine.attach(player)
+            engine.connect(player, to: engine.mainMixerNode, format: format)
+            engine.attach(homePlayer)
+            engine.connect(homePlayer, to: engine.mainMixerNode, format: format)
+            engine.mainMixerNode.outputVolume = 0.72
+            graphConnected = true
+        }
+        if !engine.isRunning { try engine.start() }
     }
 
     /// Use exactly the playback synthesis, including recorded animal sounds and gain.
@@ -95,7 +102,7 @@ final class PlinkaAudio: ObservableObject {
         }
         try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
         try AVAudioSession.sharedInstance().setActive(true)
-        if !engine.isRunning { try engine.start() }
+        try startLiveEngine()
     }
 
     func playStudioIdent() {
@@ -149,7 +156,7 @@ final class PlinkaAudio: ObservableObject {
         guard !isPlaying, ident == nil else { return }
         homeFadeTask?.cancel()
         homeFadeTask = nil
-        if homePlayer.isPlaying {
+        if graphConnected && homePlayer.isPlaying {
             homeIsPlaying = true
             homePlayer.volume = 0.23
             return
@@ -157,7 +164,7 @@ final class PlinkaAudio: ObservableObject {
         do {
             try AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
             try AVAudioSession.sharedInstance().setActive(true)
-            if !engine.isRunning { try engine.start() }
+            try startLiveEngine()
             guard let url = Bundle.main.url(forResource: "HomeTheme", withExtension: "m4a", subdirectory: "Sounds")
             else { throw CocoaError(.fileNoSuchFile) }
             let buffer: AVAudioPCMBuffer
@@ -171,7 +178,7 @@ final class PlinkaAudio: ObservableObject {
             homePlayer.play()
             homeIsPlaying = true
         } catch {
-            homePlayer.stop()
+            if graphConnected { homePlayer.stop() }
             homeBuffer = nil
             // Home audio is optional; never block opening the music editor.
         }
@@ -181,6 +188,7 @@ final class PlinkaAudio: ObservableObject {
         homeIsPlaying = false
         homeFadeTask?.cancel()
         homeFadeTask = nil
+        guard graphConnected else { return }
         guard homePlayer.isPlaying else { homePlayer.stop(); homeBuffer = nil; return }
         guard fade else {
             homePlayer.stop()
@@ -283,7 +291,7 @@ final class PlinkaAudio: ObservableObject {
         lastElapsed = 0
         finishedAt = nil
         stopTicker()
-        player.stop()
+        if graphConnected { player.stop() }
         activeBuffer = nil
         soundIntervals.removeAll()
         isPlaying = false

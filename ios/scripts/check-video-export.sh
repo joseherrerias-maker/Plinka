@@ -51,10 +51,13 @@ PYCOMPARE
         if [[ -d "$video_data/Documents/Showcase" ]]; then
             cp -R "$video_data/Documents/Showcase" "$RUNNER_TEMP/PlukiVideoCheck/"
         fi
+        if [[ -f "$video_data/Documents/long-export.txt" ]]; then
+            cp "$video_data/Documents/long-export.txt" "$RUNNER_TEMP/PlukiVideoCheck/"
+            cat "$video_data/Documents/long-export.txt"
+        fi
         cat "$video_data/Documents/video-check.txt"
         grep -q '^PASS:' "$video_data/Documents/video-check.txt"
         if [[ "${PLUKI_EXTENDED_CHECK:-0}" == 1 ]]; then
-            cp "$video_data/Documents/long-export.txt" "$RUNNER_TEMP/PlukiVideoCheck/"
             xcrun simctl terminate "$video_device" com.joseherrerias.plinka
             xcrun simctl launch "$video_device" com.joseherrerias.plinka --check-playback-clock
             for attempt in {1..90}; do

@@ -9,12 +9,20 @@ final class InstrumentTrayTests: XCTestCase {
         capture("Pluki-main-menu")
         XCUIDevice.shared.press(.home)
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let icon = springboard.icons["Pluki"].firstMatch
-        for _ in 0..<4 {
-            if icon.exists && icon.isHittable { break }
+        let icons = springboard.icons.matching(identifier: "Pluki")
+        func visibleIcon() -> XCUIElement? {
+            icons.allElementsBoundByIndex.first { !$0.frame.isEmpty && $0.isHittable }
+        }
+        // A fresh SE can put the app on a later page and expose offscreen duplicates.
+        for _ in 0..<3 {
+            if visibleIcon() != nil { break }
+            springboard.swipeRight()
+        }
+        for _ in 0..<5 {
+            if visibleIcon() != nil { break }
             springboard.swipeLeft()
         }
-        XCTAssertTrue(icon.isHittable)
+        guard let icon = visibleIcon() else { XCTFail("No visible installed Pluki icon"); return }
         capture("Pluki-installed-Home-Screen")
         icon.tap()
         XCTAssertTrue(app.buttons["Make Music"].waitForExistence(timeout: 12))
