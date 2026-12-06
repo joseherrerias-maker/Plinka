@@ -1,39 +1,35 @@
 #!/bin/bash
-# Ordinary builds use the checked-in masters. Only intentional artwork edits
-# require Inkscape, via --render. iOS applies the mask and the user's tint.
+# Build the approved green P-note Pluki iOS icon from the checked-in image source.
+# The source is a compact JPEG encoding of the user's approved artwork.
+# It stays in Git to support repeatable Codemagic and GitHub Actions builds.
 set -euo pipefail
-ios="$(cd "$(dirname "$0")/.." && pwd)"
-catalog="$ios/Plinka/Assets.xcassets/AppIcon.appiconset"
-if [[ "${1:-}" == "--render" ]]; then
-    work="$(mktemp -d)"
-    trap 'rm -rf "$work"' EXIT
-    python3 - "$ios/icon-source/Pluki-Note.svg" "$work" "$catalog" <<'PY'
-import pathlib, subprocess, sys, xml.etree.ElementTree as ET
-master, temporary, catalog = map(pathlib.Path, sys.argv[1:])
-doc = ET.parse(master)
-layers = {g.get('id'): g for g in doc.getroot().findall('{http://www.w3.org/2000/svg}g')}
-for active, filename in [('standard', 'AppIcon-1024.png'), ('dark', 'AppIcon-Dark.png'), ('tinted', 'AppIcon-Tinted.png')]:
-    for name, group in layers.items():
-        group.set('style', 'display:inline' if name == active else 'display:none')
-    source = temporary / (active + '.svg')
-    doc.write(source, encoding='utf-8', xml_declaration=True)
-    subprocess.run(['inkscape', str(source), '--export-png-color-mode=RGB_8',
-                    '--export-filename=' + str(catalog / filename)], check=True)
-PY
+IOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SOURCE="$IOS_DIR/icon-source/pluki-approved-icon.jpeg.b64"
+DEST="$IOS_DIR/Plinka/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+if [[ ! -s "$SOURCE" ]]; then
+  echo "Missing embedded Pluki app icon source at $SOURCE" >&2
+  exit 1
 fi
-python3 - "$catalog" <<'PY'
-import json, pathlib, struct, sys
-catalog = pathlib.Path(sys.argv[1])
-images = json.loads((catalog / 'Contents.json').read_text())['images']
-expected = {(): 'AppIcon-1024.png', (('luminosity', 'dark'),): 'AppIcon-Dark.png',
-            (('luminosity', 'tinted'),): 'AppIcon-Tinted.png'}
-assert len(images) == len(expected)
-for image in images:
-    appearance = tuple((a['appearance'], a['value']) for a in image.get('appearances', []))
-    assert image['filename'] == expected.pop(appearance)
-    assert (image['idiom'], image['platform'], image['size']) == ('universal', 'ios', '1024x1024')
-    with (catalog / image['filename']).open('rb') as f:
-        assert f.read(16) == b'\x89PNG\r\n\x1a\n\0\0\0\rIHDR'
-        assert struct.unpack('>IIBB', f.read(10)) == (1024, 1024, 8, 2)
-print('Pluki abstract note: three opaque 1024 x 1024 RGB masters')
-PY
+mkdir -p "$(dirname "$DEST")"
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+if [[ "$(uname -s)" == Darwin ]]; then
+  base64 -D -i "$SOURCE" -o "$TMP_DIR/pluki.jpeg"
+  sips -s format png "$TMP_DIR/pluki.jpeg" --out "$DEST" >/dev/null
+  WIDTH="$(sips -g pixelWidth "$DEST" | awk '/pixelWidth/{print $2}')"
+  HEIGHT="$(sips -g pixelHeight "$DEST" | awk '/pixelHeight/{print $2}')"
+else
+  base64 --decode "$SOURCE" > "$TMP_DIR/pluki.jpeg"
+  python3 - "$TMP_DIR/pluki.jpeg" "$DEST" <<'PYTHON'
+from PIL import Image
+import sys
+with Image.open(sys.argv[1]) as original:
+    original.convert("RGB").save(sys.argv[2], format="PNG")
+PYTHON
+  read -r WIDTH HEIGHT < <(identify -format '%w %h\n' "$DEST")
+fi
+if [[ "$WIDTH" != "1024" || "$HEIGHT" != "1024" ]]; then
+  echo "Pluki icon must be 1024 by 1024 pixels (got ${WIDTH}x${HEIGHT})." >&2
+  exit 1
+fi
+echo "Pluki app icon prepared for Xcode: $DEST"
