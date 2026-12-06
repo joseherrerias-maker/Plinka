@@ -33,7 +33,7 @@ final class Icon45AppearanceTests: XCTestCase {
             home.swipeLeft()
         }
         guard let initial = icon() else { XCTFail("Installed icon unavailable"); return }
-        note("Installed Pluki icon in points: " + NSStringFromCGRect(initial.frame) + ", screen " + NSStringFromCGRect(home.frame))
+        note("Installed Pluki icon in points: " + String(describing: initial.frame) + ", screen " + String(describing: home.frame))
         evidence("Installed-Default")
         for title in ["Dark", "Tinted", "Clear"] {
             // Use SpringBoard's own customization controls. Capture omissions on runtimes
