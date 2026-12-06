@@ -12,9 +12,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
-          id=$(xcrun simctl create 'Pluki standalone iPad' 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-8GB')
+          xcodebuild -version
+          xcrun simctl list runtimes -j > evidence/runtimes.json
+          runtime=$(python3 -c 'import json; rs=[r for r in json.load(open("evidence/runtimes.json"))["runtimes"] if r["isAvailable"] and ".iOS-" in r["identifier"]];print(max(rs,key=lambda r:tuple(map(int,r["version"].split("."))))["identifier"])')
+          id=$(xcrun simctl create 'Pluki standalone iPad' 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M4-8GB' "$runtime")
           xcrun simctl boot "$id"
-          xcodebuild -quiet -project ios/Plinka.xcodeproj -scheme Plinka -configuration Debug -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/App" CODE_SIGNING_ALLOWED=NO build
+          bash ios/scripts/prepare-app-icon.sh
+          xcodebuild -quiet -sdk iphonesimulator -project ios/Plinka.xcodeproj -scheme Plinka -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/App" CODE_SIGNING_ALLOWED=NO build
           xcrun simctl bootstatus "$id" -b
           xcrun simctl install "$id" "$RUNNER_TEMP/App/Build/Products/Debug-iphonesimulator/Plinka.app"
           xcrun simctl launch "$id" com.joseherrerias.plinka
