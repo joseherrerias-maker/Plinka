@@ -1,24 +1,23 @@
 #!/bin/bash
-# Build the approved green P-note Pluki iOS icon from the checked-in image source.
-# The source is a compact JPEG encoding of the user's approved artwork.
-# It stays in Git to support repeatable Codemagic and GitHub Actions builds.
+# The checked-in master also supports direct Xcode builds. Regenerate it only
+# when intentionally changing the approved icon, using the shared drawing code.
 set -euo pipefail
-IOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SOURCE="$IOS_DIR/icon-source/pluki-approved-icon.jpeg.b64"
-DEST="$IOS_DIR/Plinka/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
-if [[ ! -s "$SOURCE" ]]; then
-  echo "Missing embedded Pluki app icon source at $SOURCE" >&2
-  exit 1
+ios="$(cd "$(dirname "$0")/.." && pwd)"
+icon="$ios/Plinka/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+if [[ "${1:-}" == "--render" ]]; then
+    temporary="$(mktemp -d)"
+    trap 'rm -rf "$temporary"' EXIT
+    xcrun swiftc -parse-as-library "$ios/Plinka/StudioStyle.swift" "$ios/icon-source/RenderSoftMint.swift" -o "$temporary/render"
+    "$temporary/render" "$temporary/master.png"
+    cp "$temporary/master.png" "$icon"
 fi
-mkdir -p "$(dirname "$DEST")"
-TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TMP_DIR"' EXIT
-base64 -D -i "$SOURCE" -o "$TMP_DIR/pluki.jpeg"
-sips -s format png "$TMP_DIR/pluki.jpeg" --out "$DEST" >/dev/null
-WIDTH="$(sips -g pixelWidth "$DEST" | awk '/pixelWidth/{print $2}')"
-HEIGHT="$(sips -g pixelHeight "$DEST" | awk '/pixelHeight/{print $2}')"
-if [[ "$WIDTH" != "1024" || "$HEIGHT" != "1024" ]]; then
-  echo "Pluki icon must be 1024 by 1024 pixels (got ${WIDTH}x${HEIGHT})." >&2
-  exit 1
-fi
-echo "Pluki app icon prepared for Xcode: $DEST"
+python3 - "$icon" <<'PY'
+import json, pathlib, struct, sys
+p = pathlib.Path(sys.argv[1])
+assert json.loads((p.parent / 'Contents.json').read_text())['images'] == [
+    dict(filename=p.name, idiom='universal', platform='ios', size='1024x1024')]
+with p.open('rb') as f:
+    assert f.read(16) == b'\x89PNG\r\n\x1a\n\0\0\0\rIHDR'
+    assert struct.unpack('>IIBB', f.read(10)) == (1024, 1024, 8, 2)
+print('Soft Mint app icon: opaque 1024 x 1024 RGB master')
+PY

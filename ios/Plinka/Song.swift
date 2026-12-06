@@ -295,11 +295,20 @@ struct PlukiSongFile: Codable {
               !song.title.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else {
             throw ImportError.invalid("The song needs a title of 1–80 characters without line breaks.")
         }
+        guard song.sheetSteps != nil, !song.notes.isEmpty else {
+            throw ImportError.invalid("The song has an invalid sheet length or note count.")
+        }
+        try validateStructure(song)
+        return song
+    }
+
+    // Stored drafts may be empty and may predate explicit sheet lengths.
+    static func validateStructure(_ song: Song) throws {
         guard song.tempo.isFinite, (65...160).contains(song.tempo) else {
             throw ImportError.invalid("The song tempo must be between 65 and 160 BPM.")
         }
-        guard let length = song.sheetSteps, (32...Song.maximumSteps).contains(length),
-              !song.notes.isEmpty, song.notes.count <= length * 9 else {
+        let length = song.sheetSteps ?? 32
+        guard (32...Song.maximumSteps).contains(length), song.notes.count <= length * 9 else {
             throw ImportError.invalid("The song has an invalid sheet length or note count.")
         }
         var cells = Set<String>()
@@ -314,7 +323,6 @@ struct PlukiSongFile: Codable {
                 throw ImportError.invalid("The song contains out-of-range or overlapping notes.")
             }
         }
-        return song
     }
 }
 
@@ -648,10 +656,7 @@ final class SongStore: ObservableObject {
             return false
         }
         do {
-            var imported = try PlukiSongFile.validated(incoming)
-            imported.notes = imported.notes.map {
-                MusicNote(step: $0.step, row: $0.row, instrument: $0.instrument, sound: $0.sound)
-            }
+            let imported = try PlukiSongFile.validated(incoming)
             var entries = savedSongs
             if needsRecovery && !entries.contains(where: { $0.isRecovery == true && $0.song == song }) {
                 entries.append(SavedSong(song: song, isRecovery: true))
@@ -685,6 +690,10 @@ final class SongStore: ObservableObject {
         do {
             let data = try JSONEncoder().encode(remaining)
             defaults.set(data, forKey: Self.libraryKey)
+            guard defaults.data(forKey: Self.libraryKey) == data else {
+                libraryError = "This saved song could not be deleted. Please try again."
+                return false
+            }
             savedSongs = remaining
             if activeSavedID == id {
                 activeSavedID = nil
@@ -758,26 +767,32 @@ final class SongStore: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        if let data = defaults.data(forKey: Self.saveKey),
-           let restored = try? JSONDecoder().decode(Song.self, from: data) {
-            var validated = restored
-            validated.notes = restored.notes.filter {
-                (0..<validated.stepCount).contains($0.step) && (0..<Self.pitches.count).contains($0.row)
-            }
-            self.song = validated
-            self.hasDraft = true
-        } else {
-            self.song = Song()
-        }
-        if let data = defaults.data(forKey: Self.libraryKey) {
+        self.song = Song()
+        if let raw = defaults.object(forKey: Self.saveKey) {
             do {
-                savedSongs = try JSONDecoder().decode([SavedSong].self, from: data)
-                    .sorted { $0.savedAt > $1.savedAt }
+                guard let data = raw as? Data else { throw CocoaError(.fileReadCorruptFile) }
+                let draft = try JSONDecoder().decode(Song.self, from: data)
+                try PlukiSongFile.validateStructure(draft)
+                self.song = draft
+                self.hasDraft = true
+            } catch {
+                unreadableDraft = raw
+                libraryError = "Pluki could not open the last draft. Its original data is protected on this device."
+            }
+        }
+        if let raw = defaults.object(forKey: Self.libraryKey) {
+            do {
+                guard let data = raw as? Data else { throw CocoaError(.fileReadCorruptFile) }
+                let entries = try JSONDecoder().decode([SavedSong].self, from: data)
+                guard Set(entries.map(\.id)).count == entries.count else { throw CocoaError(.fileReadCorruptFile) }
+                for entry in entries { try PlukiSongFile.validateStructure(entry.song) }
+                savedSongs = entries.sorted { $0.savedAt > $1.savedAt }
             } catch {
                 libraryReadable = false
-                libraryError = "Saved songs could not be read. Your current melody is safe; the saved collection has not been changed."
+                libraryError = "Pluki could not read saved music. The original data is protected on this device."
             }
         }
+        guard unreadableDraft == nil else { return }
         activeSavedID = defaults.string(forKey: "pluki-active-saved-song").flatMap(UUID.init(uuidString:))
         if activeSavedID == nil,
            let bytes = defaults.data(forKey: Self.sampleBaselineKey),
@@ -786,11 +801,24 @@ final class SongStore: ObservableObject {
         }
     }
 
+    private var unreadableDraft: Any?
+
     private func persist() {
-        hasDraft = true
-        if let data = try? JSONEncoder().encode(song) {
-            defaults.set(data, forKey: Self.saveKey)
+        if let original = unreadableDraft {
+            let backupKey = Self.saveKey + ".unreadable." + UUID().uuidString
+            defaults.set(original, forKey: backupKey)
+            guard let copy = defaults.object(forKey: backupKey) as? NSObject, copy.isEqual(original) else {
+                libraryError = "Could not protect the previous draft. Please save this song in My Songs."
+                return
+            }
+            unreadableDraft = nil
         }
+        guard let data = try? JSONEncoder().encode(song) else {
+            libraryError = "Could not save the working draft. Please save this song in My Songs."
+            return
+        }
+        defaults.set(data, forKey: Self.saveKey)
+        hasDraft = true
     }
 
     private func remember() {

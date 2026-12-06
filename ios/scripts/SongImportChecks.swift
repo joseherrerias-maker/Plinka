@@ -109,7 +109,7 @@ struct SongImportChecks {
         precondition(legacyStore.savedSongs.count == 3)
         precondition(legacyStore.savedSongs.contains { $0.id == original.id && $0.song == original.song })
         precondition(legacyStore.savedSongs.contains { $0.song == unsaved })
-        precondition(legacyStore.song.notes.map(\.id) != valid.notes.map(\.id))
+        precondition(legacyStore.song.notes == valid.notes)
         precondition(!legacyStore.hasUnsavedChanges && !legacyStore.canUndo && !legacyStore.canRedo)
         let restored = SongStore(defaults: defaults)
         precondition(restored.savedSongs.count == 3 && restored.song == legacyStore.song)

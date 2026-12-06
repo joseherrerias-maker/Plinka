@@ -1,4 +1,4 @@
-Pluki animal sound credits
+Pluki sound credits
 
 Puppy: “Dog bark 3” by Sadiquecat, CC0 1.0.
 https://freesound.org/people/Sadiquecat/sounds/850824/
@@ -27,15 +27,20 @@ https://freesound.org/people/qubodup/sounds/813119/
 Clap: “Solo Clap” by OwlStorm (Ashe Kirk / Owlish Media), CC0 1.0.
 https://freesound.org/people/OwlStorm/sounds/151219/
 
-Build 42 uses individual calls from the original Puppy, Chicken, Pig, Cow and Frog recordings. Kitten now uses a recorded cat. Pluki trimmed, filtered, levelled and faded each take at its original speed. Short and Long choices use individual excerpts. Puppy and Frog have Short and Normal. Existing animal notes retain their positions and staff pitch and now play the refined calls by default.
+Pluki uses individual calls from the original Puppy, Chicken, Pig, Cow and Frog recordings. Kitten now uses a recorded cat. Pluki trimmed, filtered, levelled and faded each take at its original speed. Short and Long choices use individual excerpts. Puppy and Frog have Short and Normal. Existing animal notes retain their positions and staff pitch and now play the refined calls by default.
 
 Pop and Robot are original Pluki synthesized sounds. The per-take details, source links, durations and checksums are in Orchestra-Sources.json.
 
 PLUKI 2.0 INSTRUMENTS
-Acoustic recordings and sampled FM electric piano are used under Creative Commons CC0 1.0. Sources include Versilian Studios VCSL and VSCO 2 Community Edition (Sam Gossner, Simon Dalzell and contributors), FreePats Spanish Classical Guitar and FSBS Clean Electric Guitar, Mateusz Dąbrowski / FreePats tenor ukulele, Karoryfer Samples Black and Blue Basses and Gogodze Phu Vol II, and rbnuser’s MusicalBoxSingleNotes. Synth and Synth Pad are original Pluki patches. See the per-file manifest for sources and processing.
+Acoustic recordings and sampled FM electric piano are used under Creative Commons CC0 1.0. Sources include Versilian Studios VCSL and VSCO 2 Community Edition (Sam Gossner, Simon Dalzell and contributors), FreePats Spanish Classical Guitar and FSBS Clean Electric Guitar, Mateusz Dąbrowski / FreePats tenor ukulele, Karoryfer Samples Black and Blue Basses and Gogodze Phu Vol II, and rbnuser’s MusicalBoxSingleNotes. Synth and Synth Pad are original Pluki patches. The instrument source manifest in the project records the source and processing for each base recording.
 
 Musical Discovery extends the edges of selected instruments with pitch-shifted
 derivatives of the same licensed recordings. Bank.json identifies each source
 file in derivedFrom. Extension roots use formant-preserving Rubber Band offline
 pitch conversion and mono 44.1 kHz AAC encoding. Approved staff-register takes
 are preserved. Sustained patches also carry matched body-loop frame offsets.
+
+OTHER SOUNDS AND MUSIC
+Sparkle, Boing, Bubbles, Whistle, Laser, Pop and Robot are synthesized by Pluki.
+Drums uses the Kick and Snare patches. The opening studio sound is the Pebblesoft Apps ident.
+Pluki Theme is the original Pluki composition. The menu plays its studio arrangement.

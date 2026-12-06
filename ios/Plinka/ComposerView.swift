@@ -49,7 +49,8 @@ struct ComposerView: View {
 
     private var versionLabel: String {
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        return "Build \(build)"
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+        return "Version \(version) · Build \(build)"
     }
 
     var body: some View {

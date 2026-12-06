@@ -180,6 +180,21 @@ struct SongStoreChecks {
         precondition(!damaged.deleteSavedSong(id: first.id))
         precondition(!damaged.saveSong(named: "Must not overwrite"))
         precondition(defaults.data(forKey: "pluki-saved-songs-v1") == broken)
+        let draftKey = "plinka-native-song-v1"
+        let invalidDraft = Song(notes: [MusicNote(step: -1, row: 4, instrument: .frog)])
+        let unreadable = try JSONEncoder().encode(invalidDraft)
+        freshDefaults.set(unreadable, forKey: draftKey)
+        let protected = SongStore(defaults: freshDefaults)
+        precondition(protected.libraryError != nil && !protected.hasDraft)
+        precondition(freshDefaults.data(forKey: draftKey) == unreadable)
+        precondition(protected.newSong())
+        let archives = freshDefaults.dictionaryRepresentation().keys.filter { $0.hasPrefix(draftKey + ".unreadable.") }
+        precondition(archives.count == 1 && freshDefaults.data(forKey: archives[0]) == unreadable)
+        let invalidLibrary = try JSONEncoder().encode([SavedSong(song: invalidDraft)])
+        freshDefaults.set(invalidLibrary, forKey: "pluki-saved-songs-v1")
+        let unreadableLibrary = SongStore(defaults: freshDefaults)
+        precondition(!unreadableLibrary.saveSong(named: "Protected"))
+        precondition(freshDefaults.data(forKey: "pluki-saved-songs-v1") == invalidLibrary)
         print("Song persistence, samples, new-song isolation, draft continuation and corruption protection passed.")
     }
 }

@@ -1,6 +1,25 @@
 import XCTest
 
 final class InstrumentTrayTests: XCTestCase {
+    @MainActor func testInstalledIconAndHome() {
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+        XCTAssertTrue(app.buttons["Make Music"].waitForExistence(timeout: 20))
+        capture("Pluki-main-menu")
+        XCUIDevice.shared.press(.home)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let icon = springboard.icons["Pluki"].firstMatch
+        for _ in 0..<4 {
+            if icon.exists && icon.isHittable { break }
+            springboard.swipeLeft()
+        }
+        XCTAssertTrue(icon.isHittable)
+        capture("Pluki-installed-Home-Screen")
+        icon.tap()
+        XCTAssertTrue(app.buttons["Make Music"].waitForExistence(timeout: 12))
+    }
+
     @MainActor func testSavedSongThumbnailsAndPreview() {
         let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
         XCUIDevice.shared.orientation = .portrait

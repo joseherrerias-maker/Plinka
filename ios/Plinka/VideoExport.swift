@@ -581,6 +581,50 @@ enum VideoExportSmokeCheck {
         }
     }
 
+    static func checkReleaseMedia() async {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let audio = PlinkaAudio()
+        var report = [String]()
+        do {
+            let all = SampleSong.all
+            guard all.count == 14, Instrument.allCases.count == 36 else { throw SongVideoError.failed }
+            let shard = ProcessInfo.processInfo.arguments.contains("--odd-samples") ? 1 : 0
+            for (index, sample) in all.enumerated() where index % 2 == shard {
+                let start = Date()
+                let shape: VideoShape = index.isMultiple(of: 2) ? .vertical : .landscape
+                let url = try await SongVideoRenderer.export(song: sample.song, size: shape.size) { _ in }
+                defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+                let file = docs.appendingPathComponent(sample.id + ".mp4")
+                try FileManager.default.copyItem(at: url, to: file)
+                let asset = AVURLAsset(url: file)
+                guard let track = try await asset.loadTracks(withMediaType: .video).first,
+                      try await track.load(.naturalSize) == shape.size else { throw SongVideoError.failed }
+                let seconds = try await asset.load(.duration).seconds
+                report.append("\(sample.id) | \(sample.song.tempo) BPM | \(sample.song.notes.count) notes | \(seconds) s | render \(Date().timeIntervalSince(start)) s")
+            }
+            if shard == 0 {
+                for (index, sound) in Instrument.allCases.enumerated() {
+                    let note = MusicNote(step: 0, row: 5, instrument: sound)
+                    let song = Song(tempo: 120, notes: [note], sheetSteps: 32)
+                    let url = docs.appendingPathComponent(sound.rawValue + ".caf")
+                    _ = try audio.writeExportAudio(song, to: url)
+                    guard UIImage(named: sound.rawValue) != nil else { throw SongVideoError.failed }
+                    report.append("Sound \(index + 1): \(sound.rawValue)")
+                }
+                let song = Song(title: "Pluki sound library", tempo: 90, notes: Instrument.allCases.enumerated().map {
+                    MusicNote(step: $0.offset * 4, row: 5, instrument: $0.element)
+                }, sheetSteps: 160)
+                let url = try await SongVideoRenderer.export(song: song, size: VideoShape.landscape.size) { _ in }
+                defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+                try FileManager.default.copyItem(at: url, to: docs.appendingPathComponent("36-sounds.mp4"))
+            }
+            let leftovers = try FileManager.default.contentsOfDirectory(atPath: FileManager.default.temporaryDirectory.path)
+            guard !leftovers.contains(where: { $0.hasPrefix("Pluki-video-") }) else { throw SongVideoError.failed }
+            report.append("PASS: sequential native movie exports and temporary-folder cleanup.")
+        } catch { report.append("FAIL: \(error)") }
+        try? report.joined(separator: "\n").write(to: docs.appendingPathComponent("release-media.txt"), atomically: true, encoding: .utf8)
+    }
+
     static func runIfRequested() async {
         guard ProcessInfo.processInfo.arguments.contains("--check-video-export") else { return }
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]

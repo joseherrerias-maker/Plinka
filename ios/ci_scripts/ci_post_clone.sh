@@ -7,7 +7,7 @@ bash "$SCRIPT_DIR/../scripts/prepare-app-icon.sh"
 
 # The archive uses a newer Xcode than the GitHub device matrix. Exercise the
 # owner’s device profile here if Apple has provisioned its simulator runtime.
-if [[ "${CI_BUILD_NUMBER:-}" == 42 ]]; then
+if [[ "${CI_BUILD_NUMBER:-}" == 42 || "${CI_BUILD_NUMBER:-}" == 44 ]]; then
     ios_dir="$(cd "$SCRIPT_DIR/.." && pwd)"
     duo_type="$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys; print(next((d["identifier"] for d in json.load(sys.stdin)["devicetypes"] if d["name"]=="iPhone Duo"), ""))')"
     if [[ -z "$duo_type" ]]; then
