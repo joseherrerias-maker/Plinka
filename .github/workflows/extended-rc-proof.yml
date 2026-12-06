@@ -1,0 +1,49 @@
+name: Phase 5 additional acceptance tests
+on:
+  push:
+    branches: [qa/phase5-acceptance]
+jobs:
+  model:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcrun swiftc -O -parse-as-library ios/Plinka/Song.swift ios/scripts/StressReview.swift -o "$RUNNER_TEMP/check"
+          mkdir -p evidence
+          "$RUNNER_TEMP/check" | tee evidence/stress.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RC-model-stress
+          path: evidence
+  studio:
+    runs-on: macos-26
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p evidence
+          id=$(xcrun simctl create 'Pluki workflow verification' 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro')
+          xcrun simctl boot "$id"
+          xcodebuild -quiet -project ios/Plinka.xcodeproj -scheme Plinka -configuration Debug -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/App" CODE_SIGNING_ALLOWED=NO build
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$RUNNER_TEMP/App/Build/Products/Debug-iphonesimulator/Plinka.app"
+          brew install xcodegen
+          xcodegen generate --spec ios/VisualDriver/project.yml
+          result=0
+          run_check() {
+            xcodebuild -quiet test -project ios/VisualDriver/VisualDriver.xcodeproj -scheme VisualDriver -destination "id=$id" -parallel-testing-enabled NO -only-testing:"VisualDriver/$2" -resultBundlePath "$RUNNER_TEMP/$1.xcresult" CODE_SIGNING_ALLOWED=NO || result=1
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$1.xcresult" --output-path "evidence/$1"
+            xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/$1.xcresult" > "evidence/$1.json"
+          }
+          run_check Studio StudioTests
+          xcrun simctl privacy "$id" grant photos-add com.joseherrerias.plinka
+          run_check Grant ExportPermissionTests/testAuthorizedPhotoSave
+          xcrun simctl privacy "$id" revoke photos-add com.joseherrerias.plinka
+          run_check Deny ExportPermissionTests/testDeniedPhotoSave
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RC-studio-photos
+          path: evidence

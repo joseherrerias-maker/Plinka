@@ -142,3 +142,26 @@ final class StudioTests: XCTestCase {
         XCTAssertFalse(app.images["Pebblesoft Apps"].isHittable && !app.buttons["For parents"].exists)
     }
 }
+
+final class ExportPermissionTests: XCTestCase {
+    @MainActor func testAuthorizedPhotoSave() {
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["--parent-keypad-check"]
+        app.launch()
+        let save = app.buttons["Save to Photos"]
+        XCTAssertTrue(save.waitForExistence(timeout: 90))
+        save.tap()
+        XCTAssertTrue(app.staticTexts["Your music video is now in Photos."].waitForExistence(timeout: 15))
+    }
+    @MainActor func testDeniedPhotoSave() {
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        app.launchArguments = ["--parent-keypad-check"]
+        app.launch()
+        let save = app.buttons["Save to Photos"]
+        XCTAssertTrue(save.waitForExistence(timeout: 90))
+        save.tap()
+        let message = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Allow Pluki to add videos'")).firstMatch
+        XCTAssertTrue(message.waitForExistence(timeout: 10))
+    }
+}
