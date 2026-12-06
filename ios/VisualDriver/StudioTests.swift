@@ -165,3 +165,35 @@ final class ExportPermissionTests: XCTestCase {
         XCTAssertTrue(message.waitForExistence(timeout: 10))
     }
 }
+
+final class ChildFlowTests: XCTestCase {
+    @MainActor func testFirstStickerToPlayback() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        app.launch()
+        func capture(_ name: String) {
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = name
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+        XCTAssertTrue(app.buttons["Sample Songs"].waitForExistence(timeout: 15))
+        app.buttons["Sample Songs"].tap()
+        XCTAssertTrue(app.buttons["Preview Pluki Theme"].waitForExistence(timeout: 6))
+        capture("Sample-Songs-accessibility")
+        app.buttons["Done"].tap()
+        app.buttons["Help & About"].tap()
+        capture("Help-About-accessibility")
+        app.buttons["Done"].tap()
+        app.buttons["home-primary-action"].tap()
+        let piano = app.buttons["tile-piano"]
+        XCTAssertTrue(piano.waitForExistence(timeout: 10))
+        piano.tap()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.53, dy: 0.48)).tap()
+        let play = app.buttons["Play"]
+        XCTAssertTrue(play.isEnabled)
+        play.tap()
+        XCTAssertTrue(app.buttons["Pause"].exists)
+        capture("Child-playback-accessibility")
+    }
+}
