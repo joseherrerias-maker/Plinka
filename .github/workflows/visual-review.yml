@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {key: footage-medium, model: iPhone 17 Pro, runner: macos-26}
-          - {key: footage-iPad, model: iPad Pro 13-inch (M4), runner: macos-26}
+          - {key: Duo-outer, model: iPhone Duo, runner: xcode-27}
+          - {key: Duo-inner, model: iPhone Duo, runner: xcode-27}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
@@ -30,6 +30,11 @@ jobs:
           ditto -x -k "$RUNNER_TEMP/App48/Plinka.zip" "$RUNNER_TEMP/App48"
           command -v xcodegen || brew install xcodegen
           xcodegen generate --spec marketing-capture/project.yml
+      - name: Prepare the pinned Device Hub accessibility client
+        run: |
+          git clone --quiet https://github.com/hipporasy/devicehub-ax "$RUNNER_TEMP/devicehub-ax"
+          git -C "$RUNNER_TEMP/devicehub-ax" checkout --quiet b3a26b7aee7026c7fc3d714ddc8e305a8903efbb
+          swift build --package-path "$RUNNER_TEMP/devicehub-ax" -c release
       - name: Capture native screens from the existing simulator binary
         env:
           DEVICE_KEY: ${{ matrix.key }}
@@ -38,6 +43,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: marketing-${{ matrix.key }}
+          name: folding-${{ matrix.key }}
           path: evidence
           retention-days: 7
