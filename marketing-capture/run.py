@@ -17,6 +17,7 @@ for x in sorted(glob.glob('/Applications/Xcode*.app'),key=xc_version,reverse=Tru
   dt=next((t['identifier'] for t in types if t['name']==model),None)
   rt=json.loads(run('xcrun','simctl','list','runtimes','-j'))['runtimes']
   ok=sorted((r for r in rt if r['isAvailable'] and r['name'].startswith('iOS') and any(d['identifier']==dt for d in r.get('supportedDeviceTypes',[]))),key=lambda r:tuple(map(int,r['version'].split('.'))),reverse=True)
+  ok=[r for r in ok if r['version'].startswith('27.1')]
   if dt and ok:break
  except (OSError,subprocess.CalledProcessError):continue
 else:
@@ -26,36 +27,73 @@ uid=run('xcrun','simctl','create','Pluki Marketing Capture',dt,ok[0]['identifier
 run('xcrun','simctl','boot',uid);run('xcrun','simctl','bootstatus',uid,'-b')
 run('xcrun','simctl','status_bar',uid,'override','--time','9:41','--batteryState','charged','--batteryLevel','100')
 run('xcrun','simctl','install',uid,str(binary))
-import signal
-doc=Path(run('xcrun','simctl','get_app_container',uid,pl['CFBundleIdentifier'],'data'))/'Documents'
-log=(out/'automation.log').open('w')
-job=subprocess.Popen(['xcodebuild','test','-project','marketing-capture/Campaign.xcodeproj','-scheme','Campaign','-destination','id='+uid,'-parallel-testing-enabled','NO','-derivedDataPath',os.environ['RUNNER_TEMP']+'/HarnessDerived','CODE_SIGNING_ALLOWED=NO'],stdout=log,stderr=subprocess.STDOUT)
-device=Path.home()/'Library/Developer/CoreSimulator/Devices'/uid/'data/Containers/Data/Application'
-rec=None;deadline=time.time()+660
-def finish():
- global rec
- if rec:
-  rec.send_signal(signal.SIGINT)
-  try:rec.wait(timeout=12)
-  except subprocess.TimeoutExpired:rec.kill()
-  rec=None
-while job.poll() is None and time.time()<deadline:
- for req in device.glob('*/Documents/PlukiFilm/waiting.txt'):
-  msg=req.read_text().strip()
-  if msg.startswith('start-'):
-   finish()
-   rec=subprocess.Popen(['xcrun','simctl','io',uid,'recordVideo','--codec=h264',str(out/(msg[6:]+'.mp4'))],stdout=log,stderr=log)
-   time.sleep(1.5)
-  elif msg=='stop':finish()
-  req.unlink(missing_ok=True)
- time.sleep(.10)
-finish()
-if job.poll() is None:job.terminate()
-log.close()
-for name,args in [('home',[]),('saved',['--thumbnail-check'])]:
- if (out/(name+'.mp4')).exists() and (out/(name+'.mp4')).stat().st_size>8192:continue
- run('xcrun','simctl','launch','--terminate-running-process',uid,pl['CFBundleIdentifier'],*args);time.sleep(4)
- dest=out/(name+'.mp4');dest.unlink(missing_ok=True)
- rec=subprocess.Popen(['xcrun','simctl','io',uid,'recordVideo','--codec=h264',str(dest)])
- time.sleep(8);finish()
-print(sorted(p.name for p in out.iterdir()))
+import urllib.request,urllib.error,base64
+from urllib.parse import quote
+wdalog=(out/'driver.log').open('w');log=(out/'actions.txt').open('w',buffering=1)
+wda=subprocess.Popen(['xcodebuild','test','-project',os.environ['RUNNER_TEMP']+'/WDA/WebDriverAgent.xcodeproj','-scheme','WebDriverAgentRunner','-destination','id='+uid,'-parallel-testing-enabled','NO','-derivedDataPath',os.environ['RUNNER_TEMP']+'/FoldDriver','CODE_SIGNING_ALLOWED=NO'],stdout=wdalog,stderr=subprocess.STDOUT)
+def http(path,data=None,timeout=14):
+ req=urllib.request.Request('http://127.0.0.1:8100'+path,data=json.dumps(data).encode() if data is not None else None,headers={'Content-Type':'application/json'})
+ try:return json.load(urllib.request.urlopen(req,timeout=timeout)).get('value')
+ except Exception as e:
+  log.write(path+' '+str(e)+'\n')
+  return None
+for j in range(100):
+ if wda.poll() is not None:raise RuntimeError('Driver exited; see driver.log')
+ if http('/status',timeout=2):break
+ time.sleep(2)
+try:
+ log.write('hinge response '+str(http('/wda/device/hingeAngle',{'angle':180},35))+'\n')
+ read=run('xcrun','devicectl','device','info','displays','--device',uid,'--quiet','--json-output','-')
+ for _ in range(15):
+  ds=json.loads(read)['result']['displays'];panel=next(d for d in ds if not d.get('primary',False))
+  if panel.get('backlightState')=='activeOn':break
+  time.sleep(1.2);read=run('xcrun','devicectl','device','info','displays','--device',uid,'--quiet','--json-output','-')
+ (out/'displays.json').write_text(read)
+ if panel.get('backlightState')!='activeOn':raise RuntimeError('Hinge command completed without an active inner panel')
+ session=http('/session',{'capabilities':{'alwaysMatch':{'bundleId':pl['CFBundleIdentifier'],'shouldWaitForQuiescence':False}}},50) or {}
+ sid=session.get('sessionId');assert sid,session
+ prefix='/session/'+sid
+ http(prefix+'/appium/settings',{'settings':{'currentDisplayId':int(panel['displayId']),'waitForIdleTimeout':0,'animationCoolOffTimeout':.1}})
+ dest=out/'inner';dest.mkdir()
+ def screenshot(n):
+  time.sleep(.7);subprocess.run(['xcrun','simctl','io',uid,'screenshot','--display='+str(panel['displayId']),str(dest/(n+'.png'))],timeout=12,check=True)
+ def el(q,style='accessibility id'):
+  obj=http(prefix+'/element',{'using':style,'value':q})
+  return next(iter(obj.values())) if isinstance(obj,dict) and obj else None
+ def act(q,style='accessibility id',hold=False):
+  e=el(q,style)
+  if not e:return False
+  path='/wda/element/'+e+'/touchAndHold' if hold else '/element/'+e+'/click';http(prefix+path,{'duration':.82} if hold else {},14);time.sleep(.7);return True
+ def launch(*args):
+  bid=pl['CFBundleIdentifier'];http(prefix+'/wda/apps/terminate',{'bundleId':bid});http(prefix+'/wda/apps/launch',{'bundleId':bid,'arguments':list(args),'shouldWaitForQuiescence':False},24);time.sleep(2.8)
+ def swipe(axis):
+  w,h=panel['bounds'][1];scale=panel.get('pointScale',3);w/=scale;h/=scale
+  x0,y0,x1,y1=(.73,.84,.26,.84) if axis=='h' else (.52,.74,.52,.36)
+  http(prefix+'/wda/dragfromtoforduration',dict(fromX=w*x0,fromY=h*y0,toX=w*x1,toY=h*y1,duration=.28));time.sleep(.4)
+ def song(name):
+  for _ in range(8):
+   if act('type == "XCUIElementTypeButton" AND label BEGINSWITH "'+name+'" AND visible == 1','predicate string'):return True
+   swipe('v')
+  return False
+ launch();screenshot('08')
+ launch('--thumbnail-check');screenshot('07')
+ launch('--orchestra-check');screenshot('05')
+ launch('--editor-check');screenshot('03')
+ for _ in range(5):
+  if act('expand-guitar'):
+   if el('variant-violin'):screenshot('02');break
+  swipe('h')
+ launch('--note-sound-check')
+ if act('staff-note-0-4',hold=True):
+  if el('Sound length, Long'):act('Big pitch change, Low');act('Sound length, Long');screenshot('04')
+ launch()
+ if act('Sample Songs'):
+  screenshot('06')
+  if song('Sidewalk Stereo') and act('Play'):screenshot('01');screenshot('01b')
+ launch()
+ if act('Sample Songs') and song('Chicken Groove'):
+  if act('Animals'):screenshot('05')
+  if act('Fun'):screenshot('05b')
+ finally_marker=True
+finally:
+ wda.terminate();wdalog.close();log.close()

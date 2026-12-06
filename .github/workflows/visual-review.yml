@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {key: footage-iPad, model: iPad Pro 13-inch (M4), runner: macos-26}
+          - {key: Duo-inner, model: iPhone Duo, runner: xcode-27}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
@@ -24,11 +24,11 @@ jobs:
           run-id: 47704943161
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/App48
-      - name: Install external capture driver tools
+      - name: Prepare external simulator controls
         run: |
           ditto -x -k "$RUNNER_TEMP/App48/Plinka.zip" "$RUNNER_TEMP/App48"
-          command -v xcodegen || brew install xcodegen
-          xcodegen generate --spec marketing-capture/project.yml
+          git clone --quiet --depth 1 https://github.com/appium/WebDriverAgent "$RUNNER_TEMP/WDA"
+          git -C "$RUNNER_TEMP/WDA" checkout --quiet 30aac069ecf7891fe1673482d3e962b181e714b5
       - name: Capture native screens from the existing simulator binary
         env:
           DEVICE_KEY: ${{ matrix.key }}
@@ -37,6 +37,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: extra-${{ matrix.key }}
+          name: stable-${{ matrix.key }}
           path: evidence
           retention-days: 7
