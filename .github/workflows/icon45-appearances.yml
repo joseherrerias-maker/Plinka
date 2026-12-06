@@ -1,0 +1,51 @@
+name: Installed Build 45 icon appearances
+on:
+  push:
+    branches: [qa/pluki-build-45-icon]
+jobs:
+  springboard:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the release build and inspect its compiled catalog
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          bash ios/scripts/prepare-app-icon.sh
+          xcrun simctl list runtimes -j > "$RUNNER_TEMP/runtimes.json"
+          runtime=$(python3 -c 'import json,os; rs=[r for r in json.load(open(os.environ["RUNNER_TEMP"]+"/runtimes.json"))["runtimes"] if r["isAvailable"] and ".iOS-" in r["identifier"]];print(max(rs,key=lambda r:tuple(map(int,r["version"].split("."))))["identifier"])')
+          id=$(xcrun simctl create 'Pluki icon verification' 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro' "$runtime")
+          echo "PLUKI_SIM_ID=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
+          xcodebuild -quiet -project ios/Plinka.xcodeproj -scheme Plinka -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/App" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/App/Build/Products/Release-iphonesimulator/Plinka.app"
+          xcrun assetutil --info "$app/Assets.car" > "$RUNNER_TEMP/Assets.json"
+          python3 - "$app/Info.plist" "$RUNNER_TEMP/Assets.json" <<'PY'
+          import json, plistlib, sys
+          info=plistlib.load(open(sys.argv[1], 'rb'))
+          assert (info['CFBundleShortVersionString'],info['CFBundleVersion']) == ('2.0','45')
+          assert info['CFBundleIcons']['CFBundlePrimaryIcon']['CFBundleIconName'] == 'AppIcon'
+          records=[r for r in json.load(open(sys.argv[2])) if 'AppIcon' in json.dumps(r)]
+          with open('evidence/Compiled-catalog.json','w') as output: json.dump(records,output,indent=2)
+          print('Build 45 primary AppIcon, records:',len(records))
+          PY
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$app"
+      - name: Capture the icon through SpringBoard
+        run: |
+          set -euo pipefail
+          brew install xcodegen
+          sed -i '' 's/InstrumentTrayTests.swift]/InstrumentTrayTests.swift, Icon45AppearanceTests.swift]/' ios/VisualDriver/project.yml
+          xcodegen generate --spec ios/VisualDriver/project.yml
+          rc=0
+          xcodebuild test -project ios/VisualDriver/VisualDriver.xcodeproj -scheme VisualDriver -destination "id=$PLUKI_SIM_ID" -parallel-testing-enabled NO -only-testing:VisualDriver/Icon45AppearanceTests -resultBundlePath "$RUNNER_TEMP/icons.xcresult" CODE_SIGNING_ALLOWED=NO > evidence/test.log 2>&1 || rc=$?
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/icons.xcresult" --output-path evidence/Screens
+          xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/icons.xcresult" > evidence/result.json
+          tail -20 evidence/test.log
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Native-45-icon
+          path: evidence
