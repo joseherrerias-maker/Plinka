@@ -302,6 +302,13 @@ struct ComposerView: View {
         .interactiveDismissDisabled()
     }
 
+    private func beginRenamingSong() {
+        audio.pause()
+        if showSongMenu { dismissSongMenu() }
+        renameTitle = store.song.title
+        showRename = true
+    }
+
     private func finishRenamingSong() {
         let title = renameTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         store.song.title = title.isEmpty ? "Untitled Song" : String(title.prefix(80))
@@ -372,10 +379,7 @@ struct ComposerView: View {
             let priorTray: CGFloat = short ? 104 : 154
             let staffHeight = max(100, geometry.size.height - 2 * padding - 2 * gap - toolbar - tray)
             VStack(spacing: gap) {
-                toolbarView(narrow: narrow, short: short,
-                            // The closed Duo may be slightly wider than 400pt but still
-                            // cannot fit a full wordmark beside editing controls.
-                            iconOnlyBrand: size.width < 540,
+                toolbarView(width: size.width, narrow: narrow, short: short,
                             compactLandscape: compactLandscape)
                     .frame(height: toolbar)
                 StaffView(store: store, audio: audio, height: staffHeight, noteHeight: staffHeight + tray - priorTray, short: short,
@@ -492,11 +496,7 @@ struct ComposerView: View {
                                 .background(PlukiStyle.blue.opacity(0.12), in: Circle())
                         }.accessibilityLabel("Close menu")
                     }.padding(.horizontal, 6)
-                    Button {
-                        renameTitle = store.song.title
-                        dismissSongMenu()
-                        showRename = true
-                    } label: {
+                    Button(action: beginRenamingSong) {
                         HStack {
                             Text(store.song.title).lineLimit(2).multilineTextAlignment(.leading)
                             Spacer(minLength: 8)
@@ -580,52 +580,77 @@ struct ComposerView: View {
         showHome = false
     }
 
-    private func toolbarView(narrow: Bool, short: Bool,
-                             iconOnlyBrand: Bool, compactLandscape: Bool) -> some View {
+    private func toolbarView(width: CGFloat, narrow: Bool, short: Bool,
+                             compactLandscape: Bool) -> some View {
         Group {
             if compactLandscape {
                 HStack(spacing: 6) {
-                    editorBrand(compact: true)
-                    Spacer(minLength: 0)
+                    editorTitle(compact: true, showWordmark: width >= 740)
                     transport(showRestart: false)
                     editButtons(showClear: false)
                     tempo(compact: true).frame(width: 98)
                 }
             } else if narrow {
                 VStack(spacing: 6) {
-                    HStack {
-                        editorBrand(compact: iconOnlyBrand)
-                        Spacer(minLength: 4)
-                        editButtons()
+                    HStack(spacing: 6) {
+                        editorTitle(compact: width < 540 || short, showWordmark: width >= 540)
+                        editButtons(spacing: width < 350 ? 0 : 4)
                     }
+                    .padding(.horizontal, width < 350 ? -8 : 0)
                     HStack(spacing: 8) {
                         transport()
                         tempo(compact: true)
                     }
                 }
             } else {
-                HStack(spacing: short ? 8 : 18) {
-                    editorBrand(compact: short)
-                    Spacer(minLength: 0)
+                HStack(spacing: short ? 8 : 12) {
+                    editorTitle(compact: short || width < 1024, showWordmark: true)
                     transport()
                     tempo(compact: short)
+                        .frame(maxWidth: short ? 140 : (width < 1024 ? 170 : 240))
                     editButtons()
                 }
             }
         }
     }
 
-    private func editorBrand(compact: Bool) -> some View {
-        HStack(spacing: 0) {
-            let hidden = showHome || showSongs || showSamples || studioVisible
-            PlukiMascot(dancing: !hidden && audio.isPlaying && !audio.isPaused && audio.previewID == nil,
-                        beat: audio.playbackBeat, finished: hidden ? nil : audio.finishedAt, calm: hidden)
-                .frame(width: compact ? 23 : 36, height: compact ? 35 : 46)
-            Text("pluki!").tracking(-1)
-                .font(.system(size: compact ? 18 : 27, weight: .black, design: .rounded))
+    // Only the title flexes on small screens. Keep the existing toolbar height,
+    // the note grid and the transport hit targets independent of the song name.
+    private func editorTitle(compact: Bool, showWordmark: Bool) -> some View {
+        let hidden = showHome || showSongs || showSamples || studioVisible
+        return Button(action: beginRenamingSong) {
+            HStack(spacing: 0) {
+                PlukiMascot(dancing: !hidden && audio.isPlaying && !audio.isPaused && audio.previewID == nil,
+                            beat: audio.playbackBeat, finished: hidden ? nil : audio.finishedAt, calm: hidden)
+                    .frame(width: compact ? 23 : 36, height: compact ? 35 : 46)
+                if showWordmark {
+                    Text("pluki!").tracking(-1)
+                        .font(.system(size: compact ? 18 : 27, weight: .black, design: .rounded))
+                        .fixedSize()
+                    Capsule().fill(PlukiStyle.ink.opacity(0.16))
+                        .frame(width: 1, height: compact ? 20 : 26)
+                        .padding(.horizontal, compact ? 6 : 10)
+                }
+                Text(verbatim: store.song.title)
+                    .font(.system(size: compact ? 15 : 18, weight: .semibold, design: .rounded))
+                    .foregroundStyle(PlukiStyle.ink)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                    .truncationMode(.tail)
+                    .multilineTextAlignment(.leading)
+                    .frame(minWidth: 0, alignment: .leading)
+            }
+            .padding(.horizontal, compact ? 5 : 10)
+            .frame(minHeight: 44)
+            .studioSurface(radius: 16)
+            .contentShape(Rectangle())
         }
-        .padding(.horizontal, compact ? 4 : 9).frame(minHeight: 44)
-        .studioSurface(radius: 16).accessibilityLabel("Pluki")
+        .buttonStyle(StudioPress())
+        .accessibilityIdentifier("editor-song-title")
+        .accessibilityLabel(Text(verbatim: store.song.title))
+        .accessibilityHint("Rename song")
+        .frame(maxWidth: showWordmark ? 420 : 240, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func transport(showRestart: Bool = true) -> some View {
@@ -657,8 +682,8 @@ struct ComposerView: View {
         }
     }
 
-    private func editButtons(showClear: Bool = true) -> some View {
-        HStack(spacing: 4) {
+    private func editButtons(showClear: Bool = true, spacing: CGFloat = 4) -> some View {
+        HStack(spacing: spacing) {
             tool("arrow.uturn.backward", title: "Undo", disabled: !store.canUndo || audio.isPlaying) { store.undo() }
             tool("arrow.uturn.forward", title: "Redo", disabled: !store.canRedo || audio.isPlaying) { store.redo() }
             tool(store.erasing ? "eraser.fill" : "eraser", title: "Eraser",

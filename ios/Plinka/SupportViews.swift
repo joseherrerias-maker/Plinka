@@ -6,10 +6,11 @@ struct PlukiHelpView: View {
             Section("Make a little music") {
                 tip("Choose a sound", icon: "pianokeys", detail: "Swipe through Instruments, Animals and Fun, or tap a category to jump there.")
                 tip("Place and move", icon: "hand.tap.fill", detail: "Tap the sheet to add a sticker. Drag it up or down for pitch, or sideways for timing. The sheet grows as you add notes near its end, up to 500 numbered beats.")
+                tip("Make your sound", icon: "slider.horizontal.3", detail: "Stop the music, then press and hold a piano sticker. Try a higher, lower, shorter or longer note. Tap Done to hear it in your song.")
                 tip("Press play", icon: "play.fill", detail: "Follow your melody as it plays. Adjust the tempo or turn on Loop to hear it again.")
             }
             Section("Keep your creations") {
-                tip("Name your song", icon: "pencil", detail: "Tap the title and pencil at the top of the song menu to rename your current song. Use Save song to keep it in your saved projects.")
+                tip("Name your song", icon: "pencil", detail: "Tap the song title beside Pluki or in the song menu to change its name. Use Save song to keep it in your saved projects.")
                 tip("Save and open", icon: "folder.fill", detail: "Use the song menu to Save song. Open song lists your saved projects, including Recovered drafts automatically saved when you switch songs. Songs stay on this device; saving under a different name makes a new copy.")
                 tip("Try a sample", icon: "music.note.list", detail: "Samples open immediately. If your current melody has meaningful unsaved notes, Pluki preserves a Recovered draft in Open song before switching. You can edit and save samples as your own songs.")
                 tip("Make a video", icon: "video.fill", detail: "Choose Export video in the song menu, pick a format and create your video. A grown-up completes a parent check when first enabling Photos saving. After permission is granted, videos save directly. Keep Pluki open while the video is being made.")

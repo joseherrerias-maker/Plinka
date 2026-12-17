@@ -1,3 +1,5 @@
+Build 49 is Pluki 2.0.1. The editor displays the song title and opens the existing rename screen on tap. Build 48 at e8557c1478bd0c372c9b345796dba291c8b39b5b is the production baseline. The U.S. store metadata is in ios/APP-STORE-2.0.1.md.
+
 Build 48 carries the verified original production P-note restoration at e8f2f4588d214ef853824a6b2610c4752fdaba8b to internal TestFlight. The existing Apple 2.0 (47) upload predates that correction.
 
 Build 47 restores the original ivory P-note on green from Pluki 1.1 (33), commit e85495f554eb71113504f98dc99120aa3e8dfbd1. The universal icon catalog uses one opaque 1024 px image generated from the original embedded JPEG. Build 46 at 610fc41b75b4480820240a400a9e98925366ff13 is the functional baseline.

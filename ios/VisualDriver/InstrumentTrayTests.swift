@@ -134,6 +134,53 @@ final class InstrumentTrayTests: XCTestCase {
         }
     }
 
+    @MainActor func testEditorSongTitle() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        app.launchArguments = ["--editor-check"]
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+        defer { app.terminate() }
+        let title = app.buttons["editor-song-title"]
+        let menu = app.buttons["Song menu"]
+        XCTAssertTrue(title.waitForExistence(timeout: 20))
+        XCTAssertEqual(title.label, "Pluki Theme")
+        XCTAssertTrue(title.isHittable)
+        app.buttons["Play"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "Pluki Theme")
+        capture("Song-title-playing")
+        title.tap()
+        let field = app.textFields["rename-song-name"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "Pluki Theme")
+        app.navigationBars["Rename song"].buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["Resume"].waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "Pluki Theme")
+        app.buttons["Stop"].tap()
+        title.tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(" with a long piano and xylophone ending")
+        let name = try XCTUnwrap(field.value as? String)
+        XCTAssertTrue(name.contains("xylophone"))
+        app.navigationBars["Rename song"].buttons["Done"].tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        for orientation in [UIDeviceOrientation.portrait, .landscapeRight] {
+            XCUIDevice.shared.orientation = orientation
+            XCTAssertEqual(title.label, name)
+            XCTAssertTrue(title.isHittable && menu.isHittable && app.buttons["Play"].isHittable)
+            XCTAssertGreaterThanOrEqual(title.frame.height, 43)
+            XCTAssertTrue(app.frame.contains(title.frame))
+            XCTAssertFalse(title.frame.intersects(app.buttons["Undo"].frame))
+            capture(orientation == .portrait ? "Song-title-portrait" : "Song-title-landscape")
+        }
+        menu.tap()
+        let rename = app.buttons["rename-song"]
+        XCTAssertTrue(rename.waitForExistence(timeout: 5))
+        XCTAssertTrue(rename.label.contains(name))
+    }
+
     @MainActor func testTrayOverview() {
         let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
         app.launchArguments = ["--editor-check"]
