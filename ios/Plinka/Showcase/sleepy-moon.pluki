@@ -1,0 +1,297 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Sleepy Moon",
+    "tempo": 76,
+    "loop": false,
+    "notes": [
+      {
+        "id": "4aaa41b5-40fc-58a1-bb53-4fa7652a4cb0",
+        "step": 0,
+        "row": 3,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "6e03521d-9a8c-51a5-85ee-ee19da177c0c",
+        "step": 0,
+        "row": 6,
+        "instrument": "music-box"
+      },
+      {
+        "id": "6ea1174b-909c-5b6f-8cf5-2a586fc14689",
+        "step": 2,
+        "row": 3,
+        "instrument": "music-box"
+      },
+      {
+        "id": "4ce71a87-95bb-5406-944e-fcfbdc224acf",
+        "step": 4,
+        "row": 1,
+        "instrument": "music-box"
+      },
+      {
+        "id": "de87e83c-ab86-5ea3-8a61-d0d8a96b9958",
+        "step": 6,
+        "row": 2,
+        "instrument": "music-box"
+      },
+      {
+        "id": "f80b62ad-571a-50fb-b3a7-7cf5ab618223",
+        "step": 6,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "b48e4767-a831-5eb1-8dd0-f3f19f60d31f",
+        "step": 9,
+        "row": 3,
+        "instrument": "music-box",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "23a0c9a7-1085-589b-bae1-3de575a45942",
+        "step": 10,
+        "row": 4,
+        "instrument": "music-box"
+      },
+      {
+        "id": "25261b97-58eb-5e2e-a2d4-eeac749892ba",
+        "step": 11,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8dee097b-eee3-591f-9fa4-b5da8a4481a9",
+        "step": 12,
+        "row": 5,
+        "instrument": "music-box"
+      },
+      {
+        "id": "327c7bf3-6aef-5f26-898c-6e0c7f360a8c",
+        "step": 12,
+        "row": 7,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "1efb06a8-7ad3-583e-b3ad-29a2c974c691",
+        "step": 14,
+        "row": 3,
+        "instrument": "music-box"
+      },
+      {
+        "id": "d8b99bb3-2b6b-592e-a351-a2b845561b88",
+        "step": 16,
+        "row": 0,
+        "instrument": "music-box"
+      },
+      {
+        "id": "90f8ac90-8cfe-50d5-87df-c3f28afb5580",
+        "step": 18,
+        "row": 1,
+        "instrument": "music-box"
+      },
+      {
+        "id": "5e4e792e-8b93-5838-89f6-a14ba9a162a6",
+        "step": 18,
+        "row": 3,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "b7832fd0-2d6b-5b4d-b110-e6be50aaf1f9",
+        "step": 22,
+        "row": 3,
+        "instrument": "music-box"
+      },
+      {
+        "id": "9b692485-794a-54f2-b7e6-1fb42231ca6d",
+        "step": 23,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0f377772-4b8d-5095-86db-16a676379220",
+        "step": 24,
+        "row": 6,
+        "instrument": "music-box"
+      },
+      {
+        "id": "f7d0bd5e-b22c-52ac-9612-675147b2d2d8",
+        "step": 24,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "bdb7cc4e-5ad7-5f6b-a89c-6f791e3317d7",
+        "step": 26,
+        "row": 3,
+        "instrument": "music-box"
+      },
+      {
+        "id": "f24e599b-b21e-523c-8bb4-31e94cc254c4",
+        "step": 27,
+        "row": 2,
+        "instrument": "music-box",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9d28c136-1841-5345-9471-932f6c3a8088",
+        "step": 28,
+        "row": 1,
+        "instrument": "music-box"
+      },
+      {
+        "id": "666c6dc6-4e6e-54c8-be67-0eae28d3d0dd",
+        "step": 30,
+        "row": 0,
+        "instrument": "music-box"
+      },
+      {
+        "id": "de4ff726-2288-5250-975c-66faec550ad2",
+        "step": 30,
+        "row": 7,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "5f6bfbae-5097-53d9-8435-eb67cfecae14",
+        "step": 32,
+        "row": 1,
+        "instrument": "music-box"
+      },
+      {
+        "id": "799e5b76-f3a7-5f2f-873d-cd72a4dc7864",
+        "step": 34,
+        "row": 3,
+        "instrument": "music-box"
+      },
+      {
+        "id": "5fbfde61-2ba7-5531-ad30-44565e3b655a",
+        "step": 35,
+        "row": 3,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "77c0f043-3e7d-5223-9124-398874157cd8",
+        "step": 36,
+        "row": 2,
+        "instrument": "music-box"
+      },
+      {
+        "id": "4388f2e9-35d2-59e7-92ee-94ccfb501d8b",
+        "step": 36,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "3a1dca23-71d4-5372-83e8-1daad9cd3c35",
+        "step": 38,
+        "row": 4,
+        "instrument": "music-box"
+      },
+      {
+        "id": "1325f9ec-dcdf-574b-acd9-6abcb0b9e8f0",
+        "step": 40,
+        "row": 6,
+        "instrument": "music-box"
+      },
+      {
+        "id": "8d957842-d04f-5aa8-b19c-884d3b7460db",
+        "step": 42,
+        "row": 3,
+        "instrument": "music-box"
+      },
+      {
+        "id": "ab3dc895-885c-530c-85f4-94fa90813315",
+        "step": 42,
+        "row": 8,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "0780ce40-c91f-5bd0-868e-e8800d5c8ac8",
+        "step": 44,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "003ddaaf-f33a-5908-928e-738d8bf7faa5",
+        "step": 46,
+        "row": 3,
+        "instrument": "music-box",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      }
+    ],
+    "sheetSteps": 48
+  }
+}

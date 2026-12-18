@@ -561,9 +561,15 @@ enum VideoExportSmokeCheck {
     }
 
     private static func verifyShowcase(in documents: URL) throws {
-        let covers: [Instrument] = [.violin, .electricGuitar, .synth, .chicken, .robot, .piano, .electricPiano]
+        let covers: [(String, Instrument)] = [
+            ("frog-hop", .frog), ("jingle-bells", .bells),
+            ("mary-had-a-little-lamb", .flute), ("sleepy-moon", .musicBox),
+            ("plukis-little-orchestra", .violin), ("pluki-rocks", .electricGuitar),
+            ("rainbow-dance", .synth), ("chicken-groove", .chicken), ("robot-party", .robot),
+            ("fur-elise", .piano), ("sidewalk-stereo", .electricPiano)
+        ]
         let library = SampleSong.all
-        guard library.count == 14 else { throw SongVideoError.failed }
+        guard library.count == 18 else { throw SongVideoError.failed }
         let folder = documents.appendingPathComponent("Showcase")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let suite = "ShowcaseCheck-" + UUID().uuidString
@@ -571,8 +577,9 @@ enum VideoExportSmokeCheck {
         defer { defaults.removePersistentDomain(forName: suite) }
         let store = SongStore(defaults: defaults)
         let audio = PlinkaAudio()
-        for (sample, cover) in zip(library.suffix(covers.count), covers) {
-            guard sample.coverInstrument == cover, store.openSample(sample),
+        for (id, cover) in covers {
+            guard let sample = library.first(where: { $0.id == id }),
+                  sample.coverInstrument == cover, store.openSample(sample),
                   store.song == sample.song, !store.hasUnsavedChanges,
                   try PlukiSongFile.decode(PlukiSongFile.encode(store.song)) == sample.song else {
                 throw SongVideoError.failed
@@ -587,7 +594,7 @@ enum VideoExportSmokeCheck {
         var report = [String]()
         do {
             let all = SampleSong.all
-            guard all.count == 14, Instrument.allCases.count == 36 else { throw SongVideoError.failed }
+            guard all.count == 18, Instrument.allCases.count == 36 else { throw SongVideoError.failed }
             let shard = ProcessInfo.processInfo.arguments.contains("--odd-samples") ? 1 : 0
             for (index, sample) in all.enumerated() where index % 2 == shard {
                 let start = Date()

@@ -1,0 +1,533 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Jingle Bells",
+    "tempo": 138,
+    "loop": false,
+    "notes": [
+      {
+        "id": "f1e7b942-5ee8-5dac-be9d-fdf07e906b97",
+        "step": 0,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "3ecbac85-205b-57da-a14f-e859c8585a87",
+        "step": 2,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "747c37a3-90fe-5da9-8427-0bffd1c32e55",
+        "step": 4,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "cc8487de-6b15-5593-a120-e4a2b9de6cea",
+        "step": 6,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "677d3ea2-a67c-592d-a420-a1bc083094db",
+        "step": 8,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "b9332c4d-1a5c-5b38-9414-f91bca271ee1",
+        "step": 10,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "3c4eaae9-0d70-5ec3-98fe-33f770acbf4e",
+        "step": 12,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "60994825-be48-543c-8eeb-88270525d73c",
+        "step": 14,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "9330d777-d902-5b4f-9571-a18c61533316",
+        "step": 16,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "6d459795-cbdb-5419-93ff-a8f7d54ed220",
+        "step": 16,
+        "row": 6,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "0014b988-9a01-5092-9714-00a7ac4b66ad",
+        "step": 18,
+        "row": 2,
+        "instrument": "piano"
+      },
+      {
+        "id": "d3d62ab5-c45f-5667-ad68-87ba030c7324",
+        "step": 20,
+        "row": 6,
+        "instrument": "piano"
+      },
+      {
+        "id": "0b021b5a-32cd-5b0d-9233-5512fc7175be",
+        "step": 23,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "0b988ff4-0efb-5d3e-8b71-22e42312e6d2",
+        "step": 24,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "65ad33a5-3f6e-5fc7-830e-35ffc128e264",
+        "step": 24,
+        "row": 6,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8d6421b6-c79e-5ba9-8a9d-7356868f4eb7",
+        "step": 28,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "6bccd084-4de0-50cb-900c-456ebbd44002",
+        "step": 30,
+        "row": 4,
+        "instrument": "bells"
+      },
+      {
+        "id": "e52fe37e-e8d9-5931-97d7-7fc8f55d6fba",
+        "step": 32,
+        "row": 3,
+        "instrument": "piano"
+      },
+      {
+        "id": "e2aa7a5a-4296-59a3-9c34-99b198c4f2fc",
+        "step": 32,
+        "row": 8,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1e0b8411-55d1-5506-8e1c-69b9d2586471",
+        "step": 34,
+        "row": 3,
+        "instrument": "piano"
+      },
+      {
+        "id": "acbb3cc2-d1a6-5e8b-94c6-bb244c2341b4",
+        "step": 36,
+        "row": 3,
+        "instrument": "piano"
+      },
+      {
+        "id": "41bb083e-6292-5f07-a93f-367635a441ab",
+        "step": 38,
+        "row": 3,
+        "instrument": "piano"
+      },
+      {
+        "id": "d3ec695c-7db9-5454-8fc2-c33fe68129b2",
+        "step": 40,
+        "row": 3,
+        "instrument": "piano"
+      },
+      {
+        "id": "42f853a7-a832-5e9b-bf42-09e23a2235d4",
+        "step": 40,
+        "row": 6,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "b166bdf0-a809-5c31-9d21-7e44b52a6bd4",
+        "step": 42,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "ea76150d-dcf9-5c16-b4c3-0c65a3273142",
+        "step": 44,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "ffc115bb-644e-50fb-952b-86b1a961213c",
+        "step": 46,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "d41b8d69-92a4-54ea-bd1c-20069c49f846",
+        "step": 47,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "70fc5b4c-efd9-5ff7-b8cd-272c0011ecd2",
+        "step": 48,
+        "row": 2,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "c4f182a4-5bdb-51f6-9d5b-4974c01e466a",
+        "step": 48,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "e5c2b4f8-9dba-5491-bf0f-d39b2a9f76ca",
+        "step": 50,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "bb092d3a-527f-53b0-b7dd-42284b8272f9",
+        "step": 52,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "68a3fa20-206b-5383-b347-200a31fb8989",
+        "step": 54,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "af89356c-9b28-5d41-a0a7-778f7839d8a5",
+        "step": 56,
+        "row": 2,
+        "instrument": "piano",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "4d44c682-703f-5843-9b4e-79e9cb0230b2",
+        "step": 60,
+        "row": 5,
+        "instrument": "bells"
+      },
+      {
+        "id": "5abd8053-dede-5fbb-8b04-850d6115bc14",
+        "step": 62,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "accfda15-6d9d-59ea-b357-661f993e1add",
+        "step": 64,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "e13441dd-0a57-5d1b-b0d3-cbab940eb490",
+        "step": 66,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "0d4718b1-f7c9-5428-ab63-f60b6db55c4a",
+        "step": 68,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "b512803e-9a8a-5ac1-95ad-8bc721539e97",
+        "step": 70,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "1f77a5d1-616b-542e-8d8b-21e3442fa02b",
+        "step": 70,
+        "row": 8,
+        "instrument": "tambourine"
+      },
+      {
+        "id": "dc85e164-65ac-5c2b-b36d-bc452c7be252",
+        "step": 72,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "e9e26ddd-bf77-597d-a1b3-1b9eee1d8e15",
+        "step": 72,
+        "row": 6,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "ae206cc9-2d09-5525-a94a-bdf8c1e99da9",
+        "step": 74,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "2e2f9958-2f12-5957-ac1c-e941762e2411",
+        "step": 76,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "6649d208-7089-5467-9cfe-6878ca41a376",
+        "step": 78,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "8ff96055-b805-5ea0-9f75-995e05839e24",
+        "step": 80,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "bba50a6a-8019-5ab6-bf3a-ea5155e18295",
+        "step": 80,
+        "row": 6,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "9bf75703-95c1-5292-9c4e-86c5b3d66502",
+        "step": 82,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "463ebc3d-c691-5a71-830c-79e9d9f6ef5d",
+        "step": 84,
+        "row": 6,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "c52b927d-0eeb-542a-a0e4-d671350793aa",
+        "step": 87,
+        "row": 5,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "ac71f51d-93c3-5d83-b887-53d6f09f9348",
+        "step": 88,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "3f012e07-603d-53ad-9adc-7da20b093114",
+        "step": 88,
+        "row": 6,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8f8d9028-9ad6-5a11-9375-797838758ad8",
+        "step": 92,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "4582857a-b742-566e-8f33-650c0f67bbfd",
+        "step": 94,
+        "row": 4,
+        "instrument": "bells"
+      },
+      {
+        "id": "688819d2-8c5d-53e2-9ce4-a025ac57855b",
+        "step": 96,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "12156fa3-98a8-5576-8f70-0c9dee00edff",
+        "step": 96,
+        "row": 8,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "cb07fbfb-ee5e-5f1a-b0bc-363944706447",
+        "step": 98,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "b741848c-a261-5737-8fed-249aae795b16",
+        "step": 100,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "837b6b9b-e53a-5ce5-ac50-3b275a002ead",
+        "step": 102,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "993d18da-f8fa-5714-b699-4b4907fff7d9",
+        "step": 102,
+        "row": 8,
+        "instrument": "tambourine"
+      },
+      {
+        "id": "fd31284e-df27-560b-8cd1-5ad1df85c80e",
+        "step": 104,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "db2e3162-ae74-504f-bf7a-34c2b379b645",
+        "step": 104,
+        "row": 6,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "8346fbe7-a4b1-54ff-9612-e892fc723c51",
+        "step": 106,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "a2ec114b-c74a-5f2b-a292-738fac3adffe",
+        "step": 108,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "db5610db-eadd-55cb-8f94-1878a409cb97",
+        "step": 110,
+        "row": 4,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "8d86b210-a146-5bf3-aced-cac817952f74",
+        "step": 112,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "28557ddb-7cf1-5578-b83c-56c309692374",
+        "step": 112,
+        "row": 5,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "08159395-31c5-5398-ab00-91cc35f01f17",
+        "step": 114,
+        "row": 2,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "dc5b1f94-71fd-5de7-a9ad-4eb2ef3b661c",
+        "step": 116,
+        "row": 3,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "6315b9de-7617-5723-99f8-8073a005c079",
+        "step": 118,
+        "row": 5,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "d12c3c26-8caf-550b-8dd7-5aa267160ce4",
+        "step": 120,
+        "row": 4,
+        "instrument": "guitar",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "bd97a0b8-72aa-5803-8fe7-76750ef4b653",
+        "step": 120,
+        "row": 6,
+        "instrument": "xylophone"
+      },
+      {
+        "id": "c26ccc6a-d37d-565d-a8d2-ccc4000463e9",
+        "step": 122,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "c8aeb0ca-5d1b-5f4d-a983-96ec840d2fc6",
+        "step": 124,
+        "row": 2,
+        "instrument": "bells"
+      },
+      {
+        "id": "4fb6b263-f8a9-5801-a28d-5f573742cc68",
+        "step": 126,
+        "row": 6,
+        "instrument": "piano"
+      }
+    ],
+    "sheetSteps": 128
+  }
+}

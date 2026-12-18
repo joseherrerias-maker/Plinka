@@ -334,9 +334,11 @@ struct SampleSong: Identifiable {
     var coverInstrument: Instrument? {
         switch id {
         case "pluki-theme", "ode-to-joy": return .piano
-        case "frere-jacques": return .flute
+        case "frere-jacques", "mary-had-a-little-lamb": return .flute
+        case "frog-hop": return .frog
+        case "sleepy-moon": return .musicBox
         case "animal-parade": return .puppy
-        case "twinkle": return .bells
+        case "twinkle", "jingle-bells": return .bells
         case "old-macdonald": return .cow
         case "pluki-pop": return .synth
         default: return song.representativeInstrument
@@ -487,8 +489,25 @@ struct SampleSong: Identifiable {
         return Song(title: "Animal Parade", tempo: 104, notes: notes, sheetSteps: 144)
     }
 
-    private static let showcase: [SampleSong] = {
-        let entries = [
+    static let all = catalog(in: Bundle.main.resourceURL)
+
+    static func catalog(in resources: URL?) -> [SampleSong] {
+        func projects(_ entries: [(String, String)]) -> [SampleSong] {
+            entries.compactMap { id, detail in
+                guard let url = resources?.appendingPathComponent("Showcase").appendingPathComponent(id + ".pluki"),
+                      let data = try? Data(contentsOf: url),
+                      let song = try? PlukiSongFile.decode(data) else { return nil }
+                return SampleSong(id: id, detail: detail, song: song)
+            }
+        }
+
+        let additions = projects([
+            ("frog-hop", "Original · A frog answers the xylophone"),
+            ("jingle-bells", "Pierpont · Piano, bells and xylophone"),
+            ("mary-had-a-little-lamb", "Traditional · Flute, piano and harp"),
+            ("sleepy-moon", "Original · Music box lullaby with harp")
+        ])
+        let showcase = projects([
             ("plukis-little-orchestra", "Original · Strings and harp"),
             ("pluki-rocks", "Original · Electric guitar band"),
             ("rainbow-dance", "Original · Synth and claps"),
@@ -496,24 +515,18 @@ struct SampleSong: Identifiable {
             ("robot-party", "Original · Robot melody"),
             ("fur-elise", "Beethoven · Piano opening theme"),
             ("sidewalk-stereo", "Original · Electric piano and guitar")
-        ]
-        return entries.compactMap { id, detail in
-            guard let url = Bundle.main.url(forResource: id, withExtension: "pluki", subdirectory: "Showcase"),
-                  let data = try? Data(contentsOf: url),
-                  let song = try? PlukiSongFile.decode(data) else { return nil }
-            return SampleSong(id: id, detail: detail, song: song)
-        }
-    }()
-
-    static let all: [SampleSong] = [
-        plukiTheme,
-        SampleSong(id: "frere-jacques", detail: "Traditional · flute and xylophone verses", song: frereJacques),
-        SampleSong(id: "ode-to-joy", detail: "Beethoven theme · piano and flute variation", song: odeToJoy),
-        SampleSong(id: "animal-parade", detail: "Original · six animal friends and a bell finale", song: animalParade),
-        SampleSong(id: "twinkle", detail: "Traditional · complete melody with piano and bells", song: twinkle),
-        SampleSong(id: "old-macdonald", detail: "Traditional theme · cow and chicken replies", song: oldMacDonald),
-        SampleSong(id: "pluki-pop", detail: "Original · synth melody, contrast and return", song: plukiPop)
-    ] + showcase
+        ])
+        return [
+            plukiTheme,
+            SampleSong(id: "frere-jacques", detail: "Traditional · flute and xylophone verses", song: frereJacques),
+        ] + additions + [
+            SampleSong(id: "ode-to-joy", detail: "Beethoven theme · piano and flute variation", song: odeToJoy),
+            SampleSong(id: "animal-parade", detail: "Original · six animal friends and a bell finale", song: animalParade),
+            SampleSong(id: "twinkle", detail: "Traditional · complete melody with piano and bells", song: twinkle),
+            SampleSong(id: "old-macdonald", detail: "Traditional theme · cow and chicken replies", song: oldMacDonald),
+            SampleSong(id: "pluki-pop", detail: "Original · synth melody, contrast and return", song: plukiPop)
+        ] + showcase
+    }
 }
 
 struct SavedSong: Codable, Identifiable {

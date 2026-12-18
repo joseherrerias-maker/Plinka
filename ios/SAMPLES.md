@@ -15,6 +15,17 @@ One measure is eight half-beat steps. Samples play once by default; listeners ma
 
 Checks cover pitch/time bounds, distinct note IDs, no overlapping editable cells, JSON round trips including length, and saved-copy independence. Listening on a physical device is still required before release. Baby Shark and modern pop-song compositions are not included.
 
+## Four additions in 2.0.1 (Build 50)
+
+These projects follow Pluki Theme and Frère Jacques in Sample Songs. Each uses an instrument or animal from the arrangement as its cover. Children can change the notes and save a separate copy.
+
+| Sample | Steps | Arrangement |
+| --- | --- | --- |
+| Frog Hop | 96 | Original xylophone and piano calls with frog replies, ukulele and claps |
+| Jingle Bells | 128 | James Lord Pierpont’s refrain arranged for piano and xylophone with bells, guitar and tambourine |
+| Mary Had a Little Lamb | 64 | Traditional melody passed from flute to piano over harp |
+| Sleepy Moon | 48 | Original music box and harp lullaby in triple time |
+
 ## Musical Showcase (Build 43)
 
 The catalog appends Pluki’s Little Orchestra, Pluki Rocks!, Rainbow Dance, Chicken Groove, Robot Party, Für Elise and Sidewalk Stereo to the seven existing entries, including Pluki Theme. The files in `Plinka/Showcase` are the owner-approved editable projects. Sample Songs uses the regular project decoder, preview player and editor. Each new cover comes from the most-used instrument.

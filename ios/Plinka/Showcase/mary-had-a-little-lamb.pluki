@@ -1,0 +1,321 @@
+{
+  "format": "pluki-song",
+  "version": 2,
+  "song": {
+    "title": "Mary Had a Little Lamb",
+    "tempo": 105,
+    "loop": false,
+    "notes": [
+      {
+        "id": "b896560d-000f-5fe0-888f-46c205dda880",
+        "step": 0,
+        "row": 4,
+        "instrument": "flute"
+      },
+      {
+        "id": "88ad0df3-187c-5a4e-9f22-f2eaaaed67b4",
+        "step": 0,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "33b5b685-3851-5f32-86ee-edc1313aab83",
+        "step": 2,
+        "row": 5,
+        "instrument": "flute"
+      },
+      {
+        "id": "0800ca1c-9d06-5ab6-bf6c-1939debfd50f",
+        "step": 4,
+        "row": 2,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "d5abbafa-e9dd-5f85-a84e-1cd7ba023960",
+        "step": 4,
+        "row": 6,
+        "instrument": "flute"
+      },
+      {
+        "id": "28eb0fb8-194c-50c1-a409-3681a180ce27",
+        "step": 6,
+        "row": 5,
+        "instrument": "flute"
+      },
+      {
+        "id": "98268258-7517-5673-84e1-801f47bce155",
+        "step": 8,
+        "row": 4,
+        "instrument": "flute"
+      },
+      {
+        "id": "3e6d4299-4244-5d74-8876-15383469399d",
+        "step": 8,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "41bbcdb1-e646-5d59-8eef-438116c2935b",
+        "step": 10,
+        "row": 4,
+        "instrument": "flute"
+      },
+      {
+        "id": "546dc4ad-2f65-59d7-bc1b-6bfc861224ab",
+        "step": 12,
+        "row": 2,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "02266760-3406-52c1-8365-a4ae0cbc9a96",
+        "step": 12,
+        "row": 4,
+        "instrument": "flute",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "08b5539a-51f4-5888-a467-23dc59ffbc0e",
+        "step": 16,
+        "row": 2,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "52d99d0b-8294-5dcc-be62-68f358533309",
+        "step": 16,
+        "row": 5,
+        "instrument": "flute"
+      },
+      {
+        "id": "b75dc432-3787-562c-ae07-afade668ed9d",
+        "step": 18,
+        "row": 5,
+        "instrument": "flute"
+      },
+      {
+        "id": "29b12652-dd75-5248-8268-5f7fb8b6d6b3",
+        "step": 20,
+        "row": 2,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "f3d7f043-e9d4-514b-aaab-619ea722b7a5",
+        "step": 20,
+        "row": 5,
+        "instrument": "flute",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "23a6bd45-d40b-5b10-89cb-b410e4b5b4f2",
+        "step": 24,
+        "row": 4,
+        "instrument": "flute"
+      },
+      {
+        "id": "8cccb9a7-a415-5146-9f3b-db9499eee186",
+        "step": 24,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "9b2a03ab-4ded-5154-ba78-17db5163b788",
+        "step": 26,
+        "row": 2,
+        "instrument": "flute"
+      },
+      {
+        "id": "8bb1df5e-1bea-57aa-b00d-0b6e6983c8c5",
+        "step": 28,
+        "row": 2,
+        "instrument": "flute",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      },
+      {
+        "id": "fa680e7d-97a0-5d7e-a3d7-ce9d8af54e5d",
+        "step": 30,
+        "row": 6,
+        "instrument": "piano"
+      },
+      {
+        "id": "06101538-49df-53c7-bf1f-2da6cfe6f2c1",
+        "step": 32,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "518c16da-9315-539a-931d-f9fcc18e6386",
+        "step": 32,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "22cbf138-457c-53da-a326-fe6703d50838",
+        "step": 34,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "dd872e75-58ea-511f-b4ac-e55b8d4ad635",
+        "step": 36,
+        "row": 6,
+        "instrument": "piano"
+      },
+      {
+        "id": "a5b4729b-882a-5645-a921-59af68f2d487",
+        "step": 38,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "6b8f65d9-7df0-53ac-8124-1b65c871e28c",
+        "step": 40,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "a6fc3f9b-281e-5468-9290-0cf70866fe72",
+        "step": 40,
+        "row": 6,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "1e105ee4-46aa-55d5-b684-006c232b3212",
+        "step": 42,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "f5c4d680-ec36-574c-846f-c52e18ed1a1e",
+        "step": 44,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "a418b773-b19f-5fa2-9751-1016bc2cb2b3",
+        "step": 46,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "e8eb3726-9004-5874-b925-30d776ad7304",
+        "step": 48,
+        "row": 2,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "short"
+        }
+      },
+      {
+        "id": "48d1c96d-df55-5a2c-9cfa-8853f7357c63",
+        "step": 48,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "db63d81c-c893-5146-b9ca-e66ecac47e44",
+        "step": 50,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "92401845-a649-528b-b7c7-778cba7d96a1",
+        "step": 52,
+        "row": 4,
+        "instrument": "piano"
+      },
+      {
+        "id": "026e0eb1-8f5c-53ed-897f-fe92a9974cf3",
+        "step": 54,
+        "row": 5,
+        "instrument": "piano"
+      },
+      {
+        "id": "737e194c-e005-5e0a-aaab-c97dbf20ebf0",
+        "step": 56,
+        "row": 4,
+        "instrument": "harp",
+        "sound": {
+          "octave": -1,
+          "fine": 0,
+          "length": "normal"
+        }
+      },
+      {
+        "id": "d133ff05-c8e7-5f9f-a377-c2305cffd3f9",
+        "step": 56,
+        "row": 6,
+        "instrument": "piano"
+      },
+      {
+        "id": "82deaf73-87bd-5832-99c0-9ac776b27192",
+        "step": 60,
+        "row": 6,
+        "instrument": "flute",
+        "sound": {
+          "octave": 0,
+          "fine": 0,
+          "length": "long"
+        }
+      }
+    ],
+    "sheetSteps": 64
+  }
+}

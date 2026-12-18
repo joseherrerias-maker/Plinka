@@ -1,4 +1,4 @@
-# Pluki 2.0.1 (49) • English (U.S.)
+# Pluki 2.0.1 (50) • English (U.S.)
 
 ## App Store name
 
@@ -13,6 +13,8 @@ Make a Song With Stickers
 piano,composer,melody,rhythm,notes,instruments,drums,guitar,studio,beats,animal,sounds,offline,learn
 
 ## What’s New
+
+Play and change four new sample songs — Frog Hop, Jingle Bells, Mary Had a Little Lamb and Sleepy Moon.
 
 Your song’s name now appears beside Pluki as you create and play. Tap the title to rename your song. Open Help for a new tip on making notes higher, lower, shorter or longer.
 

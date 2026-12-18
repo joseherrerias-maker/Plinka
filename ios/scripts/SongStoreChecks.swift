@@ -20,7 +20,17 @@ struct SongStoreChecks {
         precondition(cover.representativeInstrument == .bells)
         cover.notes.reverse()
         precondition(cover.representativeInstrument == .bells)
-        for sample in SampleSong.all {
+        // A standalone macOS test executable has no iOS app bundle.
+        let resources = URL(fileURLWithPath: "ios/Plinka", isDirectory: true)
+        let samples = SampleSong.catalog(in: resources)
+        precondition(samples.count == 18, "Run from the repository root with all sample songs present")
+        precondition(samples[2...5].map(\.song.title) == [
+            "Frog Hop", "Jingle Bells", "Mary Had a Little Lamb", "Sleepy Moon"
+        ])
+        for sample in samples {
+            let project = try PlukiSongFile.encode(sample.song)
+            let imported = try PlukiSongFile.decode(project)
+            precondition(imported == sample.song)
             precondition(sample.song.notes.contains { $0.instrument == sample.coverInstrument })
         }
         let store = SongStore(defaults: defaults)
@@ -54,8 +64,8 @@ struct SongStoreChecks {
         precondition(afterDelete.savedSongs[0].id != first.id)
         // Samples must load as drafts and never overwrite the previously active save.
         let existing = afterDelete.savedSongs[0]
-        precondition(Set(SampleSong.all.map(\.id)).count == SampleSong.all.count)
-        for sample in SampleSong.all {
+        precondition(Set(samples.map(\.id)).count == samples.count)
+        for sample in samples {
             precondition(!sample.song.notes.isEmpty)
             precondition(sample.song.stepCount > 32 && sample.song.stepCount <= Song.maximumSteps)
             precondition(sample.song.notes.contains { $0.step >= 32 })

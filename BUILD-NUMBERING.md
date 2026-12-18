@@ -1,3 +1,5 @@
+Build 50 keeps Pluki 2.0.1 and expands Sample Songs from 14 to 18 with Frog Hop, Jingle Bells, Mary Had a Little Lamb and Sleepy Moon. Build 49 at 488cc4819d85cc42a7fea377d4982fff55e39d52 is the editor and metadata baseline.
+
 Build 49 is Pluki 2.0.1. The editor displays the song title and opens the existing rename screen on tap. Build 48 at e8557c1478bd0c372c9b345796dba291c8b39b5b is the production baseline. The U.S. store metadata is in ios/APP-STORE-2.0.1.md.
 
 Build 48 carries the verified original production P-note restoration at e8f2f4588d214ef853824a6b2610c4752fdaba8b to internal TestFlight. The existing Apple 2.0 (47) upload predates that correction.
