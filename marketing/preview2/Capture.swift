@@ -22,7 +22,13 @@ private extension ComposerView {
                   let window = scene.windows.first(where: { $0.isKeyWindow }) ?? scene.windows.first else {
                 finish("No active window"); return
             }
-            if mode != "phone" {
+            if mode == "tablet" {
+                for _ in 0..<90 {
+                    if window.bounds.width > window.bounds.height { break }
+                    await wait(150)
+                }
+                await wait(800)
+            } else if mode == "wide" {
                 scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
                 await wait(2100)
                 if window.bounds.height > window.bounds.width {
@@ -67,6 +73,8 @@ private extension ComposerView {
             }
             let meta = "Window \(window.bounds) Insets \(window.safeAreaInsets)"
             log(meta)
+            var libraryInfo = meta
+            if mode != "wide" {
             openSample(sample("frog-hop"))
             await wait(860)
             try await take("frog", start: 0, count: 133)
@@ -76,7 +84,7 @@ private extension ComposerView {
             let list = lists.max { $0.contentSize.height < $1.contentSize.height }
             let scrollLimit = max(0, (list?.contentSize.height ?? 0) - (list?.bounds.height ?? 0))
             let distance = min(scrollLimit, mode == "wide" ? 510 : 425)
-            let libraryInfo = meta + " list \(String(describing: list?.bounds)) limit \(scrollLimit)"
+            libraryInfo = meta + " list \(String(describing: list?.bounds)) limit \(scrollLimit)"
             log(libraryInfo)
             for i in 0..<105 {
                 let t = min(1.0, max(0.0, Double(i - 10)/78.0))
@@ -85,10 +93,13 @@ private extension ComposerView {
                 await wait(39)
                 try shot("library",i)
             }
+            }
             openSample(sample("mary-had-a-little-lamb"))
             await wait(1200)
-            try await take("mary", start: 0, count: 146)
-            let tray = window.captureScrollViews.first { $0.contentSize.width > $0.bounds.width + 350 && $0.bounds.height < 210 && $0.bounds.width > 150 }
+            if mode != "wide" { try await take("mary", start: 0, count: 146) }
+            let tray = window.captureScrollViews.filter {
+                $0.contentSize.width > $0.bounds.width + 350 && $0.bounds.height < 210 && $0.bounds.width > 150
+            }.max { $0.convert($0.bounds, to: window).midY < $1.convert($1.bounds, to: window).midY }
             log(libraryInfo + " tray \(String(describing: tray?.bounds))")
             for i in 0..<21 {
                 let t = max(0.0,min(1.0,Double(i-3)/14.0))
@@ -113,12 +124,14 @@ private extension ComposerView {
                 await wait(200)
                 try shot("edit",k*2+2)
             }
-            try await take("friends", start: 0, count: 116)
+            try await take("friends", start: 0, count: 142)
+            if mode != "wide" {
             tray?.setContentOffset(.zero, animated: false)
             store.choose(.piano)
             openSample(sample("plukis-little-orchestra"))
             await wait(700)
             try await take("orchestra", start: 76 * 30.0/92.0, count: 213)
+            }
             finish("PASS: " + meta)
         } catch { finish("Capture error: \(error)") }
     }

@@ -38,7 +38,11 @@ try:
  sim('install',device,str(app))
  docs=P(sim('get_app_container',device,bundle,'data'))/'Documents'
  os.environ['SIMCTL_CHILD_DISCOVER']=mode
- print(sim('launch',device,bundle))
+ if mode=='tablet':
+  with (tmp/'driver.log').open('w') as log:
+   driver=sp.Popen(['xcodebuild','test','-project','ios/VisualDriver/VisualDriver.xcodeproj','-scheme','VisualDriver','-destination','id='+device,'-parallel-testing-enabled','NO','-only-testing:VisualDriver/VisualDriver','CODE_SIGNING_ALLOWED=NO'],stdout=log,stderr=sp.STDOUT)
+ else:
+  print(sim('launch',device,bundle))
  clips=docs/'Film'
  t=time.monotonic()
  last=-1
@@ -48,7 +52,10 @@ try:
   if j//40!=last:
    print(j,'frames',int(time.monotonic()-t),'seconds')
    last=j//40
-  if time.monotonic()-t>140 and not j:
+  if mode=='tablet' and not j and driver.poll() is not None:
+   print((tmp/'driver.log').read_text()[-1800:])
+   break
+  if time.monotonic()-t>340 and not j:
    print('No frames yet.');break
   time.sleep(3)
  if clips.exists():shutil.copytree(clips,out,dirs_exist_ok=True)
@@ -59,5 +66,6 @@ try:
  print(result)
  assert result.startswith('PASS')
 finally:
+ if 'driver' in locals() and driver.poll() is None:driver.terminate()
  sp.call(['xcrun','simctl','shutdown',device])
  sp.call(['xcrun','simctl','delete',device])
