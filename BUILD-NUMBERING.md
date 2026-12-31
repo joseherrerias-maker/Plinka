@@ -1,3 +1,5 @@
+Build 52 keeps Pluki 2.0.2 and moves the six optional musical challenges below the original 18 songs. The Build 51 source baseline is 53f8b7bd27b1b693d6e33e7e0518f656f7d50f2a.
+
 Build 51 is Pluki 2.0.2. Six editable projects and optional musical challenges bring Sample Songs to 24. Build 50 at 1afb321d4b2254c0477f840f9c9c2b2c118960ac is the production baseline.
 
 Build 50 keeps Pluki 2.0.1 and expands Sample Songs from 14 to 18 with Frog Hop, Jingle Bells, Mary Had a Little Lamb and Sleepy Moon. Build 49 at 488cc4819d85cc42a7fea377d4982fff55e39d52 is the editor and metadata baseline.

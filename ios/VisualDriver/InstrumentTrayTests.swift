@@ -190,8 +190,24 @@ final class InstrumentTrayTests: XCTestCase {
         let samples = app.buttons["Sample Songs"]
         XCTAssertTrue(samples.waitForExistence(timeout: 20))
         samples.tap()
+        let theme = app.buttons["open-song-pluki-theme"]
+        XCTAssertTrue(theme.waitForExistence(timeout: 10))
+        XCTAssertTrue(theme.isHittable)
         let space = app.buttons["open-song-pluki-space-adventure"]
-        XCTAssertTrue(space.waitForExistence(timeout: 10))
+        XCTAssertFalse(space.exists && space.isHittable)
+        capture("Sample-songs-first")
+        // The challenge rows load lazily. Scroll within the sheet on both phone and tablet.
+        let list = app.scrollViews.containing(.button, identifier: "open-song-pluki-theme").firstMatch
+        XCTAssertTrue(list.exists)
+        let bounds = list.frame
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: bounds.midX, dy: bounds.minY + bounds.height * 0.82))
+        let end = origin.withOffset(CGVector(dx: bounds.midX, dy: bounds.minY + bounds.height * 0.32))
+        for _ in 0..<14 {
+            if space.exists && space.isHittable && space.frame.maxY <= bounds.maxY { break }
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        XCTAssertTrue(space.isHittable)
         XCTAssertTrue(space.label.contains("robot stickers"))
         capture("Musical-challenges")
         let name = "Pluki’s Space Adventure"

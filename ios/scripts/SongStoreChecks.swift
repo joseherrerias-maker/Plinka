@@ -27,7 +27,9 @@ struct SongStoreChecks {
         precondition(samples[2...5].map(\.song.title) == [
             "Frog Hop", "Jingle Bells", "Mary Had a Little Lamb", "Sleepy Moon"
         ])
-        let featured = samples.filter { $0.challenge != nil }
+        precondition(samples.first?.id == "pluki-theme")
+        precondition(samples.prefix(18).allSatisfy { $0.challenge == nil })
+        let featured = samples.suffix(6)
         precondition(featured.map(\.song.title) == [
             "Pluki’s Space Adventure", "Swan Lake", "Turkish March",
             "Clair de Lune", "Flight of the Bumblebee", "Moonlight Sonata"

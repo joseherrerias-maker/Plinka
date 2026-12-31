@@ -17,7 +17,7 @@ Checks cover pitch/time bounds, distinct note IDs, no overlapping editable cells
 
 ## Musical challenges in 2.0.2 (Build 51)
 
-The six approved projects appear first in Sample Songs. The existing 18 follow in their original order. Each prompt also appears in the song menu while editing the sample draft. There is no score or progress tracking. Saving a copy leaves the original available to play again.
+Starting in Build 52, Sample Songs opens directly on the original 18 songs, beginning with Pluki Theme. The six optional musical challenges follow Sidewalk Stereo, starting with Pluki’s Space Adventure. Each prompt also appears in the song menu while editing the sample draft. There is no score or progress tracking. Saving a copy leaves the original available to play again.
 
 | Sample | Steps | Try it |
 | --- | --- | --- |

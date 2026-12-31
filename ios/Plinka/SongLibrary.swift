@@ -72,14 +72,13 @@ struct SongLibrary: View {
                                 savedItem: item, open: { openSaved(item) })
                         }
                     } else {
-                        let featured = SampleSong.all.filter { $0.challenge != nil }
-                        if !featured.isEmpty {
-                            sectionTitle("Musical challenges")
-                            ForEach(featured) { sample in sampleRow(sample) }
-                            sectionTitle("More songs")
-                        }
                         ForEach(SampleSong.all.filter { $0.challenge == nil }) { sample in
                             sampleRow(sample)
+                        }
+                        let challenges = SampleSong.all.filter { $0.challenge != nil }
+                        if !challenges.isEmpty {
+                            sectionTitle("Musical challenges")
+                            ForEach(challenges) { sample in sampleRow(sample) }
                         }
                     }
                 }.clipShape(RoundedRectangle(cornerRadius: 18))
