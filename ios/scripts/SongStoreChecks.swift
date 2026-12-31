@@ -23,10 +23,18 @@ struct SongStoreChecks {
         // A standalone macOS test executable has no iOS app bundle.
         let resources = URL(fileURLWithPath: "ios/Plinka", isDirectory: true)
         let samples = SampleSong.catalog(in: resources)
-        precondition(samples.count == 18, "Run from the repository root with all sample songs present")
+        precondition(samples.count == 24, "Run from the repository root with all sample songs present")
         precondition(samples[2...5].map(\.song.title) == [
             "Frog Hop", "Jingle Bells", "Mary Had a Little Lamb", "Sleepy Moon"
         ])
+        let featured = samples.filter { $0.challenge != nil }
+        precondition(featured.map(\.song.title) == [
+            "Pluki’s Space Adventure", "Swan Lake", "Turkish March",
+            "Clair de Lune", "Flight of the Bumblebee", "Moonlight Sonata"
+        ])
+        precondition(featured.map { $0.song.notes.count } == [364, 99, 156, 32, 195, 57])
+        precondition(featured.map { $0.song.tempo } == [126, 96, 160, 108, 160, 81])
+        precondition(Set(featured.compactMap(\.challenge)).count == 6)
         for sample in samples {
             let project = try PlukiSongFile.encode(sample.song)
             let imported = try PlukiSongFile.decode(project)
@@ -83,7 +91,12 @@ struct SongStoreChecks {
             precondition(!afterDelete.canUndo && !afterDelete.canRedo)
             let draft = SongStore(defaults: defaults)
             precondition(draft.song == sample.song && !draft.hasUnsavedChanges)
+            precondition(draft.sampleChallenge(in: samples) == sample.challenge)
+            draft.song.notes.removeLast()
+            precondition(draft.sampleChallenge(in: samples) == sample.challenge)
+            draft.song = sample.song
             precondition(draft.saveSong(named: sample.song.title))
+            precondition(draft.sampleChallenge(in: samples) == nil)
             let copyID = draft.savedSongs.first { $0.song.title == sample.song.title }!.id
             draft.song.notes.removeAll()
             precondition(draft.saveSong(named: sample.song.title))

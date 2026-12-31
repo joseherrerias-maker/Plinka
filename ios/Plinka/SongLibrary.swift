@@ -72,9 +72,14 @@ struct SongLibrary: View {
                                 savedItem: item, open: { openSaved(item) })
                         }
                     } else {
-                        ForEach(SampleSong.all) { sample in
-                            row(id: sample.id, song: sample.song, sticker: sample.coverInstrument,
-                                subtitle: sample.detail, savedItem: nil, open: { openSample(sample) })
+                        let featured = SampleSong.all.filter { $0.challenge != nil }
+                        if !featured.isEmpty {
+                            sectionTitle("Musical challenges")
+                            ForEach(featured) { sample in sampleRow(sample) }
+                            sectionTitle("More songs")
+                        }
+                        ForEach(SampleSong.all.filter { $0.challenge == nil }) { sample in
+                            sampleRow(sample)
                         }
                     }
                 }.clipShape(RoundedRectangle(cornerRadius: 18))
@@ -98,8 +103,23 @@ struct SongLibrary: View {
         .onDisappear { audio.stopLibraryPreview() }
     }
 
+    private func sectionTitle(_ text: String) -> some View {
+        Text(text)
+            .font(.system(.headline, design: .rounded, weight: .bold))
+            .padding(.horizontal, 14).padding(.vertical, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(PlukiStyle.lavender)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func sampleRow(_ sample: SampleSong) -> some View {
+        row(id: sample.id, song: sample.song, sticker: sample.coverInstrument,
+            subtitle: sample.detail, savedItem: nil, challenge: sample.challenge,
+            open: { openSample(sample) })
+    }
+
     private func row(id: String, song: Song, sticker: Instrument?, subtitle: String,
-                     savedItem: SavedSong?, open: @escaping () -> Void) -> some View {
+                     savedItem: SavedSong?, challenge: String? = nil, open: @escaping () -> Void) -> some View {
         HStack(spacing: 2) {
             Button {
                 audio.stopLibraryPreview()
@@ -124,6 +144,8 @@ struct SongLibrary: View {
                                 Label("Recovered draft", systemImage: "arrow.uturn.backward.circle").font(.caption.bold())
                             }
                             Text(savedItem.savedAt, style: .date).font(.caption)
+                        } else if let challenge {
+                            MusicalChallengeHint(prompt: challenge)
                         } else {
                             Text("\((song.stepCount + 7) / 8) measures").font(.caption)
                         }
@@ -133,6 +155,7 @@ struct SongLibrary: View {
                 .multilineTextAlignment(.leading).contentShape(Rectangle())
             }
             .accessibilityHint("Opens the song in the editor")
+            .accessibilityIdentifier("open-song-" + id)
             let active = audio.previewID == id
             Button { audio.toggleLibraryPreview(id: id, song: song) } label: {
                 Image(systemName: active ? "stop.fill" : "play.fill").font(.system(size: 14, weight: .bold))
@@ -151,5 +174,23 @@ struct SongLibrary: View {
         }
         .padding(.leading, 10).padding(.trailing, 4).padding(.vertical, 9)
         .background(PlukiStyle.paper)
+    }
+}
+
+struct MusicalChallengeHint: View {
+    let prompt: String
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Image(systemName: "sparkles").foregroundStyle(PlukiStyle.blue).accessibilityHidden(true)
+            (Text("Try this! ").bold() + Text(prompt))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.system(.subheadline, design: .rounded))
+        .foregroundStyle(PlukiStyle.ink)
+        .multilineTextAlignment(.leading)
+        .padding(.vertical, 5).padding(.horizontal, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(PlukiStyle.honey.opacity(0.65), in: RoundedRectangle(cornerRadius: 11))
     }
 }

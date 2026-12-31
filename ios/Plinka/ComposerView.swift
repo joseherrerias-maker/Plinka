@@ -510,6 +510,11 @@ struct ComposerView: View {
                     .buttonStyle(StudioPress())
                     .accessibilityLabel("Rename song, \(store.song.title)")
                     .accessibilityIdentifier("rename-song")
+                    if let prompt = store.sampleChallenge(in: SampleSong.all) {
+                        MusicalChallengeHint(prompt: prompt)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityIdentifier("song-challenge")
+                    }
                     if wide {
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 3) {
                             navigationActions(inSong: true)

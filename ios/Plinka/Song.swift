@@ -331,8 +331,28 @@ struct SampleSong: Identifiable {
     let detail: String
     let song: Song
 
+    var challenge: String? {
+        switch id {
+        case "pluki-space-adventure":
+            return "Find the first three robot stickers. Move the third one higher. What does the robot say now?"
+        case "swan-lake":
+            return "Move the first high piano sticker down one line. How does the swan sound now?"
+        case "turkish-march":
+            return "Clap along at 120 BPM. Can you keep the beat when you go back to 160?"
+        case "clair-de-lune":
+            return "Find a quiet gap. Add one bell and listen for your little star."
+        case "flight-of-the-bumblebee":
+            return "Can you spot the first xylophone sticker before you hear it?"
+        case "moonlight-sonata":
+            return "Count piano notes in threes. Tap your knee on the first note of each group."
+        default: return nil
+        }
+    }
+
     var coverInstrument: Instrument? {
         switch id {
+        case "pluki-space-adventure": return .robot
+        case "flight-of-the-bumblebee": return .xylophone
         case "pluki-theme", "ode-to-joy": return .piano
         case "frere-jacques", "mary-had-a-little-lamb": return .flute
         case "frog-hop": return .frog
@@ -501,6 +521,14 @@ struct SampleSong: Identifiable {
             }
         }
 
+        let discoveries = projects([
+            ("pluki-space-adventure", "Pluki · A robot answers in space"),
+            ("swan-lake", "Tchaikovsky · A swan on the water"),
+            ("turkish-march", "Mozart · A speedy piano march"),
+            ("clair-de-lune", "Debussy · A moonlit piano"),
+            ("flight-of-the-bumblebee", "Rimsky-Korsakov · A buzzing chase"),
+            ("moonlight-sonata", "Beethoven · A rocking rhythm")
+        ])
         let additions = projects([
             ("frog-hop", "Original · A frog answers the xylophone"),
             ("jingle-bells", "Pierpont · Piano, bells and xylophone"),
@@ -525,7 +553,7 @@ struct SampleSong: Identifiable {
             SampleSong(id: "twinkle", detail: "Traditional · complete melody with piano and bells", song: twinkle),
             SampleSong(id: "old-macdonald", detail: "Traditional theme · cow and chicken replies", song: oldMacDonald),
             SampleSong(id: "pluki-pop", detail: "Original · synth melody, contrast and return", song: plukiPop)
-        ] + showcase
+        ] + showcase + discoveries
     }
 }
 
@@ -570,6 +598,13 @@ final class SongStore: ObservableObject {
     private static let libraryKey = "pluki-saved-songs-v1"
     private static let sampleBaselineKey = "pluki-sample-baseline-v1"
     private var sampleBaseline: Song?
+
+    // Use the original draft even after edits. A saved song with the same
+    // title must never acquire a challenge just because the name matches.
+    func sampleChallenge(in catalog: [SampleSong]) -> String? {
+        guard let sampleBaseline else { return nil }
+        return catalog.first { $0.song == sampleBaseline }?.challenge
+    }
 
     // Having touched New before does not mean there is music to continue.
     var hasMeaningfulDraft: Bool { hasDraft && !song.notes.isEmpty }

@@ -181,6 +181,35 @@ final class InstrumentTrayTests: XCTestCase {
         XCTAssertTrue(rename.label.contains(name))
     }
 
+    @MainActor func testSpaceAdventureChallenge() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+        defer { app.terminate() }
+        let samples = app.buttons["Sample Songs"]
+        XCTAssertTrue(samples.waitForExistence(timeout: 20))
+        samples.tap()
+        let space = app.buttons["open-song-pluki-space-adventure"]
+        XCTAssertTrue(space.waitForExistence(timeout: 10))
+        XCTAssertTrue(space.label.contains("robot stickers"))
+        capture("Musical-challenges")
+        let name = "Pluki’s Space Adventure"
+        app.buttons["Preview " + name].tap()
+        let stop = app.buttons["Stop preview, " + name]
+        XCTAssertTrue(stop.waitForExistence(timeout: 8))
+        stop.tap()
+        space.tap()
+        let title = app.buttons["editor-song-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        XCTAssertEqual(title.label, name)
+        app.buttons["Song menu"].tap()
+        let hint = app.descendants(matching: .any)["song-challenge"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 8))
+        XCTAssertTrue(hint.label.contains("robot stickers"))
+        capture("Space-adventure-reminder")
+    }
+
     @MainActor func testTrayOverview() {
         let app = XCUIApplication(bundleIdentifier: "com.joseherrerias.plinka")
         app.launchArguments = ["--editor-check"]

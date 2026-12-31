@@ -1,3 +1,5 @@
+Build 51 is Pluki 2.0.2. Six editable projects and optional musical challenges bring Sample Songs to 24. Build 50 at 1afb321d4b2254c0477f840f9c9c2b2c118960ac is the production baseline.
+
 Build 50 keeps Pluki 2.0.1 and expands Sample Songs from 14 to 18 with Frog Hop, Jingle Bells, Mary Had a Little Lamb and Sleepy Moon. Build 49 at 488cc4819d85cc42a7fea377d4982fff55e39d52 is the editor and metadata baseline.
 
 Build 49 is Pluki 2.0.1. The editor displays the song title and opens the existing rename screen on tap. Build 48 at e8557c1478bd0c372c9b345796dba291c8b39b5b is the production baseline. The U.S. store metadata is in ios/APP-STORE-2.0.1.md.

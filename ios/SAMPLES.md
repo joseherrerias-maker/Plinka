@@ -15,6 +15,21 @@ One measure is eight half-beat steps. Samples play once by default; listeners ma
 
 Checks cover pitch/time bounds, distinct note IDs, no overlapping editable cells, JSON round trips including length, and saved-copy independence. Listening on a physical device is still required before release. Baby Shark and modern pop-song compositions are not included.
 
+## Musical challenges in 2.0.2 (Build 51)
+
+The six approved projects appear first in Sample Songs. The existing 18 follow in their original order. Each prompt also appears in the song menu while editing the sample draft. There is no score or progress tracking. Saving a copy leaves the original available to play again.
+
+| Sample | Steps | Try it |
+| --- | --- | --- |
+| Pluki’s Space Adventure | 184 | Raise the third robot sticker in the reply |
+| Swan Lake | 64 | Lower the opening high piano note |
+| Turkish March | 128 | Clap at 120 BPM and return to 160 |
+| Clair de Lune | 72 | Add a bell in a gap |
+| Flight of the Bumblebee | 190 | Spot the first xylophone sticker |
+| Moonlight Sonata | 54 | Tap on the first piano note of each group of three |
+
+On iPhone and iPad, preview and stop each song, open the project, check the menu reminder, edit, save a copy, and reopen the original. Check portrait and landscape. Project files use the existing instrument bank and song format.
+
 ## Four additions in 2.0.1 (Build 50)
 
 These projects follow Pluki Theme and Frère Jacques in Sample Songs. Each uses an instrument or animal from the arrangement as its cover. Children can change the notes and save a separate copy.

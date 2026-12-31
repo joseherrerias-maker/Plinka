@@ -562,6 +562,9 @@ enum VideoExportSmokeCheck {
 
     private static func verifyShowcase(in documents: URL) throws {
         let covers: [(String, Instrument)] = [
+            ("pluki-space-adventure", .robot), ("swan-lake", .piano),
+            ("turkish-march", .piano), ("clair-de-lune", .piano),
+            ("flight-of-the-bumblebee", .xylophone), ("moonlight-sonata", .piano),
             ("frog-hop", .frog), ("jingle-bells", .bells),
             ("mary-had-a-little-lamb", .flute), ("sleepy-moon", .musicBox),
             ("plukis-little-orchestra", .violin), ("pluki-rocks", .electricGuitar),
@@ -569,7 +572,7 @@ enum VideoExportSmokeCheck {
             ("fur-elise", .piano), ("sidewalk-stereo", .electricPiano)
         ]
         let library = SampleSong.all
-        guard library.count == 18 else { throw SongVideoError.failed }
+        guard library.count == 24 else { throw SongVideoError.failed }
         let folder = documents.appendingPathComponent("Showcase")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let suite = "ShowcaseCheck-" + UUID().uuidString
@@ -594,7 +597,7 @@ enum VideoExportSmokeCheck {
         var report = [String]()
         do {
             let all = SampleSong.all
-            guard all.count == 18, Instrument.allCases.count == 36 else { throw SongVideoError.failed }
+            guard all.count == 24, Instrument.allCases.count == 36 else { throw SongVideoError.failed }
             let shard = ProcessInfo.processInfo.arguments.contains("--odd-samples") ? 1 : 0
             for (index, sample) in all.enumerated() where index % 2 == shard {
                 let start = Date()
